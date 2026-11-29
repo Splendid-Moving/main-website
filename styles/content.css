@@ -211,3 +211,132 @@
 @media (min-width: 900px) {
     .area-discovery { grid-template-columns: auto minmax(0, 1fr); }
 }
+
+/* Homepage coverage cards keep all city links within reach in a compact visual section. */
+#faq:has(+ .home-areas) { padding-bottom: clamp(26px, 4vw, 46px); }
+.home-areas {
+    padding-block: clamp(30px, 3.5vw, 50px) clamp(42px, 6vw, 88px);
+    background: var(--accent);
+    scroll-margin-top: 88px;
+}
+.home-areas__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: clamp(22px, 4vw, 36px);
+}
+.home-areas__heading h2 {
+    color: var(--primary);
+    font-size: clamp(2rem, 4.1vw, 3.25rem);
+    letter-spacing: -.045em;
+    line-height: 1.06;
+}
+.home-areas__heading p { color: var(--gray-700); margin-top: 10px; }
+.home-areas__heading a {
+    color: var(--link-on-light);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.home-areas__grid { display: grid; align-items: start; gap: 14px; }
+.home-areas__card {
+    overflow: hidden;
+    border: 1px solid var(--gray-200);
+    border-radius: 14px;
+    background: var(--white);
+}
+.home-areas__card[open], .home-areas__card:focus-within { border-color: var(--secondary); }
+.home-areas__card summary {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    min-height: 88px;
+    padding-inline-end: 10px;
+    cursor: pointer;
+    list-style: none;
+}
+.home-areas__card summary::-webkit-details-marker { display: none; }
+.home-areas__card summary:focus-visible { outline: 2px solid var(--link-on-light); outline-offset: -3px; }
+.home-areas__photo {
+    display: block;
+    align-self: stretch;
+    width: 100%;
+    height: 100%;
+    min-height: 88px;
+    object-fit: cover;
+    background: var(--gray-100);
+}
+.home-areas__label { display: grid; gap: 3px; padding-block: 10px; }
+.home-areas__region {
+    color: var(--primary);
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 2vw, 1.35rem);
+    font-weight: 700;
+    letter-spacing: -.022em;
+    line-height: 1.18;
+}
+.home-areas__count { color: var(--gray-600); font-size: .82rem; line-height: 1.25; }
+.home-areas__chevron {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    color: var(--link-on-light);
+    background: var(--accent);
+}
+.home-areas__chevron::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-2px) rotate(45deg);
+}
+.home-areas__card[open] .home-areas__chevron::before { transform: translateY(2px) rotate(225deg); }
+.home-areas__card summary:hover .home-areas__region { color: var(--link-on-light); }
+.home-areas__card .area-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 122px), 1fr));
+    gap: 0 12px;
+    padding: 8px 14px 12px;
+    border-top: 1px solid var(--gray-200);
+}
+.home-areas__card .area-links a {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 8px 2px;
+    border: 0;
+    border-radius: 0;
+    line-height: 1.4;
+}
+.footer__image-credits {
+    display: block;
+    width: fit-content;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    margin: 8px auto 0;
+}
+@media (min-width: 660px) {
+    .home-areas__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .home-areas__card summary {
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 10px;
+        row-gap: 0;
+        padding-inline: 0;
+    }
+    .home-areas__photo { grid-column: 1 / -1; height: auto; min-height: 0; aspect-ratio: 2.75; }
+    .home-areas__card[data-region="san-gabriel"] .home-areas__photo,
+    .home-areas__card[data-region="inland-empire"] .home-areas__photo { object-position: center 32%; }
+    .home-areas__card[data-region="orange-county"] .home-areas__photo { object-position: center 72%; }
+    .home-areas__label { min-height: 90px; align-content: center; padding-inline-start: 16px; }
+    .home-areas__chevron { margin-inline-end: 15px; }
+}
+@media (min-width: 1040px) {
+    .home-areas__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

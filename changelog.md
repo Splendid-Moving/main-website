@@ -2,6 +2,10 @@
 
 This file records meaningful changes and the checks actually performed. Earlier release history remains in the README, SEO plan and milestone records.
 
+## 2026-11-29 — Reorganize “Where we move” on the homepage
+- Moved the section directly after the FAQ and assistant link. Six expandable photo cards contain links to all 27 areas. The quote and guide sections sit above the FAQ so the area cards are the last main section.
+- Verified with 72 tests, validation of 47 pages, and six viewport checks. Reviewed desktop and phone screenshots, keyboard controls, a city-page click and expansion without JavaScript.
+
 ## 2026-11-29 — Expand the service area directory
 - Corrected Rancho Mirage to Rancho Cucamonga, redirected the old URL and added 20 more cities and neighborhoods. The directory now lists 27 service areas in six regions, with local moving advice and credited place photography.
 - Verified locally with 72 tests, validation of 47 published pages, and 108 layout checks at four screen widths. Reviewed desktop and phone screenshots and followed the directory link through to the quote form.

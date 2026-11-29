@@ -1,4 +1,4 @@
-// Renders the Service Areas directory and one moving page per location.
+// Renders the Service Areas directory, homepage coverage and one page per location.
 // The copy and photo credits live in content/service-areas.json.
 import { breadcrumb, business, canonical, origin, escapeHtml as e } from './site-data.js';
 import { documentShell } from './site-template.js';
@@ -6,19 +6,19 @@ import { documentShell } from './site-template.js';
 export const directoryPath = 'service-areas';
 const directoryName = 'Service Areas';
 const regions = [
-    ['central-westside', 'Central LA and Westside'],
-    ['valleys', 'San Fernando and Santa Clarita valleys'],
-    ['south-bay', 'South Bay and Southeast LA'],
-    ['san-gabriel', 'Glendale and San Gabriel Valley'],
-    ['orange-county', 'Orange County'],
-    ['inland-empire', 'Inland Empire'],
+    ['central-westside', 'Central LA and Westside', 'downtown-los-angeles'],
+    ['valleys', 'San Fernando and Santa Clarita valleys', 'woodland-hills'],
+    ['south-bay', 'South Bay and Southeast LA', 'long-beach'],
+    ['san-gabriel', 'Glendale and San Gabriel Valley', 'pasadena'],
+    ['orange-county', 'Orange County', 'huntington-beach'],
+    ['inland-empire', 'Inland Empire', 'rancho-cucamonga'],
 ];
 
 function areasByRegion(areas) {
-    return regions.map(([id, name]) => ({
-        id, name, areas: areas.filter(area => area.group === id)
+    return regions.map(([id, name, coverSlug]) => ({
+        id, name, coverSlug, areas: areas.filter(area => area.group === id)
             .sort((first, second) => first.name.localeCompare(second.name, 'en')),
-    }));
+    })).filter(region => region.areas.length);
 }
 export const areaPath = area => `${directoryPath}/${area.slug}`;
 
@@ -43,7 +43,7 @@ export function renderImageCredits(areas) {
     const credits = areas.filter(needsAttribution).map(({ name, photo }) =>
         `<li><a href="${e(photo.source)}">${e(photo.title || photo.caption)}</a> by ${e(photo.author)} (${e(name)}), <a href="${e(photo.licenseUrl)}">${e(photo.license)}</a>.</li>`
     ).join('');
-    const body = `<section class="content-hero"><div class="container"><h1>Image credits</h1><p class="content-deck">The service area pages use adapted versions of these photographs.</p></div></section><div class="container article-layout"><div class="article-body"><ul>${credits}</ul><p><a href="/${directoryPath}">Back to service areas</a></p></div></div>`;
+    const body = `<section class="content-hero"><div class="container"><h1>Image credits</h1><p class="content-deck">The Splendid Moving site uses adapted versions of these photographs.</p></div></section><div class="container article-layout"><div class="article-body"><ul>${credits}</ul><p><a href="/${directoryPath}">Back to service areas</a></p></div></div>`;
     return documentShell({ title: 'Image Credits | Splendid Moving', description: 'Credits and licenses for the service area photographs on Splendid Moving.', path: 'image-credits', body, graph: [breadcrumb('image-credits', 'Image credits')], noIndex: true });
 }
 
@@ -58,6 +58,32 @@ function areaLinks(areas) {
 export function renderAreaLinks(areas) {
     const groups = areasByRegion(areas).map(region => `<div><h3>${e(region.name)}</h3>${areaLinks(region.areas)}</div>`).join('');
     return `<section class="area-discovery container" lang="en"><div><h2>Where we move</h2><a href="/${directoryPath}">Browse all service areas</a></div><div class="area-discovery__groups">${groups}</div></section>`;
+}
+
+export function renderHomeAreas(areas) {
+    const groups = areasByRegion(areas).map(region => {
+        const featured = region.areas.find(area => area.slug === region.coverSlug) || region.areas[0];
+        const image = areaImage(featured);
+        const useThumbnail = image.width > 640;
+        const photo = useThumbnail ? image.small : image.src;
+        return `<details class="home-areas__card" data-region="${e(region.id)}">
+            <summary>
+                <img class="home-areas__photo" src="${e(photo)}" width="${useThumbnail ? 640 : image.width}" height="${useThumbnail ? 427 : image.height}" alt="" loading="lazy" decoding="async">
+                <span class="home-areas__label"><span class="home-areas__region">${e(region.name)}</span><span class="home-areas__count">${region.areas.length} areas</span></span>
+                <span class="home-areas__chevron" aria-hidden="true"></span>
+            </summary>
+            ${areaLinks(region.areas)}
+        </details>`;
+    }).join('');
+    return `<section class="home-areas" id="where-we-move" lang="en" aria-labelledby="home-areas-heading">
+        <div class="container">
+            <div class="home-areas__heading">
+                <div><h2 id="home-areas-heading">Where we move</h2><p>Choose a region to find your city or neighborhood.</p></div>
+                <a href="/${directoryPath}">Browse all service areas</a>
+            </div>
+            <div class="home-areas__grid">${groups}</div>
+        </div>
+    </section>`;
 }
 
 const quoteButton = '<a class="btn btn--primary" href="/quote">Get a free quote</a>';

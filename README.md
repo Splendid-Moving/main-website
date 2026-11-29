@@ -111,7 +111,7 @@ The header in `index.html` is the source for all built pages. `scripts/site-head
 
 ### Service Areas
 
-The `/service-areas` directory covers 27 cities and neighborhoods across six regions in Los Angeles, Orange County and the western Inland Empire. The homepage and Local Moving page link to every area. Each location page includes a real place photo, loading and access notes, a checklist and a quote link. Required photo attributions are listed on the footer-linked `/image-credits` page.
+The `/service-areas` directory covers 27 cities and neighborhoods across six regions in Los Angeles, Orange County and the western Inland Empire. The homepage shows six expandable photo cards with all area links in the final “Where we move” section after the FAQ. The Local Moving page also links to every area. Each location page includes a real place photo, loading and access notes, a checklist and a quote link. Required photo attributions are listed on the footer-linked `/image-credits` page.
 
 Edit copy, municipal references, regional grouping and photo credits in `content/service-areas.json`. Responsive WebP files live in `assets/images/service-areas/`. The build uses `scripts/service-area-template.js` to generate area-specific HTML, breadcrumbs, service data, social previews and sitemap entries. The old `/service-areas/rancho-mirage` URL permanently redirects to `/service-areas/rancho-cucamonga`.
 

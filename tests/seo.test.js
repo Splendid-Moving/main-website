@@ -55,6 +55,11 @@ test('each requested service area is discoverable and describes the right place'
     assert.ok(requested.every(slug => areas.some(area => area.slug === slug)));
     assert.equal(directory('.area-card').length, areas.length);
     assert.equal(directory('.area-directory__jump a').length, 6);
+    assert.equal(home('#faq').next().attr('id'), 'where-we-move');
+    assert.equal(home('main > :last-child').attr('id'), 'where-we-move');
+    assert.equal(home('#where-we-move details > summary img').length, 6);
+    assert.equal(home('#where-we-move a[href^="/service-areas/"]').length, areas.length);
+    assert.equal(home('footer a[href="/image-credits"]').length, 1);
     assert.equal(directory('a[href="/service-areas/rancho-mirage"]').length, 0);
     assert.ok(!existsSync('dist/service-areas/rancho-mirage.html'));
     assert.equal(sitemap('loc').filter((_, node) => sitemap(node).text().endsWith('/rancho-mirage')).length, 0);

@@ -8,7 +8,7 @@ import { load } from 'cheerio';
 import { business, origin, published, canonical, breadcrumb, jsonLd, fontLinks, escapeHtml as e } from './site-data.js';
 import { renderSiteHeader } from './site-header.js';
 import { contentCard, renderContentPage, renderBlogIndex } from './site-template.js';
-import { areaPath, areaImage, directoryPath, renderAreaLinks, renderAreaDirectory, renderAreaPage, renderImageCredits } from './service-area-template.js';
+import { areaPath, areaImage, directoryPath, renderAreaLinks, renderHomeAreas, renderAreaDirectory, renderAreaPage, renderImageCredits } from './service-area-template.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = join(root, 'dist');
@@ -72,9 +72,14 @@ for (const page of existing) {
         $('.footer__column').first().find('ul').append(`<li><a href="/${directoryPath}" lang="en">Service areas</a></li>`);
         const related = relatedByPage[page.path] || relatedByPage['local-moving'];
         const cards = related.map(path => catalog.pages.find(item => item.path === path)).map(contentCard).join('');
-        $('main').append(`<section class="related-reads container" lang="en"><h2>${page.path === '/' ? 'Find the help your move needs' : 'Work out the details of your move'}</h2><div class="reading-grid${page.path === '/' ? ' reading-grid--services' : ''}">${cards}</div><p class="related-reads__all"><a href="/blog">Browse all moving guides</a></p></section>`);
+        const relatedSection = `<section class="related-reads container" lang="en"><h2>${page.path === '/' ? 'Find the help your move needs' : 'Work out the details of your move'}</h2><div class="reading-grid${page.path === '/' ? ' reading-grid--services' : ''}">${cards}</div><p class="related-reads__all"><a href="/blog">Browse all moving guides</a></p></section>`;
+        if (page.path === '/') $('#faq').before(relatedSection);
+        else $('main').append(relatedSection);
     }
-    if (page.path === '/') $('#services').after(renderAreaLinks(areas));
+    if (page.path === '/') {
+        $('#faq').after(renderHomeAreas(areas));
+        $('.footer__bottom .sf-comet').before('<a class="footer__image-credits" href="/image-credits" lang="en">Image credits</a>');
+    }
     if (page.path === 'local-moving') $('main').append(renderAreaLinks(areas));
     writePage(page.file.replace('.html', ''), $.html());
 }
