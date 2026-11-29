@@ -5,6 +5,21 @@
   let started = false;
   let timeout;
 
+  function waitForFirstPaint() {
+    return new Promise((resolve) => {
+      if (!window.PerformanceObserver?.supportedEntryTypes?.includes("paint")) {
+        requestAnimationFrame(() => requestAnimationFrame(resolve));
+        return;
+      }
+      const observer = new PerformanceObserver((entries) => {
+        if (!entries.getEntriesByName("first-contentful-paint").length) return;
+        observer.disconnect();
+        resolve();
+      });
+      observer.observe({ type: "paint", buffered: true });
+    });
+  }
+
   window.quotePlacesFailed = () => {
     clearTimeout(timeout);
     if (window.splendidPlacesUnavailable) return;
@@ -21,9 +36,15 @@
     }
   };
 
-  window.loadQuotePlaces = () => {
+  window.loadQuotePlaces = async () => {
     if (started || window.splendidPlacesUnavailable) return;
     started = true;
+    await waitForFirstPaint();
+    if (!document.querySelector("#quote-step gmp-place-autocomplete")) {
+      started = false;
+      return;
+    }
+
     const original = window.matchMedia.bind(window);
     window.matchMedia = (query) =>
       String(query).replace(/\s/g, "").toLowerCase() ===

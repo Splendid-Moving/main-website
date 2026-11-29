@@ -205,12 +205,7 @@ function attachAddresses() {
       if (event.key === "Enter") event.preventDefault();
     });
   }
-  // Paint the form before starting Google Places. The picker upgrades in place.
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      if (content.querySelector("gmp-place-autocomplete")) window.loadQuotePlaces();
-    });
-  });
+  if (content.querySelector("gmp-place-autocomplete")) window.loadQuotePlaces();
 }
 window.addEventListener("splendid:places-unavailable", () => {
   if (state.current !== "route") return;
