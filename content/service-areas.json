@@ -1,0 +1,366 @@
+[
+  {
+    "slug": "downtown-los-angeles",
+    "name": "Downtown Los Angeles",
+    "region": "Los Angeles neighborhood",
+    "neighborhood": true,
+    "heading": "Downtown Los Angeles movers",
+    "description": "Moving to or from Downtown LA? Plan for loading docks, freight elevator reservations and curb access with Splendid Moving.",
+    "intro": "Moving to a South Park high-rise or out of an Arts District loft? Tell us what the building allows and what you’re bringing. We’ll use those details to plan how the truck and crew will get to your door.",
+    "headingDetails": "Start with the loading door",
+    "directoryText": "Freight elevators, loading docks and busy curbs",
+    "notes": [
+      {
+        "heading": "A dock reservation may be separate",
+        "text": "Ask your building manager if the freight elevator and the loading dock need separate bookings. If both addresses have time slots, send them together so we can plan around both."
+      },
+      {
+        "heading": "Check the curb before relying on it",
+        "text": "A yellow curb in LA usually allows commercial vehicles up to 30 minutes while actively loading or unloading. Check the signs on your block. If your building has a dock or a service alley, ask which one the movers should use.",
+        "source": [
+          "LADOT curb rules",
+          "https://ladot.lacity.gov/residents/colored-curb-zones"
+        ]
+      },
+      {
+        "heading": "Get the insurance instructions in writing",
+        "text": "If your Historic Core loft or Bunker Hill tower requires a certificate of insurance (COI), send the building’s exact wording and the name of the person who needs it. We can prepare the paperwork for their review.",
+        "guide": [
+          "Get the building paperwork checklist",
+          "/blog/moving-building-coi-elevator-reservations"
+        ]
+      }
+    ],
+    "checklistHeading": "What to send with your quote",
+    "checklist": [
+      "The loading address, if it differs from the main entrance",
+      "Reserved elevator and dock hours at both addresses",
+      "The floor, a short item list and any large pieces"
+    ],
+    "question": "Can you move a small office Downtown?",
+    "answer": "Yes. Include the number of desks and filing cabinets, the building’s allowed move hours and any dock clearance limit. If building management requires an after-hours move, tell us when you request the quote.",
+    "service": [
+      "Office moving",
+      "/commercial-moving"
+    ],
+    "photo": {
+      "width": 1440,
+      "height": 960,
+      "alt": "Downtown Los Angeles towers against a clear blue sky",
+      "caption": "Downtown Los Angeles skyline",
+      "author": "Prayitno",
+      "source": "https://commons.wikimedia.org/wiki/File:Down_Town_Los_Angeles_Skyline_(9596759335).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "slug": "hollywood",
+    "name": "Hollywood",
+    "region": "Los Angeles neighborhood",
+    "neighborhood": true,
+    "heading": "Movers in Hollywood",
+    "description": "Splendid Moving helps plan Hollywood apartment and home moves around event traffic, parking, walk-up stairs and hillside access.",
+    "intro": "A walk-up near Sunset and a house up in the hills need different plans. Send us the entrance, stairs and parking details early so we can work out where to load and how to carry your furniture in.",
+    "headingDetails": "Plan the truck stop before move day",
+    "directoryText": "Event traffic, walk-ups and hillside approaches",
+    "notes": [
+      {
+        "heading": "Check the Hollywood Bowl calendar",
+        "text": "On some busy concert nights, the Bowl closes the turns from Highland Avenue onto Milner Road and Camrose Drive. If your route goes through that stretch, check the venue’s neighborhood updates and share any tight arrival window with us.",
+        "source": [
+          "Hollywood Bowl street closures",
+          "https://www.hollywoodbowl.com/education-and-community/neighbors"
+        ]
+      },
+      {
+        "heading": "Photograph the tight turn",
+        "text": "In a walk-up, the first landing often tells us more than the floor number. A photo of the turn, along with your sofa’s dimensions, helps us plan how to get it down the stairs.",
+        "guide": [
+          "Measure the route through a walk-up",
+          "/blog/moving-without-elevator-los-angeles"
+        ]
+      },
+      {
+        "heading": "Show us the last block in the hills",
+        "text": "Take a few photos from the street if you have a steep driveway, a sharp turn or little room to turn around. Include the walk from the nearest legal loading spot to the door."
+      }
+    ],
+    "checklistHeading": "Three things worth photographing",
+    "checklist": [
+      "The curb signs where the truck would load",
+      "The stair landing or narrowest doorway",
+      "The driveway entrance and where it meets the street"
+    ],
+    "question": "Can I plan a same-building move in Hollywood?",
+    "answer": "Yes. Send the two floor numbers and tell us if there are stairs between them or an elevator you can reserve. The building may still have set hours for moving furniture.",
+    "service": [
+      "Apartment moving",
+      "/apartment-movers-los-angeles"
+    ],
+    "photo": {
+      "width": 1440,
+      "height": 960,
+      "alt": "The ornate El Capitan Theatre marquee on Hollywood Boulevard",
+      "caption": "El Capitan Theatre, Hollywood Boulevard",
+      "author": "el ui",
+      "source": "https://commons.wikimedia.org/wiki/File:Hollywood_boulevard_-_panoramio.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+    }
+  },
+  {
+    "slug": "irvine",
+    "name": "Irvine",
+    "region": "Orange County",
+    "heading": "Movers in Irvine",
+    "description": "Plan a move to or from Irvine with Splendid Moving. Get a quote based on your addresses, community access and furniture.",
+    "intro": "Taking an apartment near Irvine Spectrum or moving into a home in Woodbridge? Give us the building number and the entrance your movers should use. In a large community, those details make a real difference.",
+    "headingDetails": "Get the whole address to the crew",
+    "directoryText": "Apartment complexes, garage clearance and community access",
+    "notes": [
+      {
+        "heading": "Find the correct building, then the correct door",
+        "text": "Large communities such as The Village at Irvine Spectrum have an address for the leasing office. Ask for the truck entrance closest to your building and include your building number when you request a quote.",
+        "source": [
+          "Irvine Company community directory",
+          "https://www.irvinecompanyapartments.com/contact-us.html"
+        ]
+      },
+      {
+        "heading": "Ask where a box truck can pull in",
+        "text": "If your apartment has a parking garage, ask about height clearance and an outdoor loading spot. Send us the distance from that spot to the elevator or stairwell so we can account for the walk."
+      },
+      {
+        "heading": "Get keys before the unloading window",
+        "text": "If move-in depends on a leasing office handoff, confirm when the office opens and when you’ll have your fob. For a Woodbridge condo or a townhome near Great Park, ask the property manager about any shared-driveway or move-in rules."
+      }
+    ],
+    "checklistHeading": "Ask the leasing office",
+    "checklist": [
+      "Which entrance should a moving truck use?",
+      "Does the elevator need a reservation?",
+      "When can I pick up my keys or fob?"
+    ],
+    "question": "Can you quote a move between Irvine and Los Angeles?",
+    "answer": "Yes. Send both full addresses, your move date and an item list. We’ll use the route and access at each end to work out the quote.",
+    "service": [
+      "Local moving services",
+      "/local-moving"
+    ],
+    "photo": {
+      "width": 1266,
+      "height": 844,
+      "alt": "Lights reflecting on North Lake under the Woodbridge footbridge",
+      "caption": "North Lake, Woodbridge",
+      "author": "David Eppstein",
+      "source": "https://commons.wikimedia.org/wiki/File:Woodbridge.jpg",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/"
+    }
+  },
+  {
+    "slug": "burbank",
+    "name": "Burbank",
+    "region": "Los Angeles County",
+    "heading": "Movers in Burbank",
+    "description": "Moving in Burbank? Splendid Moving helps plan residential and office moves around posted curb rules, building access and loading hours.",
+    "intro": "From downtown apartments to houses in Magnolia Park, the first thing we want to know is where the truck can load. For a Media District office move, send the building’s loading hours and access instructions too.",
+    "headingDetails": "Work out where to load",
+    "directoryText": "Residential curb space and office loading hours",
+    "notes": [
+      {
+        "heading": "Read the signs on your block",
+        "text": "Burbank restricts parking on some residential streets. Take a picture of the curb and signs near both addresses, especially if there’s a time limit or permit-only window.",
+        "source": [
+          "Burbank parking permits",
+          "https://www.burbankca.gov/web/community-development/parking-permits"
+        ]
+      },
+      {
+        "heading": "Ask Public Works about reserving curb space",
+        "text": "If the truck needs a reserved stretch of public curb or would affect the street or sidewalk, check Burbank’s street-use permit process early. Share any posting instructions and the approved times with us.",
+        "source": [
+          "Burbank street-use permits",
+          "https://www.burbankca.gov/web/public-works/permits"
+        ]
+      },
+      {
+        "heading": "Give the crew the office loading instructions",
+        "text": "For a Media District office, ask who lets the crew into the dock and when the freight elevator is available. Tell us which furniture needs to be taken apart and how the desks or boxes should be laid out at the new address."
+      }
+    ],
+    "checklistHeading": "Before you pick a start time",
+    "checklist": [
+      "Check curb restrictions at both ends",
+      "Confirm any building or dock hours",
+      "Allow time for a permit if the city requires one"
+    ],
+    "question": "Can you take furniture apart for a Burbank move?",
+    "answer": "We can disassemble and reassemble furniture as part of a move. List desks, bed frames and any other large pieces in your quote request so we can plan the work.",
+    "service": [
+      "Office moving",
+      "/commercial-moving"
+    ],
+    "photo": {
+      "width": 1440,
+      "height": 960,
+      "alt": "Burbank City Hall and its tower on Olive Avenue",
+      "caption": "Burbank City Hall",
+      "author": "Trougnouf (Benoit Brummer)",
+      "source": "https://commons.wikimedia.org/wiki/File:Burbank_City_Hall_(DSCF0794-DSCF0798).jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  {
+    "slug": "malibu",
+    "name": "Malibu",
+    "region": "Los Angeles County",
+    "heading": "Movers in Malibu",
+    "description": "Plan a Malibu move with Splendid Moving. Share your route, driveway or gate photos, and access details for the moving truck.",
+    "intro": "Moving near Point Dume, along PCH or up a canyon road? Send a photo of where the driveway meets the street. It helps us see how the truck can get in and how far the crew will carry things.",
+    "headingDetails": "The last turn matters in Malibu",
+    "directoryText": "PCH traffic, steep driveways and gated access",
+    "notes": [
+      {
+        "heading": "Check PCH close to your move date",
+        "text": "Malibu posts traffic advisories for closures, lane restrictions and other disruptions. Check the route as your move approaches, particularly if you’ve arranged a key handoff or need to be out by a specific time.",
+        "source": [
+          "Malibu traffic alerts",
+          "https://www.malibucity.org/alertcenter.aspx?CID=3"
+        ]
+      },
+      {
+        "heading": "Walk the driveway with the truck in mind",
+        "text": "Look for overhead branches, a steep break at the curb and room to turn around. If parking is farther down the road, tell us how far it is and whether there are outdoor steps to the door."
+      },
+      {
+        "heading": "Confirm the gate and the entrance",
+        "text": "If the property is gated or has a separate service entrance, find out which one the moving truck should use. A phone number for the person meeting the crew is helpful when the driveway is hard to spot."
+      }
+    ],
+    "checklistHeading": "Send photos from street level",
+    "checklist": [
+      "The approach from the main road",
+      "The gate, slope or sharpest turn",
+      "The parking spot and path to the door"
+    ],
+    "question": "Can I add packing to my Malibu move?",
+    "answer": "Yes. Tell us which rooms you want packed and flag large or fragile items. We’ll discuss the time and materials to include in the quote.",
+    "service": [
+      "Packing services",
+      "/packing-services-los-angeles"
+    ],
+    "photo": {
+      "width": 1440,
+      "height": 960,
+      "alt": "A sandy path along the bluffs at Point Dume with the Pacific Ocean in the distance",
+      "caption": "Point Dume, Malibu",
+      "author": "Cecily Breeding",
+      "source": "https://commons.wikimedia.org/wiki/File:Point_Dume_State_Beach_Malibu_CA_by_Cecily_Breeding.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "slug": "rancho-mirage",
+    "name": "Rancho Mirage",
+    "region": "Coachella Valley",
+    "heading": "Movers for Rancho Mirage",
+    "description": "Moving between Los Angeles and Rancho Mirage? Get a route-based quote and plan for gated access, delivery hours and desert heat.",
+    "intro": "Moving between Los Angeles and Rancho Mirage? Send us both addresses, your furniture list and the day you can take delivery. If you’re moving into a gated community, include its delivery entrance and hours.",
+    "headingDetails": "Set up the desert end of the move",
+    "directoryText": "LA-to-desert routes, gate access and summer timing",
+    "notes": [
+      {
+        "heading": "Check which gate can take a moving truck",
+        "text": "Rancho Mirage has gated neighborhoods and country club communities. Ask the guard desk or management office which entrance vendors use, what they need from the crew and when trucks are allowed in.",
+        "source": [
+          "City of Rancho Mirage neighborhood history",
+          "https://ranchomirageca.gov/CITY%20STAFF%20USE%20THIS%20FILE/Department%20Files/Planning/Historic%20Preservation%20Commission/Final-Report.pdf"
+        ]
+      },
+      {
+        "heading": "Plan around the afternoon heat",
+        "text": "For a summer move, ask about an early unloading window if the route and gate hours allow it. Keep medications and other heat-sensitive belongings with you so you can bring them into the house right away."
+      },
+      {
+        "heading": "Confirm when someone can take delivery",
+        "text": "If the new house is vacant or a second home, arrange for someone to meet the truck and show the crew where the furniture goes. Tell us about escrow or key timings when you ask for the quote."
+      }
+    ],
+    "checklistHeading": "For a quote between LA and the desert",
+    "checklist": [
+      "Both street addresses and the dates you can move",
+      "Your furniture list and any extra pickup stops",
+      "Delivery hours, vendor gate and the on-site contact"
+    ],
+    "question": "How is a Rancho Mirage move priced?",
+    "answer": "Send the full route, item list and access details at both ends. An LA-to-Rancho Mirage move is quoted from those details, so include any additional stops or date constraints up front.",
+    "service": [
+      "Long-distance moving",
+      "/long-distance-moving"
+    ],
+    "photo": {
+      "width": 1440,
+      "height": 960,
+      "alt": "Desert hills and the Coachella Valley from Bighorn Overlook",
+      "caption": "Bighorn Overlook, Rancho Mirage",
+      "author": "Ranchomirageca",
+      "source": "https://commons.wikimedia.org/wiki/File:Rancho_mirage_overlook.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  },
+  {
+    "slug": "long-beach",
+    "name": "Long Beach",
+    "region": "Los Angeles County",
+    "heading": "Movers in Long Beach",
+    "description": "Splendid Moving helps plan Long Beach moves around Ocean Boulevard loading docks, Belmont Shore parking and street-sweeping hours.",
+    "intro": "The truck might load from a dock behind an Ocean Boulevard tower or from the curb on a residential street in Belmont Shore. Tell us what’s available at each address so we can plan how to get your things in and out.",
+    "headingDetails": "Check both ends of your Long Beach move",
+    "directoryText": "Ocean Boulevard docks, Belmont Shore curbs and sweeping days",
+    "notes": [
+      {
+        "heading": "Read the signs for the day you’re moving",
+        "text": "Long Beach has metered parking on parts of Second Street in Belmont Shore and in Downtown. Side streets may have posted sweeping hours. Check the block where the truck would actually load, even if you usually park around the corner.",
+        "source": [
+          "Long Beach parking meters",
+          "https://www.longbeach.gov/parking/meters/"
+        ]
+      },
+      {
+        "heading": "Find your Ocean Boulevard loading entrance",
+        "text": "Ask the building manager for the exact entrance the truck should use and any height limit. If you need a key or a staff member to operate the freight elevator, confirm those details when booking."
+      },
+      {
+        "heading": "Show us the walk from the street",
+        "text": "For a house or apartment near the Naples canals, the address alone may tell us little about the path to the front door. Send a photo of the loading spot, any steps or narrow gates, and where the crew should enter."
+      }
+    ],
+    "checklistHeading": "Do a curb check before move day",
+    "checklist": [
+      "Take a picture of the signs at both addresses",
+      "Confirm the dock and elevator if either building has one",
+      "Note any stairs or long walk from truck to door"
+    ],
+    "question": "What if street sweeping overlaps with my move?",
+    "answer": "Tell us the posted hours when you request a quote. We can plan around your building’s loading spot, another legal spot or a start time outside the sweeping window.",
+    "service": [
+      "Local moving services",
+      "/local-moving"
+    ],
+    "photo": {
+      "width": 1440,
+      "height": 960,
+      "alt": "Rainbow Harbor, the lighthouse and the Long Beach skyline from above",
+      "caption": "Rainbow Harbor, Long Beach",
+      "author": "Eric Butler",
+      "source": "https://www.pexels.com/photo/aerial-view-of-rainbow-harbor-at-long-beach-california-10450701/",
+      "license": "Pexels License",
+      "licenseUrl": "https://www.pexels.com/license/"
+    }
+  }
+]

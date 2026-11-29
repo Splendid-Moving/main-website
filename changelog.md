@@ -2,6 +2,11 @@
 
 This file records meaningful changes and the checks actually performed. Earlier release history remains in the README, SEO plan and milestone records.
 
+## 2026-11-29 — Refresh the local photo and add seven service areas
+- Replaced the Local Moving hero and homepage card photo with the supplied Hollywood Sign crew photo, with a separate crop for the card and responsive WebP files.
+- Added the Service Areas directory and pages for Downtown Los Angeles, Hollywood, Irvine, Burbank, Malibu, Rancho Mirage and Long Beach. Each has an attributed location photo, address-specific moving advice, a quote path and its own sitemap and service markup.
+- Verified locally with 71 tests, all 26 public pages and 50 browser layout checks from 320px to 1440px. Reviewed desktop and phone screenshots and clicked through from the mobile directory to the quote form.
+
 ## 2026-11-25 — Improve priority service pages and the cost guide
 - Added direct service copy, clear published rates/minimum, contextual links and attributed company photography to apartment, small-move and packing pages. Added packing FAQs and an interactive hourly subtotal calculator to the cost guide, using the existing quote rates and explicit fee limits.
 - Verified locally: 70 tests, all 18 public pages, sixteen responsive browser checks, six crew/payment combinations, minimum/invalid/fractional hours, keyboard FAQs and no-JavaScript fallback. Desktop/mobile screenshots reviewed. Local Lighthouse accessibility and SEO both scored 100 on packing and the cost guide.

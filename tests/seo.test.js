@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { load } from 'cheerio';
 
 test('the SEO build publishes useful pages, linked metadata and a complete sitemap', () => {
@@ -13,7 +13,7 @@ test('the SEO build publishes useful pages, linked metadata and a complete sitem
     assert.equal(catalog.pages.filter(page => page.kind === 'service').length, 4);
     const sitemap = load(readFileSync('dist/sitemap.xml', 'utf8'), { xmlMode: true });
     const urls = sitemap('loc').map((_, node) => sitemap(node).text()).get();
-    assert.equal(urls.length, 18);
+    assert.equal(urls.length, 26);
     assert.equal(new Set(urls).size, urls.length);
     const titles = new Set();
     const descriptions = new Set();
@@ -42,6 +42,51 @@ test('the SEO build publishes useful pages, linked metadata and a complete sitem
     assert.ok(!existsSync('dist/seo'));
     assert.ok(!existsSync('dist/content'));
     assert.ok(!existsSync('dist/tests'));
+});
+
+test('each requested service area is discoverable and describes the right place', () => {
+    const directory = load(readFileSync('dist/service-areas.html', 'utf8'));
+    const sitemap = load(readFileSync('dist/sitemap.xml', 'utf8'), { xmlMode: true });
+    const home = load(readFileSync('dist/index.html', 'utf8'));
+    const local = load(readFileSync('dist/local-moving.html', 'utf8'));
+    const areas = [
+        ['downtown-los-angeles', 'Downtown Los Angeles', 'Place'],
+        ['hollywood', 'Hollywood', 'Place'],
+        ['irvine', 'Irvine', 'City'],
+        ['burbank', 'Burbank', 'City'],
+        ['malibu', 'Malibu', 'City'],
+        ['rancho-mirage', 'Rancho Mirage', 'City'],
+        ['long-beach', 'Long Beach', 'City'],
+    ];
+    assert.equal(directory('.area-card').length, areas.length);
+    const descriptions = new Set();
+    for (const [slug, name, placeType] of areas) {
+        const path = `/service-areas/${slug}`;
+        const url = `https://splendidmoving.com${path}`;
+        const $ = load(readFileSync(`dist${path}.html`, 'utf8'));
+        assert.ok(directory(`main a[href="${path}"]`).length, path);
+        assert.ok(home(`main a[href="${path}"]`).length, path);
+        assert.ok(local(`main a[href="${path}"]`).length, path);
+        assert.equal($('main h1').length, 1, path);
+        assert.equal($('link[rel="canonical"]').attr('href'), url);
+        const description = $('meta[name="description"]').attr('content');
+        assert.ok(description?.includes(name) || (slug === 'downtown-los-angeles' && description?.includes('Downtown LA')), path);
+        assert.ok(!descriptions.has(description), path);
+        descriptions.add(description);
+        const hero = $('.area-hero img');
+        assert.ok(hero.attr('alt'), path);
+        assert.match(hero.attr('srcset'), /-640\.webp 640w/, path);
+        const sitemapEntry = sitemap('url').filter((_, node) => sitemap(node).children('loc').text() === url);
+        assert.equal(sitemapEntry.length, 1, path);
+        assert.equal(sitemapEntry.find('image\\:loc').text(), `https://splendidmoving.com${hero.attr('src')}`, path);
+        assert.ok($('main a[href="/quote"]').length, path);
+        const graph = JSON.parse($('script[type="application/ld+json"]').text())['@graph'];
+        const service = graph.find(node => node['@type'] === 'Service');
+        assert.equal(service.areaServed.name, name);
+        assert.equal(service.areaServed['@type'], placeType);
+        const crumbs = graph.find(node => node['@type'] === 'BreadcrumbList');
+        assert.equal(crumbs.itemListElement[1].item, 'https://splendidmoving.com/service-areas');
+    }
 });
 
 test('published internal links and anchors resolve to actual public pages', () => {

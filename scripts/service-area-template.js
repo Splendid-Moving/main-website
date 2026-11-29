@@ -1,0 +1,86 @@
+// Renders the Service Areas directory and one moving page per location.
+// The copy and photo credits live in content/service-areas.json.
+import { breadcrumb, business, canonical, origin, escapeHtml as e } from './site-data.js';
+import { documentShell } from './site-template.js';
+
+export const directoryPath = 'service-areas';
+const directoryName = 'Service Areas';
+export const areaPath = area => `${directoryPath}/${area.slug}`;
+
+export function areaImage(area) {
+    return { ...area.photo, src: `/assets/images/service-areas/${area.slug}.webp`, small: `/assets/images/service-areas/${area.slug}-640.webp` };
+}
+
+function areaPhoto(area, isHero = false) {
+    const photo = areaImage(area);
+    const sizes = isHero
+        ? '(min-width: 1280px) 668px, (min-width: 900px) 54vw, calc(100vw - 48px)'
+        : '(min-width: 1280px) 293px, (min-width: 1188px) 24vw, (min-width: 898px) 31vw, (min-width: 608px) 46vw, calc(100vw - 48px)';
+    return `<img src="${e(photo.src)}" srcset="${e(photo.small)} 640w, ${e(photo.src)} ${photo.width}w" sizes="${sizes}" width="${photo.width}" height="${photo.height}" alt="${isHero ? e(photo.alt) : ''}" decoding="async" ${isHero ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
+}
+
+function photoCredit(photo) {
+    return `<a href="${e(photo.source)}">${e(photo.author)}</a> · <a href="${e(photo.licenseUrl)}">${e(photo.license)}</a> · Cropped and resized`;
+}
+
+function crumbs(area) {
+    return `<nav class="content-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>${area ? `<a href="/${directoryPath}">${directoryName}</a><span aria-hidden="true">/</span><span aria-current="page">${e(area.name)}</span>` : `<span aria-current="page">${directoryName}</span>`}</nav>`;
+}
+
+function areaLinks(areas) {
+    return `<ul class="area-links">${areas.map(area => `<li><a href="/${areaPath(area)}">${e(area.name)}</a></li>`).join('')}</ul>`;
+}
+
+export function renderAreaLinks(areas) {
+    return `<section class="area-discovery container" lang="en"><div><h2>Where we move</h2><a href="/${directoryPath}">Browse all service areas</a></div>${areaLinks(areas)}</section>`;
+}
+
+const quoteButton = '<a class="btn btn--primary" href="/quote">Get a free quote</a>';
+const phoneLink = '<a class="area-phone" href="tel:+13236452636">(323) 645-2636</a>';
+
+function renderNote(note) {
+    const reference = note.source || note.guide;
+    return `<div class="area-note"><h3>${e(note.heading)}</h3><p>${e(note.text)}</p>${reference ? `<a href="${e(reference[1])}">${e(reference[0])}</a>` : ''}</div>`;
+}
+
+export function renderAreaPage(area, areas) {
+    const path = areaPath(area);
+    const photo = areaImage(area);
+    const url = canonical(path);
+    const servedPlace = area.neighborhood
+        ? { '@type': 'Place', name: area.name, containedInPlace: { '@type': 'City', name: 'Los Angeles' } }
+        : { '@type': 'City', name: area.name };
+    const graph = [
+        business,
+        { '@type': 'Service', '@id': `${url}#service`, name: `Moving services for ${area.name}`, url, description: area.description, serviceType: 'Moving services', provider: { '@id': business['@id'] }, areaServed: servedPlace, image: `${origin}${photo.src}` },
+        breadcrumb(path, area.name, { path: directoryPath, title: directoryName }),
+    ];
+    const body = `<section class="area-hero"><div class="container">${crumbs(area)}<div class="area-hero__grid">
+        <div class="area-hero__copy"><h1>${e(area.heading)}</h1><p>${e(area.intro)}</p><div class="area-actions">${quoteButton}${phoneLink}</div></div>
+        <figure class="area-hero__photo">${areaPhoto(area, true)}<figcaption><span>${e(photo.caption)}</span><span>${photoCredit(photo)}</span></figcaption></figure>
+    </div></div></section>
+    <section class="container area-planning" aria-labelledby="area-planning-heading">
+        <div><h2 id="area-planning-heading">${e(area.headingDetails)}</h2><div class="area-notes">${area.notes.map(renderNote).join('')}</div></div>
+        <aside class="area-checklist" aria-labelledby="area-checklist-heading"><h2 id="area-checklist-heading">${e(area.checklistHeading)}</h2><ul>${area.checklist.map(item => `<li>${e(item)}</li>`).join('')}</ul></aside>
+    </section>
+    <section class="container area-answer"><h2>${e(area.question)}</h2><p>${e(area.answer)}</p><a href="${e(area.service[1])}">${e(area.service[0])}</a></section>
+    <section class="container area-next"><div><h2>Planning a move to or from ${e(area.name)}?</h2><p>Send your addresses, move date and item list for a quote.</p></div>${quoteButton}</section>
+    <nav class="container area-related" aria-label="Other service areas"><h2><a href="/${directoryPath}">More service areas</a></h2>${areaLinks(areas.filter(other => other.slug !== area.slug))}</nav>`;
+    return documentShell({ title: `${area.heading} | Splendid Moving`, description: area.description, path, body, graph, cover: photo, stylesheet: '/styles/service-areas.css' });
+}
+
+export function renderAreaDirectory(areas) {
+    const description = 'Explore Splendid Moving service areas in Los Angeles, Orange County and Rancho Mirage, with local tips on parking, loading and move-in access.';
+    const body = `<section class="area-directory-hero"><div class="container">${crumbs()}<h1>Where we move</h1><p>Find your area and see what to check before move day, from a Downtown LA freight elevator to a delivery gate in Rancho Mirage.</p></div></section>
+    <section class="container area-directory" aria-label="Service areas">
+        <ul class="area-directory__grid">${areas.map(area => `<li><a class="area-card" href="/${areaPath(area)}">${areaPhoto(area)}<div><p class="area-card__region">${e(area.region)}</p><h2>${e(area.name)}</h2><p class="area-card__details">${e(area.directoryText)}</p></div></a></li>`).join('')}</ul>
+        <details class="area-credits"><summary>Photo credits</summary><ul>${areas.map(area => `<li>${e(area.photo.caption)} — ${photoCredit(area.photo)}</li>`).join('')}</ul></details>
+    </section>
+    <section class="container area-next"><div><h2>Have your addresses handy?</h2><p>Send us the details for a quote on your route.</p></div>${quoteButton}</section>`;
+    const graph = [
+        business,
+        { '@type': 'CollectionPage', name: directoryName, url: canonical(directoryPath), description, mainEntity: { '@type': 'ItemList', itemListElement: areas.map((area, index) => ({ '@type': 'ListItem', position: index + 1, name: area.name, url: canonical(areaPath(area)) })) } },
+        breadcrumb(directoryPath, directoryName),
+    ];
+    return documentShell({ title: 'Moving Service Areas | Splendid Moving', description, path: directoryPath, body, graph, stylesheet: '/styles/service-areas.css' });
+}

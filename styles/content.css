@@ -183,3 +183,28 @@
 @media (max-width: 499px) {
     .moving-cost-calculator fieldset:not([hidden]) { grid-template-columns: 1fr; }
 }
+
+/* Compact service-area links for the homepage, Local Moving and location pages. */
+.area-discovery {
+    display: grid;
+    align-items: start;
+    gap: 16px 36px;
+    padding-block: 32px 44px;
+    border-top: 1px solid var(--gray-200);
+}
+.area-discovery h2 { color: var(--primary); font-size: clamp(1.45rem, 3vw, 2rem); margin-bottom: 4px; }
+.area-discovery > div > a { color: var(--link-on-light); font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; }
+.area-links { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.area-links a {
+    display: block;
+    padding: 8px 13px;
+    color: var(--primary);
+    border: 1px solid var(--gray-200);
+    border-radius: 6px;
+    font-size: .87rem;
+    font-weight: 700;
+}
+.area-links a:hover { color: var(--link-on-light); border-color: var(--link-on-light); text-decoration: underline; }
+@media (min-width: 760px) {
+    .area-discovery { grid-template-columns: auto 1fr; }
+}

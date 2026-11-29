@@ -1070,6 +1070,10 @@ h4 {
     mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 100%);
 }
 
+.service-card__photo--local {
+    object-position: center 39%;
+}
+
 .service-card::before {
     content: '';
     position: absolute;
@@ -2381,8 +2385,17 @@ h4 {
     object-position: center 65%;
 }
 
+.service-photo-hero--local {
+    background: var(--gray-50);
+}
+
+.service-photo-hero--local picture {
+    max-width: 800px;
+    margin-inline: auto;
+}
+
 .service-photo-hero--local img {
-    object-position: center 46%;
+    object-position: center 38%;
 }
 
 .service-photo-hero--commercial img {
@@ -2403,6 +2416,10 @@ h4 {
     .service-photo-hero {
         height: auto;
         aspect-ratio: 4 / 3;
+    }
+
+    .service-photo-hero--local {
+        aspect-ratio: 6 / 5;
     }
 
     .service-photo-hero--long-distance {

@@ -61,7 +61,7 @@ Native date fields and other controls are constrained to the card’s width. All
 
 ### Website analytics
 
-All 18 public pages load `scripts/analytics.js`, which connects production visits to Google Analytics property `433959940`, web stream `7782345323` (`G-SRG0H6LFG5`). This is the existing `splendidmoving.com` property accessible through Treg. Vercel Analytics remains enabled alongside Google Analytics.
+All public pages load `scripts/analytics.js`, which connects production visits to Google Analytics property `433959940`, web stream `7782345323` (`G-SRG0H6LFG5`). This is the existing `splendidmoving.com` property accessible through Treg. Vercel Analytics remains enabled alongside Google Analytics.
 
 The shared tag runs only on `splendidmoving.com` and `www.splendidmoving.com`; localhost and Vercel preview domains do not send Google Analytics events. Google handles standard page-view measurement. This setup does not add custom quote-submission or completed-call conversion events.
 
@@ -81,9 +81,9 @@ Automated checks cover rates/rounding, long-distance/manual cases, Google outage
 
 ## Service photos
 
-The three homepage service cards use faded job photos in place of their former icons. The three main service pages open with image-only photo banners above their existing introductions. The revised local photo shows three crew members in matching navy Splendid shirts from Yelp. The commercial photo is a company-posted Google Maps image of wrapped furniture with no people. The long-distance highway photo was generated with the built-in image tool and shows a clean road through green mountain foothills. Attribution, original sources and the full generation prompt are in `design/service-photos/README.md`.
+The three homepage service cards use faded job photos in place of their former icons. The three main service pages open with image-only photo banners above their existing introductions. The Local Moving photo is the supplied `content/spl.jpg`, showing two Splendid crew members looking toward the Hollywood Sign. Its 640px and 750px WebP versions are used on the homepage card and service page. The commercial photo is a company-posted Google Maps image of wrapped furniture with no people. The long-distance highway photo was generated with the built-in image tool and shows a clean road through green mountain foothills. Attribution, original sources and the full generation prompt are in `design/service-photos/README.md`.
 
-Only six optimized delivery images in `assets/images/services/` are published (about 54–329 KiB each). Phones receive 640px versions; desktop banners use larger sources. Both use deliberate crops that keep the crew's faces and shirt logos visible. Edit banner layout and card fades in `styles/styles.css`, and markup in `index.html` plus the three root service HTML files. The service pages also use their corresponding photos for social previews.
+Only six optimized delivery images in `assets/images/services/` are published (about 54–329 KiB each). Phones receive 640px versions; desktop banners use larger sources. The Local Moving card and banner use separate crops that keep the Hollywood Sign and the crew in view. Edit banner layout and card fades in `styles/styles.css`, and markup in `index.html` plus the three root service HTML files. The service pages also use their corresponding photos for social previews.
 
 Replacement photography release `e3cc7fb` was verified live after Vercel reported success. All 18 public HTML pages, the stylesheet and six photo files match the tested build byte for byte. Eight live desktop/mobile browser checks passed with loaded replacement images and no horizontal overflow. The 67 automated tests and 18-page site validation also pass. Screenshots and the production comparison report are saved under ignored `output/playwright/service-photos/revision/`.
 
@@ -99,11 +99,17 @@ Replacement photography release `e3cc7fb` was verified live after Vercel reporte
 
 ## SEO content and monitoring
 
-The November 4, 2026 release adds four service pages (apartments, small moves, packing with a move, and small offices), eight planning guides, and `/blog`. Edit metadata and related links in `content/pages.json`; edit bodies in `content/landing/` and `content/blog/`. Run the build to generate real HTML, an 18-URL sitemap and the eight-article RSS feed. Generated output is ignored by Git. `dist/sitemap.xml` and `dist/robots.txt` are generated; there are no separate root copies to maintain. Existing pages remain root HTML sources, with common metadata/schema and discovery links applied during the build.
+The November 4, 2026 release adds four service pages (apartments, small moves, packing with a move, and small offices), eight planning guides, and `/blog`. Edit metadata and related links in `content/pages.json`; edit bodies in `content/landing/` and `content/blog/`. Run the build to generate real HTML, the sitemap and the eight-article RSS feed. Generated output is ignored by Git. `dist/sitemap.xml` and `dist/robots.txt` are generated; there are no separate root copies to maintain. Existing pages remain root HTML sources, with common metadata/schema and discovery links applied during the build.
 
 `SEO_PLAN.md` records scope and checks; `.agents/product-marketing.md` records supported claims and voice. New copy uses the shared `copywriting` skill. Keywords in the catalog are targeting hypotheses; search volume and ranking gains have not been invented. New content is in English, with English guides identified in translated navigation.
 
 The build removes self-serving aggregate review markup, adds MovingCompany/Service/BlogPosting/BreadcrumbList data, and creates relevant permanent redirects for four retired URLs. It serves responsive WebP hero images (about 210 KiB desktop and 79 KiB mobile). The original full-size image stays in source but is excluded from deployed output. Quote calculation and submission code are unchanged.
+
+### Service Areas
+
+The `/service-areas` directory links to Downtown Los Angeles, Hollywood, Irvine, Burbank, Malibu, Rancho Mirage and Long Beach. The homepage and Local Moving page also link directly to the seven areas. Each page has its own location photo, loading and access advice, practical checklist and quote link.
+
+Edit copy, municipal references and photo credits in `content/service-areas.json`. Responsive WebP files live in `assets/images/service-areas/`. The build uses `scripts/service-area-template.js` to generate HTML, breadcrumbs, area-specific service data, social previews and sitemap entries. Irvine and Rancho Mirage pages focus on moves to or from the area, with the Rancho Mirage page specifically describing the Los Angeles route.
 
 ### November 25 priority-page improvements
 

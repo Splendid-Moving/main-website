@@ -7,13 +7,16 @@ import { marked } from 'marked';
 import { load } from 'cheerio';
 import { business, origin, published, canonical, breadcrumb, jsonLd, fontLinks, escapeHtml as e } from './site-data.js';
 import { contentCard, renderContentPage, renderBlogIndex } from './site-template.js';
+import { areaPath, areaImage, directoryPath, renderAreaLinks, renderAreaDirectory, renderAreaPage } from './service-area-template.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = join(root, 'dist');
 const catalog = JSON.parse(readFileSync(join(root, 'content/pages.json'), 'utf8'));
+const areas = JSON.parse(readFileSync(join(root, 'content/service-areas.json'), 'utf8'));
+const areaRelease = '2026-11-29';
 const existing = [
-    { file: 'index.html', path: '/', name: 'Splendid Moving', modified: '2026-11-18' },
-    { file: 'local-moving.html', path: 'local-moving', name: 'Local moving', service: 'Local moving services', modified: '2026-11-18' },
+    { file: 'index.html', path: '/', name: 'Splendid Moving', modified: areaRelease },
+    { file: 'local-moving.html', path: 'local-moving', name: 'Local moving', service: 'Local moving services', modified: areaRelease },
     { file: 'long-distance-moving.html', path: 'long-distance-moving', name: 'Long-distance moving', service: 'Long-distance moving services', modified: '2026-11-18' },
     { file: 'commercial-moving.html', path: 'commercial-moving', name: 'Commercial moving', service: 'Commercial moving services', modified: '2026-11-18' },
     { file: 'quote.html', path: 'quote', name: 'Request a moving quote' },
@@ -65,10 +68,13 @@ for (const page of existing) {
     if (page.path !== 'quote') {
         $('#nav-menu').append('<li class="nav__item"><a href="/blog" class="nav__link" data-i18n="nav.guides">Moving guides</a></li>');
         $('.footer__column').first().find('ul').append('<li><a href="/blog" data-i18n="nav.guides">Moving guides</a></li>');
+        $('.footer__column').first().find('ul').append(`<li><a href="/${directoryPath}" lang="en">Service areas</a></li>`);
         const related = relatedByPage[page.path] || relatedByPage['local-moving'];
         const cards = related.map(path => catalog.pages.find(item => item.path === path)).map(contentCard).join('');
         $('main').append(`<section class="related-reads container" lang="en"><h2>${page.path === '/' ? 'Find the help your move needs' : 'Work out the details of your move'}</h2><div class="reading-grid${page.path === '/' ? ' reading-grid--services' : ''}">${cards}</div><p class="related-reads__all"><a href="/blog">Browse all moving guides</a></p></section>`);
     }
+    if (page.path === '/') $('#services').after(renderAreaLinks(areas));
+    if (page.path === 'local-moving') $('main').append(renderAreaLinks(areas));
     writePage(page.file.replace('.html', ''), $.html());
 }
 
@@ -84,14 +90,24 @@ for (const page of catalog.pages) {
 }
 writePage('blog', renderBlogIndex(catalog.pages, catalog.published));
 
-const paths = [...existing.map(page => page.path), 'blog', ...catalog.pages.map(page => page.path)];
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${paths.map(path => {
-    const image = catalog.pages.find(page => page.path === path)?.image;
-    const modified = catalog.pages.find(page => page.path === path)?.modified || existing.find(page => page.path === path)?.modified || published;
+writePage(directoryPath, renderAreaDirectory(areas));
+for (const area of areas) {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(area.slug)) throw new Error(`Invalid service area slug: ${area.slug}`);
+    writePage(areaPath(area), renderAreaPage(area, areas));
+}
+
+const publicPages = [
+    ...existing,
+    { path: 'blog' },
+    ...catalog.pages,
+    { path: directoryPath, modified: areaRelease },
+    ...areas.map(area => ({ path: areaPath(area), modified: area.modified || areaRelease, image: areaImage(area) })),
+];
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${publicPages.map(({ path, image, modified = published }) => {
     return `  <url><loc>${e(canonical(path))}</loc><lastmod>${modified}</lastmod>${image ? `<image:image><image:loc>${e(`${origin}${image.src}`)}</image:loc></image:image>` : ''}</url>`;
 }).join('\n')}\n</urlset>\n`;
 writeFileSync(join(output, 'sitemap.xml'), sitemap);
 writeFileSync(join(output, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
 const feed = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Splendid Moving guides</title><link>${origin}/blog</link><description>Practical moving guides for Los Angeles.</description><language>en-us</language>${catalog.pages.filter(page => page.kind === 'article').map(page => `<item><title>${e(page.heading)}</title><link>${canonical(page.path)}</link><guid isPermaLink="true">${canonical(page.path)}</guid><description>${e(page.description)}</description><pubDate>${new Date(`${catalog.published}T00:00:00Z`).toUTCString()}</pubDate></item>`).join('')}</channel></rss>\n`;
 writeFileSync(join(output, 'feed.xml'), feed);
-console.log(`Built ${paths.length} public pages, sitemap and RSS feed in dist/.`);
+console.log(`Built ${publicPages.length} public pages, sitemap and RSS feed in dist/.`);

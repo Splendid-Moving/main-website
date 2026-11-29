@@ -2,6 +2,8 @@
 
 These sources supply the three homepage service cards and the image-only banners on the three main service pages. Only the optimized WebP files in `assets/images/services/` are included in the public build.
 
+The current Local Moving card and banner use the company-supplied `content/spl.jpg`, with two crew members facing the Hollywood Sign. The earlier photo selection below documents the prior release.
+
 ## Current real photos
 
 The November 18 revision replaces the earlier photos of movers without company shirts. Real photographs are resized and compressed for delivery; all fading and responsive framing happen in CSS.

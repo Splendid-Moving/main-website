@@ -22,11 +22,14 @@ export const business = {
 export const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 export const jsonLd = graph => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`;
 export const canonical = path => `${origin}${path === '/' ? '/' : `/${path}`}`;
-export const breadcrumb = (path, title, isArticle = false) => ({
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
-        ...(isArticle ? [{ '@type': 'ListItem', position: 2, name: 'Moving guides', item: `${origin}/blog` }] : []),
-        { '@type': 'ListItem', position: isArticle ? 3 : 2, name: title, item: canonical(path) },
-    ],
-});
+export function breadcrumb(path, title, parent) {
+    const items = [{ path: '/', title: 'Home' }];
+    if (parent) items.push(parent);
+    items.push({ path, title });
+    return {
+        '@type': 'BreadcrumbList',
+        itemListElement: items.map((item, index) => ({
+            '@type': 'ListItem', position: index + 1, name: item.title, item: canonical(item.path),
+        })),
+    };
+}
