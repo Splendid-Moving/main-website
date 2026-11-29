@@ -105,9 +105,13 @@ The November 4, 2026 release adds four service pages (apartments, small moves, p
 
 The build removes self-serving aggregate review markup, adds MovingCompany/Service/BlogPosting/BreadcrumbList data, and creates relevant permanent redirects for four retired URLs. It serves responsive WebP hero images (about 210 KiB desktop and 79 KiB mobile). The original full-size image stays in source but is excluded from deployed output. Quote calculation and submission code are unchanged.
 
+### Shared header
+
+The header in `index.html` is the source for all built pages. `scripts/site-header.js` reuses its menu and starts interior pages in the homepage's compact scrolled style. Homepage section links point back home from interior pages. The quote CTA on `/quote` jumps to the form on the current page. The menu translates on English-only content pages while those pages' bodies stay marked as English.
+
 ### Service Areas
 
-The `/service-areas` directory links to Downtown Los Angeles, Hollywood, Irvine, Burbank, Malibu, Rancho Mirage and Long Beach. The homepage and Local Moving page also link directly to the seven areas. Each page has its own location photo, loading and access advice, practical checklist and quote link.
+The `/service-areas` directory links to Downtown Los Angeles, Hollywood, Irvine, Burbank, Malibu, Rancho Mirage and Long Beach. The homepage and Local Moving page also link directly to the seven areas. Each page has its own location photo, loading and access advice, practical checklist and quote link. Required photo attributions are listed on the separate `/image-credits` page linked from the relevant footers.
 
 Edit copy, municipal references and photo credits in `content/service-areas.json`. Responsive WebP files live in `assets/images/service-areas/`. The build uses `scripts/service-area-template.js` to generate HTML, breadcrumbs, area-specific service data, social previews and sitemap entries. Irvine and Rancho Mirage pages focus on moves to or from the area, with the Rancho Mirage page specifically describing the Los Angeles route.
 

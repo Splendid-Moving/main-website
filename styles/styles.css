@@ -314,7 +314,7 @@ h4 {
 }
 
 /* Force white color on scroll with high specificity - DESKTOP ONLY */
-@media (min-width: 1024px) {
+@media (min-width: 1152px) {
 
     body .header.scrolled .nav__link,
     body .header.header--solid .nav__link,
@@ -339,7 +339,7 @@ h4 {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: var(--header-height);
+
 }
 
 .nav__logo {
@@ -367,6 +367,7 @@ h4 {
 .nav__menu {
     display: none;
     gap: var(--space-xl);
+    list-style: none;
 }
 
 .nav__link {
@@ -425,11 +426,6 @@ h4 {
     transition: all var(--transition-base);
 }
 
-.header.scrolled .nav__toggle span,
-.header.header--solid .nav__toggle span {
-    background: var(--white);
-}
-
 /* Mobile Menu Active State */
 .nav__menu {
     display: flex;
@@ -439,6 +435,7 @@ h4 {
     width: 80%;
     max-width: 320px;
     height: 100vh;
+    height: 100dvh;
     background: var(--white);
     flex-direction: column;
     padding: calc(80px + var(--space-xl)) var(--space-xl) var(--space-xl);
@@ -468,26 +465,6 @@ h4 {
     color: var(--secondary);
 }
 
-/* Mobile menu overlay */
-.nav__menu::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: -100vw;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(0, 0, 0, 0.5);
-    opacity: 0;
-    visibility: hidden;
-    transition: all var(--transition-base);
-    z-index: -1;
-}
-
-.nav__menu.active::before {
-    opacity: 1;
-    visibility: visible;
-}
-
 /* Hamburger animation */
 .nav__toggle.active span:nth-child(1) {
     transform: rotate(45deg) translate(5px, 5px);
@@ -503,8 +480,35 @@ h4 {
     background: var(--primary);
 }
 
+@media (max-width: 1151px) {
+    .header:has(.nav__menu.active) {
+        z-index: calc(var(--z-modal) + 1);
+    }
+
+    .header:has(.nav__menu.active)::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        height: 100dvh;
+        background: rgb(0 0 0 / 48%);
+        z-index: 102;
+    }
+
+    .nav__menu:not(.active) {
+        display: none;
+    }
+
+    .nav__menu.active {
+        overflow-y: auto;
+    }
+}
+
 /* Desktop Navigation */
-@media (min-width: 1024px) {
+@media (min-width: 1152px) {
+    .nav {
+        column-gap: 16px;
+    }
+
     .nav__menu {
         position: static;
         width: auto;
@@ -515,6 +519,7 @@ h4 {
         padding: 0;
         box-shadow: none;
         display: flex;
+        gap: clamp(14px, 6vw - 55px, 32px);
     }
 
     .nav__menu .nav__link {
@@ -522,10 +527,12 @@ h4 {
         font-size: 0.9375rem;
         padding: 0;
         border-bottom: none;
+        white-space: nowrap;
     }
 
-    .nav__menu::before {
-        display: none;
+    .nav__actions {
+        gap: clamp(12px, 1.6vw, 24px);
+        white-space: nowrap;
     }
 
     .nav__phone {
@@ -540,6 +547,18 @@ h4 {
         display: none;
     }
 }
+
+@media (min-width: 1152px) and (max-width: 1279px) {
+    .nav__actions .lang-toggle {
+        margin-right: 0;
+    }
+
+    .nav__actions .nav__cta {
+        padding-inline: 18px;
+    }
+}
+
+#services, #pricing, #process, #testimonials, #faq { scroll-margin-top: 88px; }
 
 /* ===================================
    Hero Section
@@ -2363,7 +2382,8 @@ h4 {
    Page Hero (for inner pages)
    =================================== */
 
-.service-page .header {
+.service-page .header,
+.quote-page .header {
     position: sticky;
 }
 
@@ -2404,12 +2424,6 @@ h4 {
 
 .service-photo-hero + .page-hero {
     padding-top: var(--space-2xl);
-}
-
-@media (max-width: 1023px) {
-    .service-page .nav__menu:not(.active) {
-        display: none;
-    }
 }
 
 @media (max-width: 767px) {
@@ -3045,8 +3059,8 @@ body {
     transition: opacity 0.15s ease;
 }
 
-/* Mobile responsive */
-@media (max-width: 768px) {
+/* Keep the language toggle inside the menu at all mobile navigation widths. */
+@media (max-width: 1151px) {
     .nav__actions .lang-toggle {
         display: none;
     }

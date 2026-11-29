@@ -20,32 +20,12 @@
     }
 
     /**
-     * Determine the correct path prefix based on page location.
-     * Pages in the root get 'assets/...', pages in subfolders would get '../assets/...'
-     */
-    function getBasePath() {
-        // Check if we are in the root or a subdirectory
-        // If we are in pages/, the script src is "../scripts/i18n.js"
-        // If we are in root, the script src is "scripts/i18n.js"
-
-        const scripts = document.querySelectorAll('script[src*="i18n.js"]');
-        if (scripts.length > 0) {
-            const src = scripts[0].getAttribute('src');
-            if (src.includes('../')) {
-                return '../assets/';
-            }
-        }
-        return 'assets/';
-    }
-
-    /**
      * Fetch translations JSON for a given language.
      */
     async function loadTranslations(lang) {
         if (translationsCache[lang]) return translationsCache[lang];
         try {
-            const basePath = getBasePath();
-            const response = await fetch(basePath + `data/translations/${lang}.json`);
+            const response = await fetch(`/assets/data/translations/${lang}.json`);
             const data = await response.json();
             translationsCache[lang] = data;
             return data;
@@ -61,7 +41,9 @@
      * For 'ko', we swap in the Korean translation.
      */
     async function applyLanguage(lang) {
-        const elements = document.querySelectorAll('[data-i18n]');
+        const headerOnly = document.body.classList.contains('content-page');
+        const content = headerOnly ? document.getElementById('header') : document;
+        const elements = content.querySelectorAll('[data-i18n]');
 
         if (lang === 'en') {
             // Restore original English content
@@ -106,14 +88,13 @@
             });
         }
 
-        // Update the <html> lang attribute
-        document.documentElement.lang = lang;
-
-        // Update toggle button state
+        if (headerOnly) {
+            content.lang = lang;
+        } else {
+            document.documentElement.lang = lang;
+            toggleDisclaimer(lang);
+        }
         updateToggleUI(lang);
-
-        // Show/hide Korean language disclaimer banner
-        toggleDisclaimer(lang);
         window.dispatchEvent(new CustomEvent('splendid:language', { detail: lang }));
     }
 

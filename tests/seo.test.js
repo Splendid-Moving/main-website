@@ -89,6 +89,33 @@ test('each requested service area is discoverable and describes the right place'
     }
 });
 
+test('all public page types share the homepage header and keep image credits out of the content', () => {
+    const sitemap = load(readFileSync('dist/sitemap.xml', 'utf8'), { xmlMode: true });
+    const paths = sitemap('url > loc').map((_, node) => new URL(sitemap(node).text()).pathname).get();
+    const home = load(readFileSync('dist/index.html', 'utf8'));
+    const expectedLinks = home('#nav-menu a').map((_, node) => {
+        const href = home(node).attr('href');
+        return href.startsWith('#') ? `/${href}` : href;
+    }).get();
+
+    for (const path of [...paths, '/image-credits']) {
+        const $ = load(readFileSync(path === '/' ? 'dist/index.html' : `dist${path}.html`, 'utf8'));
+        assert.equal($('#header').length, 1, path);
+        assert.equal($('#header').hasClass('header--solid'), path !== '/', path);
+        assert.equal($('#header .nav__logo img').attr('src'), '/assets/images/brand-logo-320.webp');
+        assert.equal($('#nav-toggle').attr('aria-controls'), 'nav-menu');
+        if (path !== '/') assert.deepEqual($('#nav-menu a').map((_, node) => $(node).attr('href')).get(), expectedLinks, path);
+        assert.equal($('#header .nav__cta').attr('href'), path === '/quote' ? '#quote-form' : '/quote');
+        assert.equal($('main .area-hero__photo a, main .service-hero-photo a, main .area-credits').length, 0, path);
+    }
+
+    const directory = load(readFileSync('dist/service-areas.html', 'utf8'));
+    assert.equal(directory('footer a[href="/image-credits"]').length, 1);
+    const credits = load(readFileSync('dist/image-credits.html', 'utf8'));
+    assert.equal(credits('meta[name="robots"]').attr('content'), 'noindex');
+    assert.equal(credits('main a[href^="https://creativecommons.org/"]').length, 5);
+});
+
 test('published internal links and anchors resolve to actual public pages', () => {
     execFileSync(process.execPath, ['scripts/validate-site.js'], { stdio: 'pipe' });
 });

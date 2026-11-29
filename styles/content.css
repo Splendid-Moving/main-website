@@ -4,10 +4,6 @@
 .content-skip { position: absolute; left: 1rem; top: -6rem; z-index: 1000; background: #fff; color: #032449; padding: .8rem 1rem; }
 .content-skip:focus { top: 1rem; }
 .content-page a:focus-visible { outline: 3px solid #188bf6; outline-offset: 4px; }
-.content-header { background: #032449 !important; }
-.content-header .nav__logo { width: 140px; height: 64px; overflow: hidden; }
-.content-header .nav__logo .nav__logo-img { width: 140px; height: 140px; max-width: none; flex-shrink: 0; }
-.content-header .nav__menu { list-style: none; }
 .content-hero { background: #f6f9ff; padding: 140px 0 60px; border-bottom: 1px solid #e2e8f0; }
 .content-hero h1 { max-width: 950px; color: #032449; font-size: clamp(2.2rem, 4.6vw, 3.9rem); line-height: 1.12; letter-spacing: -.035em; margin: 14px 0 22px; }
 .content-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; font-size: .82rem; color: #64748b; margin-bottom: 32px; }
@@ -28,7 +24,6 @@
 .service-hero-photo { margin: 0; width: 100%; max-width: 440px; justify-self: center; }
 .service-hero-photo img { display: block; width: 100%; aspect-ratio: 1.12; object-fit: cover; object-position: 50% 60%; border-radius: 14px; }
 .service-hero-photo figcaption { color: #d2e3f8; font-size: .75rem; line-height: 1.65; margin-top: 12px; }
-.service-hero-photo figcaption a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .moving-cost-calculator { margin: 24px 0 34px; padding: clamp(22px, 4vw, 32px); border: 1px solid #c9def5; border-radius: 14px; background: #f2f7ff; color: #032449; }
 .moving-cost-calculator fieldset { border: 0; padding: 0; margin: 24px 0; min-width: 0; }
 .moving-cost-calculator fieldset:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }

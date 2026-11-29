@@ -15,42 +15,11 @@
 .quote-page [hidden] {
   display: none !important;
 }
-.quote-page .quote-page__header {
-  position: static;
-  background: #032449;
-  border: 0;
-  padding: 0;
-  box-shadow: none;
-}
-.quote-page__header .nav {
-  height: 80px;
-}
-.quote-page__header .nav__logo {
-  width: 160px;
-  height: 76px;
-  overflow: hidden;
-}
-.quote-page__header .nav__logo-img {
-  width: 160px;
-  height: 160px;
-  max-width: none;
-  flex-shrink: 0;
-}
-.quote-page__header .nav__actions {
-  margin-left: auto;
-  gap: 24px;
-}
-.quote-page__phone {
-  color: #fff;
-  font-weight: 500;
-  font-size: 0.9375rem;
-  white-space: nowrap;
-}
 .quote-shell {
   width: min(100% - 40px, 600px);
   margin: auto;
   padding: 52px 0 36px;
-  scroll-margin-top: 28px;
+  scroll-margin-top: 88px;
 }
 .quote-brandline {
   text-align: center;
@@ -483,27 +452,6 @@
   border: 0;
 }
 @media (max-width: 767px) {
-  .quote-page__header .nav {
-    height: 72px;
-    gap: 12px;
-  }
-  .quote-page__header .nav__actions {
-    gap: 12px;
-  }
-  .quote-page__header .nav__actions .lang-toggle {
-    display: flex;
-  }
-  .quote-page__header .nav__logo {
-    width: 140px;
-    height: 68px;
-  }
-  .quote-page__header .nav__logo-img {
-    width: 140px;
-    height: 140px;
-  }
-  .quote-page__phone {
-    display: none;
-  }
   .quote-shell {
     width: min(100% - 32px, 540px);
     padding-top: 30px;

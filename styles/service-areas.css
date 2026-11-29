@@ -29,16 +29,11 @@
     background: var(--gray-200);
 }
 .area-hero__photo figcaption {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 2px 10px;
     color: var(--gray-600);
     font-size: .75rem;
     line-height: 1.6;
     margin-top: 8px;
 }
-.area-hero__photo figcaption a, .area-credits a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
 .area-planning { display: grid; gap: 28px; align-items: start; }
 .area-planning, .area-directory { padding-block: clamp(38px, 6vw, 78px) 0; }
@@ -118,9 +113,6 @@
 .area-card h2 { color: var(--primary); font-size: 1.4rem; line-height: 1.2; margin: 4px 0 6px; }
 .area-card__region { color: var(--link-on-light); font-size: .8rem; font-weight: 700; }
 .area-card__details { color: var(--gray-700); font-size: .89rem; line-height: 1.5; }
-.area-credits { margin-top: 22px; font-size: .8rem; color: var(--gray-600); }
-.area-credits summary { width: fit-content; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-.area-credits ul { padding-left: 20px; margin-top: 10px; line-height: 1.8; }
 
 @media (min-width: 760px) {
     .area-planning { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(32px, 7vw, 104px); }

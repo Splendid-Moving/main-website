@@ -19,8 +19,16 @@ function areaPhoto(area, isHero = false) {
     return `<img src="${e(photo.src)}" srcset="${e(photo.small)} 640w, ${e(photo.src)} ${photo.width}w" sizes="${sizes}" width="${photo.width}" height="${photo.height}" alt="${isHero ? e(photo.alt) : ''}" decoding="async" ${isHero ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
 }
 
-function photoCredit(photo) {
-    return `<a href="${e(photo.source)}">${e(photo.author)}</a> · <a href="${e(photo.licenseUrl)}">${e(photo.license)}</a> · Cropped and resized`;
+function needsAttribution(area) {
+    return area.photo.license.startsWith('CC BY');
+}
+
+export function renderImageCredits(areas) {
+    const credits = areas.filter(needsAttribution).map(({ name, photo }) =>
+        `<li><a href="${e(photo.source)}">${e(photo.title || photo.caption)}</a> by ${e(photo.author)} (${e(name)}), <a href="${e(photo.licenseUrl)}">${e(photo.license)}</a>.</li>`
+    ).join('');
+    const body = `<section class="content-hero"><div class="container"><h1>Image credits</h1><p class="content-deck">The service area pages use adapted versions of these photographs.</p></div></section><div class="container article-layout"><div class="article-body"><ul>${credits}</ul><p><a href="/${directoryPath}">Back to service areas</a></p></div></div>`;
+    return documentShell({ title: 'Image Credits | Splendid Moving', description: 'Credits and licenses for the service area photographs on Splendid Moving.', path: 'image-credits', body, graph: [breadcrumb('image-credits', 'Image credits')], noIndex: true });
 }
 
 function crumbs(area) {
@@ -57,7 +65,7 @@ export function renderAreaPage(area, areas) {
     ];
     const body = `<section class="area-hero"><div class="container">${crumbs(area)}<div class="area-hero__grid">
         <div class="area-hero__copy"><h1>${e(area.heading)}</h1><p>${e(area.intro)}</p><div class="area-actions">${quoteButton}${phoneLink}</div></div>
-        <figure class="area-hero__photo">${areaPhoto(area, true)}<figcaption><span>${e(photo.caption)}</span><span>${photoCredit(photo)}</span></figcaption></figure>
+        <figure class="area-hero__photo">${areaPhoto(area, true)}<figcaption>${e(photo.caption)}</figcaption></figure>
     </div></div></section>
     <section class="container area-planning" aria-labelledby="area-planning-heading">
         <div><h2 id="area-planning-heading">${e(area.headingDetails)}</h2><div class="area-notes">${area.notes.map(renderNote).join('')}</div></div>
@@ -66,7 +74,7 @@ export function renderAreaPage(area, areas) {
     <section class="container area-answer"><h2>${e(area.question)}</h2><p>${e(area.answer)}</p><a href="${e(area.service[1])}">${e(area.service[0])}</a></section>
     <section class="container area-next"><div><h2>Planning a move to or from ${e(area.name)}?</h2><p>Send your addresses, move date and item list for a quote.</p></div>${quoteButton}</section>
     <nav class="container area-related" aria-label="Other service areas"><h2><a href="/${directoryPath}">More service areas</a></h2>${areaLinks(areas.filter(other => other.slug !== area.slug))}</nav>`;
-    return documentShell({ title: `${area.heading} | Splendid Moving`, description: area.description, path, body, graph, cover: photo, stylesheet: '/styles/service-areas.css' });
+    return documentShell({ title: `${area.heading} | Splendid Moving`, description: area.description, path, body, graph, cover: photo, imageCredits: needsAttribution(area), stylesheet: '/styles/service-areas.css' });
 }
 
 export function renderAreaDirectory(areas) {
@@ -74,7 +82,6 @@ export function renderAreaDirectory(areas) {
     const body = `<section class="area-directory-hero"><div class="container">${crumbs()}<h1>Where we move</h1><p>Find your area and see what to check before move day, from a Downtown LA freight elevator to a delivery gate in Rancho Mirage.</p></div></section>
     <section class="container area-directory" aria-label="Service areas">
         <ul class="area-directory__grid">${areas.map(area => `<li><a class="area-card" href="/${areaPath(area)}">${areaPhoto(area)}<div><p class="area-card__region">${e(area.region)}</p><h2>${e(area.name)}</h2><p class="area-card__details">${e(area.directoryText)}</p></div></a></li>`).join('')}</ul>
-        <details class="area-credits"><summary>Photo credits</summary><ul>${areas.map(area => `<li>${e(area.photo.caption)} — ${photoCredit(area.photo)}</li>`).join('')}</ul></details>
     </section>
     <section class="container area-next"><div><h2>Have your addresses handy?</h2><p>Send us the details for a quote on your route.</p></div>${quoteButton}</section>`;
     const graph = [
@@ -82,5 +89,5 @@ export function renderAreaDirectory(areas) {
         { '@type': 'CollectionPage', name: directoryName, url: canonical(directoryPath), description, mainEntity: { '@type': 'ItemList', itemListElement: areas.map((area, index) => ({ '@type': 'ListItem', position: index + 1, name: area.name, url: canonical(areaPath(area)) })) } },
         breadcrumb(directoryPath, directoryName),
     ];
-    return documentShell({ title: 'Moving Service Areas | Splendid Moving', description, path: directoryPath, body, graph, stylesheet: '/styles/service-areas.css' });
+    return documentShell({ title: 'Moving Service Areas | Splendid Moving', description, path: directoryPath, body, graph, imageCredits: true, stylesheet: '/styles/service-areas.css' });
 }

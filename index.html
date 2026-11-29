@@ -65,9 +65,9 @@
 <body>
     <!-- Navigation -->
     <header class="header" id="header">
-        <nav class="nav container">
-            <a href="#" class="nav__logo">
-                <img src="assets/images/Brand Logo.png" alt="Splendid Moving" class="nav__logo-img">
+        <nav class="nav container" aria-label="Main navigation">
+            <a href="/" class="nav__logo">
+                <img src="/assets/images/brand-logo-320.webp" alt="Splendid Moving" class="nav__logo-img" width="320" height="320">
             </a>
             <ul class="nav__menu" id="nav-menu">
                 <li class="nav__item"><a href="#services" class="nav__link" data-i18n="nav.services">Services</a></li>
@@ -76,6 +76,7 @@
                 </li>
                 <li class="nav__item"><a href="#testimonials" class="nav__link" data-i18n="nav.reviews">Reviews</a></li>
                 <li class="nav__item"><a href="#faq" class="nav__link" data-i18n="nav.faq">FAQ</a></li>
+                <li class="nav__item"><a href="/blog" class="nav__link" data-i18n="nav.guides">Moving guides</a></li>
             </ul>
             <div class="nav__actions">
                 <a href="tel:+13236452636" class="nav__phone">
@@ -87,7 +88,7 @@
                 </a>
                 <a href="/quote" class="btn btn--primary nav__cta" data-i18n="nav.getFreeQuote">Get Free Quote</a>
             </div>
-            <button class="nav__toggle" id="nav-toggle" aria-label="Open menu">
+            <button class="nav__toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-controls="nav-menu" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>

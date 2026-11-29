@@ -6,8 +6,9 @@ import { fileURLToPath } from 'node:url';
 import { marked } from 'marked';
 import { load } from 'cheerio';
 import { business, origin, published, canonical, breadcrumb, jsonLd, fontLinks, escapeHtml as e } from './site-data.js';
+import { renderSiteHeader } from './site-header.js';
 import { contentCard, renderContentPage, renderBlogIndex } from './site-template.js';
-import { areaPath, areaImage, directoryPath, renderAreaLinks, renderAreaDirectory, renderAreaPage } from './service-area-template.js';
+import { areaPath, areaImage, directoryPath, renderAreaLinks, renderAreaDirectory, renderAreaPage, renderImageCredits } from './service-area-template.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = join(root, 'dist');
@@ -47,6 +48,7 @@ function writePage(path, html) {
 
 for (const page of existing) {
     const $ = load(readFileSync(join(root, page.file), 'utf8'));
+    $('#header').replaceWith(renderSiteHeader(page.path));
     $('link[href*="fonts.googleapis.com"], link[href*="fonts.gstatic.com"]').remove();
     $('head').prepend(fontLinks);
     $('script[src*="js.sentry-cdn.com"]').attr('defer', '');
@@ -66,7 +68,6 @@ for (const page of existing) {
         $('.pricing__note').after('<p class="pricing__guide"><a href="/blog/how-much-do-movers-cost-los-angeles" data-i18n="pricing.guide">How the minimum and other charges affect your moving quote</a></p>');
     }
     if (page.path !== 'quote') {
-        $('#nav-menu').append('<li class="nav__item"><a href="/blog" class="nav__link" data-i18n="nav.guides">Moving guides</a></li>');
         $('.footer__column').first().find('ul').append('<li><a href="/blog" data-i18n="nav.guides">Moving guides</a></li>');
         $('.footer__column').first().find('ul').append(`<li><a href="/${directoryPath}" lang="en">Service areas</a></li>`);
         const related = relatedByPage[page.path] || relatedByPage['local-moving'];
@@ -91,6 +92,7 @@ for (const page of catalog.pages) {
 writePage('blog', renderBlogIndex(catalog.pages, catalog.published));
 
 writePage(directoryPath, renderAreaDirectory(areas));
+writePage('image-credits', renderImageCredits(areas));
 for (const area of areas) {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(area.slug)) throw new Error(`Invalid service area slug: ${area.slug}`);
     writePage(areaPath(area), renderAreaPage(area, areas));
@@ -110,4 +112,4 @@ writeFileSync(join(output, 'sitemap.xml'), sitemap);
 writeFileSync(join(output, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
 const feed = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Splendid Moving guides</title><link>${origin}/blog</link><description>Practical moving guides for Los Angeles.</description><language>en-us</language>${catalog.pages.filter(page => page.kind === 'article').map(page => `<item><title>${e(page.heading)}</title><link>${canonical(page.path)}</link><guid isPermaLink="true">${canonical(page.path)}</guid><description>${e(page.description)}</description><pubDate>${new Date(`${catalog.published}T00:00:00Z`).toUTCString()}</pubDate></item>`).join('')}</channel></rss>\n`;
 writeFileSync(join(output, 'feed.xml'), feed);
-console.log(`Built ${publicPages.length} public pages, sitemap and RSS feed in dist/.`);
+console.log(`Built ${publicPages.length} sitemap pages, image credits and RSS feed in dist/.`);

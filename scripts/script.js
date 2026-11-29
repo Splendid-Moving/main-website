@@ -67,36 +67,32 @@ function initMobileNav() {
 
     if (!toggle || !menu) return;
 
-    toggle.addEventListener('click', function () {
-        const isOpen = menu.classList.toggle('active');
-        toggle.classList.toggle('active');
+    function setMenuOpen(isOpen) {
+        menu.classList.toggle('active', isOpen);
+        toggle.classList.toggle('active', isOpen);
         toggle.setAttribute('aria-expanded', isOpen);
-
-        // Prevent body scroll when menu is open
+        toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
         document.body.style.overflow = isOpen ? 'hidden' : '';
-    });
+    }
 
-    // Close menu when clicking a link
+    toggle.addEventListener('click', () => setMenuOpen(!menu.classList.contains('active')));
     menu.querySelectorAll('.nav__link').forEach(link => {
-        link.addEventListener('click', function () {
-            menu.classList.remove('active');
-            toggle.classList.remove('active');
-            document.body.style.overflow = '';
-        });
+        link.addEventListener('click', () => setMenuOpen(false));
     });
 
-    // Close menu when clicking outside of it
-    document.addEventListener('click', function (e) {
-        const isMenuOpen = menu.classList.contains('active');
-        const clickedInsideMenu = menu.contains(e.target);
-        const clickedOnToggle = toggle.contains(e.target);
-
-        if (isMenuOpen && !clickedInsideMenu && !clickedOnToggle) {
-            menu.classList.remove('active');
-            toggle.classList.remove('active');
-            toggle.setAttribute('aria-expanded', 'false');
-            document.body.style.overflow = '';
+    document.addEventListener('click', event => {
+        if (menu.classList.contains('active') && !menu.contains(event.target) && !toggle.contains(event.target)) {
+            setMenuOpen(false);
         }
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.classList.contains('active')) {
+            setMenuOpen(false);
+            toggle.focus();
+        }
+    });
+    matchMedia('(min-width: 1152px)').addEventListener('change', event => {
+        if (event.matches && menu.classList.contains('active')) setMenuOpen(false);
     });
 }
 

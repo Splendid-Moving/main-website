@@ -2,6 +2,11 @@
 
 This file records meaningful changes and the checks actually performed. Earlier release history remains in the README, SEO plan and milestone records.
 
+## 2026-11-29 — Unify site navigation and remove inline photo credits
+- Reused the homepage’s compact scrolled header across service pages, guides, area pages and the quote form. The menu supports keyboard dismissal and fits the English, Spanish and Korean controls.
+- Removed photo source links from page content. Moved required area-photo credits to a footer-linked image credits page and corrected the description of the Local Moving photo where it is reused.
+- Verified locally with 72 tests, validation of 27 pages and 77 browser layout checks. Reviewed desktop and mobile screenshots and checked translated navigation, quote navigation and the image credits link.
+
 ## 2026-11-29 — Refresh the local photo and add seven service areas
 - Replaced the Local Moving hero and homepage card photo with the supplied Hollywood Sign crew photo, with a separate crop for the card and responsive WebP files.
 - Added the Service Areas directory and pages for Downtown Los Angeles, Hollywood, Irvine, Burbank, Malibu, Rancho Mirage and Long Beach. Each has an attributed location photo, address-specific moving advice, a quote path and its own sitemap and service markup.
