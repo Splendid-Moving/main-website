@@ -36,6 +36,11 @@
       "permanent": true
     },
     {
+      "source": "/service-areas/rancho-mirage",
+      "destination": "/service-areas/rancho-cucamonga",
+      "permanent": true
+    },
+    {
       "source": "/pages/:slug",
       "destination": "/:slug",
       "permanent": true

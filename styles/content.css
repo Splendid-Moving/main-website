@@ -200,6 +200,14 @@
     font-weight: 700;
 }
 .area-links a:hover { color: var(--link-on-light); border-color: var(--link-on-light); text-decoration: underline; }
-@media (min-width: 760px) {
-    .area-discovery { grid-template-columns: auto 1fr; }
+.area-discovery__groups {
+    display: grid;
+    gap: 16px 24px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+.area-discovery__groups h3 { color: var(--primary); font-size: .95rem; margin-bottom: 8px; }
+.area-discovery__groups .area-links a { padding: 5px 9px; }
+
+@media (min-width: 900px) {
+    .area-discovery { grid-template-columns: auto minmax(0, 1fr); }
 }

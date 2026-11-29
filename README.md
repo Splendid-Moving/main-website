@@ -111,9 +111,9 @@ The header in `index.html` is the source for all built pages. `scripts/site-head
 
 ### Service Areas
 
-The `/service-areas` directory links to Downtown Los Angeles, Hollywood, Irvine, Burbank, Malibu, Rancho Mirage and Long Beach. The homepage and Local Moving page also link directly to the seven areas. Each page has its own location photo, loading and access advice, practical checklist and quote link. Required photo attributions are listed on the separate `/image-credits` page linked from the relevant footers.
+The `/service-areas` directory covers 27 cities and neighborhoods across six regions in Los Angeles, Orange County and the western Inland Empire. The homepage and Local Moving page link to every area. Each location page includes a real place photo, loading and access notes, a checklist and a quote link. Required photo attributions are listed on the footer-linked `/image-credits` page.
 
-Edit copy, municipal references and photo credits in `content/service-areas.json`. Responsive WebP files live in `assets/images/service-areas/`. The build uses `scripts/service-area-template.js` to generate HTML, breadcrumbs, area-specific service data, social previews and sitemap entries. Irvine and Rancho Mirage pages focus on moves to or from the area, with the Rancho Mirage page specifically describing the Los Angeles route.
+Edit copy, municipal references, regional grouping and photo credits in `content/service-areas.json`. Responsive WebP files live in `assets/images/service-areas/`. The build uses `scripts/service-area-template.js` to generate area-specific HTML, breadcrumbs, service data, social previews and sitemap entries. The old `/service-areas/rancho-mirage` URL permanently redirects to `/service-areas/rancho-cucamonga`.
 
 ### November 25 priority-page improvements
 

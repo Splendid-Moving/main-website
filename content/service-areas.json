@@ -53,7 +53,8 @@
       "title": "Down Town Los Angeles Skyline",
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
-    }
+    },
+    "group": "central-westside"
   },
   {
     "slug": "hollywood",
@@ -109,7 +110,8 @@
       "title": "Hollywood boulevard",
       "license": "CC BY 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
-    }
+    },
+    "group": "central-westside"
   },
   {
     "slug": "irvine",
@@ -160,7 +162,8 @@
       "title": "Woodbridge",
       "license": "CC BY-SA 2.5",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/"
-    }
+    },
+    "group": "orange-county"
   },
   {
     "slug": "burbank",
@@ -215,7 +218,8 @@
       "title": "Burbank City Hall (DSCF0794-DSCF0798)",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
-    }
+    },
+    "group": "valleys"
   },
   {
     "slug": "malibu",
@@ -265,58 +269,8 @@
       "source": "https://commons.wikimedia.org/wiki/File:Point_Dume_State_Beach_Malibu_CA_by_Cecily_Breeding.jpg",
       "license": "CC0 1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
-    }
-  },
-  {
-    "slug": "rancho-mirage",
-    "name": "Rancho Mirage",
-    "region": "Coachella Valley",
-    "heading": "Movers for Rancho Mirage",
-    "description": "Moving between Los Angeles and Rancho Mirage? Get a route-based quote and plan for gated access, delivery hours and desert heat.",
-    "intro": "Moving between Los Angeles and Rancho Mirage? Send us both addresses, your furniture list and the day you can take delivery. If you’re moving into a gated community, include its delivery entrance and hours.",
-    "headingDetails": "Set up the desert end of the move",
-    "directoryText": "LA-to-desert routes, gate access and summer timing",
-    "notes": [
-      {
-        "heading": "Check which gate can take a moving truck",
-        "text": "Mission Hills has several gates. If you’re moving there or into another gated community, ask management which entrance a moving truck should use, what the crew needs to check in and what hours trucks can come through.",
-        "source": [
-          "Mission Hills gate guide",
-          "https://parkvistamissionhills.com/gates"
-        ]
-      },
-      {
-        "heading": "Plan around the afternoon heat",
-        "text": "For a summer move, ask about an early unloading window if the route and gate hours allow it. Keep medications and other heat-sensitive belongings with you so you can bring them into the house right away."
-      },
-      {
-        "heading": "Confirm when someone can take delivery",
-        "text": "If the new house is vacant or a second home, arrange for someone to meet the truck and show the crew where the furniture goes. Tell us about escrow or key timings when you ask for the quote."
-      }
-    ],
-    "checklistHeading": "For a quote between LA and the desert",
-    "checklist": [
-      "Both street addresses and the dates you can move",
-      "Your furniture list and any extra pickup stops",
-      "Delivery hours, vendor gate and the on-site contact"
-    ],
-    "question": "How is a Rancho Mirage move priced?",
-    "answer": "Send the full route, item list and access details at both ends. An LA-to-Rancho Mirage move is quoted from those details, so include any additional stops or date constraints up front.",
-    "service": [
-      "Long-distance moving",
-      "/long-distance-moving"
-    ],
-    "photo": {
-      "width": 1440,
-      "height": 960,
-      "alt": "Desert hills and the Coachella Valley from Bighorn Overlook",
-      "caption": "Bighorn Overlook, Rancho Mirage",
-      "author": "Ranchomirageca",
-      "source": "https://commons.wikimedia.org/wiki/File:Rancho_mirage_overlook.jpg",
-      "title": "Rancho mirage overlook",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
-    }
+    },
+    "group": "central-westside"
   },
   {
     "slug": "long-beach",
@@ -366,6 +320,1110 @@
       "source": "https://www.pexels.com/photo/aerial-view-of-rainbow-harbor-at-long-beach-california-10450701/",
       "license": "Pexels License",
       "licenseUrl": "https://www.pexels.com/license/"
+    },
+    "group": "south-bay"
+  },
+  {
+    "slug": "rancho-cucamonga",
+    "name": "Rancho Cucamonga",
+    "group": "inland-empire",
+    "region": "San Bernardino County",
+    "heading": "Movers in Rancho Cucamonga",
+    "notes": [
+      {
+        "heading": "Check the truck approach",
+        "text": "The city lists parts of Haven, Etiwanda and other major roads as truck routes. Send the exact address and any restriction signs near your subdivision so we can work out the approach.",
+        "source": [
+          "Rancho Cucamonga truck route map",
+          "https://www.cityofrc.us/sites/default/files/2020-06/PlanRC_ExistingConditionsReport_CommunityMobility_May2020.pdf"
+        ]
+      },
+      {
+        "heading": "Use the right gate at Victoria Gardens",
+        "text": "If you live in a gated community near Foothill Boulevard and the 15, ask which entrance deliveries use. The gate you drive through every day may have a tighter turn or less room to wait."
+      },
+      {
+        "heading": "Send a photo of the shared driveway",
+        "text": "Stand at the street and show the driveway opening, the garage or landing and any steps. If the truck has to stay on the street, tell us how far furniture has to travel."
+      }
+    ],
+    "description": "Plan a Rancho Cucamonga move with Splendid Moving. Share the truck entrance, HOA delivery hours and route between your addresses.",
+    "intro": "Moving into a townhome near Victoria Gardens or out of a house in Etiwanda? Give us the street entrance and the place the truck can actually stop. It helps us plan the last few turns before the crew starts unloading.",
+    "headingDetails": "Work out the approach from the main road",
+    "directoryText": "Truck routes, community entrances and shared driveways",
+    "checklistHeading": "Send these with your quote",
+    "checklist": [
+      "Full addresses and move date",
+      "Truck entrance and delivery hours",
+      "A photo of the driveway if access is tight"
+    ],
+    "question": "Can you quote a move from LA to Rancho Cucamonga?",
+    "answer": "Yes. Send both addresses and your item list. Include any pickup stops or limits on when someone can let the crew in.",
+    "service": [
+      "Local moving services",
+      "/local-moving"
+    ],
+    "photo": {
+      "width": 1440,
+      "height": 960,
+      "alt": "The Virginia Dare Winery building in Rancho Cucamonga",
+      "caption": "Virginia Dare Winery, Rancho Cucamonga",
+      "author": "Jordan W.",
+      "source": "https://commons.wikimedia.org/wiki/File:Virginia_Dare_Winery_Office_Park_-_panoramio.jpg",
+      "title": "Virginia Dare Winery Office Park - panoramio",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "slug": "north-hollywood",
+    "name": "North Hollywood",
+    "group": "valleys",
+    "region": "Los Angeles neighborhood",
+    "neighborhood": true,
+    "heading": "Movers in North Hollywood",
+    "notes": [
+      {
+        "heading": "Check the address behind the lobby",
+        "text": "The NoHo Arts District centers on Lankershim and Magnolia. If your building sits on a busy frontage, ask if movers are supposed to use a side street or service entrance.",
+        "source": [
+          "NoHo Arts District directions",
+          "https://www.nohobid.com/"
+        ]
+      },
+      {
+        "heading": "Get the signs in one photo",
+        "text": "Send the full signpost near the planned loading spot. Include the hours for commercial loading, sweeping, or permit parking so we can see which conditions apply.",
+        "source": [
+          "Los Angeles curb guide",
+          "https://ladot.lacity.gov/residents/colored-curb-zones"
+        ]
+      },
+      {
+        "heading": "Measure the landing for a walk-up",
+        "text": "A bedroom upstairs can be straightforward until the dresser meets the turn in the stairs. A photo from the bottom of the flight and the dresser’s dimensions tells us what to plan for."
+      }
+    ],
+    "description": "Moving in North Hollywood? Plan around Lankershim curb rules, NoHo apartment loading doors and walk-up stairs with Splendid Moving.",
+    "intro": "Moving near the NoHo Arts District or up by the Metro station? Send the building’s loading address with your apartment number. A leasing address on Lankershim can send a truck to a different door from the one your movers need.",
+    "headingDetails": "Start with the door the truck can reach",
+    "directoryText": "NoHo apartment access, Lankershim curbs and walk-ups",
+    "checklistHeading": "For a NoHo apartment move",
+    "checklist": [
+      "Loading entrance and truck clearance",
+      "Your floor and any elevator window",
+      "The largest piece that has to go up the stairs"
+    ],
+    "question": "Can you bring furniture up to an upstairs unit?",
+    "answer": "Yes. Let us know the number of flights and where the stairs turn. If something is especially large, include measurements or a photo with the quote request.",
+    "service": [
+      "Apartment moving",
+      "/apartment-movers-los-angeles"
+    ],
+    "photo": {
+      "width": 1440,
+      "height": 960,
+      "alt": "The El Portal Theatre in the NoHo Arts District",
+      "caption": "El Portal Theatre, North Hollywood",
+      "author": "Junkyardsparkle",
+      "source": "https://commons.wikimedia.org/wiki/File:El_Portal_Theater,_North_Hollywood_2014-11-18_(cropped).jpg",
+      "title": "El Portal Theater, North Hollywood 2014-11-18 (cropped)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "slug": "woodland-hills",
+    "name": "Woodland Hills",
+    "group": "valleys",
+    "region": "Los Angeles neighborhood",
+    "neighborhood": true,
+    "heading": "Movers in Woodland Hills",
+    "notes": [
+      {
+        "heading": "At Warner Center, ask for the service address",
+        "text": "Warner Center is part of the City of LA’s Woodland Hills planning area. Ask your complex for the loading entrance, the vehicle height limit and the exact elevator window.",
+        "source": [
+          "Warner Center planning area",
+          "https://planning.lacity.gov/plans-policies/overlays/warner-center-2035-plan"
+        ]
+      },
+      {
+        "heading": "Show the driveway from below",
+        "text": "For a hillside home, a photo from the street shows the slope and how sharply the driveway breaks at the curb. Include any branches or gateposts that narrow the approach."
+      },
+      {
+        "heading": "Flag a long carry when you ask for pricing",
+        "text": "If the nearest truck spot is below the house or outside a parking garage, tell us the distance to the door and how many steps are on the path."
+      }
+    ],
+    "description": "Plan a Woodland Hills move around Warner Center loading docks, garage clearance or a hillside driveway south of Ventura Boulevard.",
+    "intro": "A Warner Center apartment might give you a dock and an elevator window. A house south of Ventura Boulevard might give you a steep driveway and one place to pull over. Tell us which setup you have so we can plan the load.",
+    "headingDetails": "Get the parking spot and carrying route together",
+    "directoryText": "Warner Center loading docks and hillside driveways",
+    "checklistHeading": "Before the quote",
+    "checklist": [
+      "Building loading rules or driveway photos",
+      "A rough count of the steps",
+      "A furniture list with oversized pieces marked"
+    ],
+    "question": "Can you move furniture out of an office in Warner Center?",
+    "answer": "Yes. Give us the office inventory, loading hours and dock instructions. Let us know if the building needs a certificate of insurance.",
+    "service": [
+      "Commercial moving",
+      "/commercial-moving"
+    ],
+    "photo": {
+      "width": 1020,
+      "height": 680,
+      "alt": "Woodland Hills and the western San Fernando Valley from above",
+      "caption": "Woodland Hills, San Fernando Valley",
+      "author": "Oakshade at en.wikipedia",
+      "source": "https://commons.wikimedia.org/wiki/File:Woodland_Hills_vista.jpg",
+      "title": "Woodland Hills vista",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
+    "slug": "santa-clarita",
+    "name": "Santa Clarita",
+    "group": "valleys",
+    "region": "Los Angeles County",
+    "heading": "Movers in Santa Clarita",
+    "notes": [
+      {
+        "heading": "Find where the path meets the road",
+        "text": "In Valencia’s Bridgeport area, some homes are linked by pedestrian paths. Walk from the nearest drivable street to the door and tell us about steps or tight turns along the way.",
+        "source": [
+          "Santa Clarita walking and biking plan",
+          "https://filecenter.santa-clarita.com/bike/Santa%20Clarita%20NMTP%2010-29-2020_SEPT2020.pdf"
+        ]
+      },
+      {
+        "heading": "Check the curb on Main Street in Newhall",
+        "text": "If you are moving above or behind storefronts, ask management about a rear alley or a loading window. Check the posted curb signs for the day you picked."
+      },
+      {
+        "heading": "Send a wide photo of a canyon driveway",
+        "text": "In Canyon Country, a long drive or a sharp entrance can change where we unload. Show the approach from the street and whether there is room to turn around at the house."
+      }
+    ],
+    "description": "Moving in Santa Clarita? Plan your Valencia, Newhall, Saugus or Canyon Country move around the driveway, vehicle entrance and loading hours.",
+    "intro": "You may enter a Valencia home from a walkway even though the garage faces a lane. If the address and the truck entrance are different, send both. It gives the crew a clear place to start.",
+    "headingDetails": "Tell us which side of the home faces the truck",
+    "directoryText": "Valencia walkways, Newhall loading and canyon access",
+    "checklistHeading": "Show the crew where to meet",
+    "checklist": [
+      "Street or lane name for the truck",
+      "Which door you use and how far it is",
+      "Any gate, slope or stairs between them"
+    ],
+    "question": "Can you add a storage pickup in Santa Clarita?",
+    "answer": "Yes. Include the storage address, unit floor and access hours alongside the two home addresses so the extra stop is included in the quote.",
+    "service": [
+      "Local moving services",
+      "/local-moving"
+    ],
+    "photo": {
+      "width": 1041,
+      "height": 694,
+      "alt": "Foothills above Central Park in Santa Clarita",
+      "caption": "Central Park, Santa Clarita",
+      "author": "Ponderosapine210",
+      "source": "https://commons.wikimedia.org/wiki/File:Winter_at_Central_Park,_Santa_Clarita_(cropped).jpg",
+      "title": "Winter at Central Park, Santa Clarita (cropped)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "slug": "sherman-oaks",
+    "name": "Sherman Oaks",
+    "group": "valleys",
+    "region": "Los Angeles neighborhood",
+    "neighborhood": true,
+    "heading": "Movers in Sherman Oaks",
+    "notes": [
+      {
+        "heading": "Check the entrance off Ventura",
+        "text": "If your building fronts Ventura Boulevard, ask whether furniture comes in through the lobby or from a side street. This is especially worth checking near Sepulveda, where garages may have multiple entrances.",
+        "source": [
+          "Sherman Oaks Galleria entrance information",
+          "https://shermanoaksgalleria.com/directions/"
+        ]
+      },
+      {
+        "heading": "Count the steps from the truck",
+        "text": "For a hillside home, include the steps down from the curb as well as any inside the house. A photo of the handrail and first turn helps with wide furniture."
+      },
+      {
+        "heading": "Measure before taking the sofa upstairs",
+        "text": "Measure the narrow doorway and landing before you move an unusually long couch. Send those measurements and the couch dimensions with your quote."
+      }
+    ],
+    "description": "Moving in Sherman Oaks? Plan for Ventura Boulevard apartment access, hillside stairs, driveway turns and truck clearance with Splendid Moving.",
+    "intro": "An apartment off Ventura and a hillside house a few blocks south can need very different truck stops. Send us the route from the curb to your door, especially if the stairs start outside.",
+    "headingDetails": "Walk the furniture route before move day",
+    "directoryText": "Ventura Boulevard loading, exterior stairs and driveway turns",
+    "checklistHeading": "Useful pictures to send",
+    "checklist": [
+      "The space where a truck could stop",
+      "The narrowest staircase or landing",
+      "The sofa or dresser that will be hardest to turn"
+    ],
+    "question": "Can you take apart a large bed frame?",
+    "answer": "We can disassemble and reassemble furniture as part of a move. Include the frame type and a photo if it has drawers or a lift mechanism.",
+    "service": [
+      "Local moving services",
+      "/local-moving"
+    ],
+    "photo": {
+      "width": 1440,
+      "height": 960,
+      "alt": "The corner of Van Nuys Boulevard and Ventura Boulevard in Sherman Oaks",
+      "caption": "Van Nuys and Ventura, Sherman Oaks",
+      "author": "Cbl62 at English Wikipedia",
+      "source": "https://commons.wikimedia.org/wiki/File:Village_of_Sherman_Oaks_-_Van_Nuys_Blvd._at_Ventura.JPG",
+      "title": "Village of Sherman Oaks - Van Nuys Blvd. at Ventura",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "slug": "anaheim",
+    "name": "Anaheim",
+    "group": "orange-county",
+    "region": "Orange County",
+    "heading": "Movers in Anaheim",
+    "notes": [
+      {
+        "heading": "Check what’s happening near Katella",
+        "text": "The Platinum Triangle includes Angel Stadium and the Honda Center area. Look at event times and the Caltrans traffic map when choosing a handoff near Katella or State College Boulevard.",
+        "source": [
+          "Caltrans live traffic map",
+          "https://quickmap.dot.ca.gov/"
+        ]
+      },
+      {
+        "heading": "Ask for the apartment’s truck entrance",
+        "text": "If you are moving into a larger complex, the leasing garage might be a different entrance from the loading dock. Ask for the dock address, clearance and whether staff must unlock the elevator."
+      },
+      {
+        "heading": "Build in time between keys and unloading",
+        "text": "If your keys come from a leasing office, check the handoff time before reserving the elevator. Let us know about any gap between the two."
+      }
+    ],
+    "description": "Plan your Anaheim move around Platinum Triangle building access, Katella traffic and convention or stadium events.",
+    "intro": "An apartment near Angel Stadium can have a firm elevator window on the same afternoon a game lets out. Send us the window and the actual loading entrance so we can plan around both.",
+    "headingDetails": "Match the elevator booking to the route",
+    "directoryText": "Platinum Triangle loading and stadium or convention traffic",
+    "checklistHeading": "Put the timing in your quote request",
+    "checklist": [
+      "Pickup and delivery addresses",
+      "Key pickup time and dock or elevator slot",
+      "Any event traffic near either address"
+    ],
+    "question": "Can you move my apartment when the elevator is only reserved for part of the day?",
+    "answer": "Send the reserved hours before booking. We can discuss the scope, how many large items you have and how much time to allow for the building’s access window.",
+    "service": [
+      "Apartment moving",
+      "/apartment-movers-los-angeles"
+    ],
+    "photo": {
+      "width": 1440,
+      "height": 960,
+      "alt": "The field at Angel Stadium in Anaheim",
+      "caption": "Angel Stadium, Anaheim",
+      "author": "CrispyCream27",
+      "source": "https://commons.wikimedia.org/wiki/File:Angelstadiummarch2019.jpg",
+      "title": "Angelstadiummarch2019",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "slug": "huntington-beach",
+    "name": "Huntington Beach",
+    "group": "orange-county",
+    "region": "Orange County",
+    "heading": "Movers in Huntington Beach",
+    "notes": [
+      {
+        "heading": "Check Surf City Nights before choosing a time",
+        "text": "The downtown market uses parts of Main Street on Tuesday evenings. If the truck has to approach from Main or one of its cross streets, check the event details before locking in a key handoff.",
+        "source": [
+          "Surf City Nights information",
+          "https://www.hbdowntown.com/scn"
+        ]
+      },
+      {
+        "heading": "Ask about loading separately from guest parking",
+        "text": "A condo may tell residents to use a lower garage. Ask the manager where a box truck can stand, how high the entrance is and how to get to the elevator."
+      },
+      {
+        "heading": "Tell us about the walk from the curb",
+        "text": "If you live along the beach or on a residential street with little curb space, walk the route from the truck to your door. Mention any gates or exterior steps in your quote."
+      }
+    ],
+    "description": "Moving in Huntington Beach? Plan the truck stop around downtown street events, beach-area parking and condo loading access.",
+    "intro": "If your new place is near Main Street or the pier, start by finding where a box truck can stand. Send that location and the move date so we can check it against any building or street restrictions.",
+    "headingDetails": "Plan loading around Main Street",
+    "directoryText": "Main Street events, beach-area curbs and condo access",
+    "checklistHeading": "Before booking a beach-area move",
+    "checklist": [
+      "Check Main Street events and curb notices",
+      "Confirm a legal truck spot at both addresses",
+      "Reserve any elevator or gate access"
+    ],
+    "question": "Can you move a few large pieces to a Huntington Beach condo?",
+    "answer": "Yes. List the pieces and their dimensions, then share the building’s loading instructions so we can plan the carry.",
+    "service": [
+      "Small moves",
+      "/small-moves-los-angeles"
+    ],
+    "photo": {
+      "width": 1440,
+      "height": 960,
+      "alt": "Huntington Beach Pier extending into the Pacific Ocean",
+      "caption": "Huntington Beach Pier",
+      "author": "Photograph by Don Ramey Logan",
+      "source": "https://commons.wikimedia.org/wiki/File:HB_Pier_Photo_Don_Ramey_Logan.jpg",
+      "title": "HB Pier Photo Don Ramey Logan",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "slug": "santa-monica",
+    "name": "Santa Monica",
+    "group": "central-westside",
+    "region": "Los Angeles County",
+    "heading": "Movers in Santa Monica",
+    "notes": [
+      {
+        "heading": "Ask about city-issued temporary signs",
+        "text": "Santa Monica has a temporary parking process for eligible curb use. Ask the city if your address and requested time qualify, especially if your building has no off-street loading option.",
+        "source": [
+          "Santa Monica temporary parking rules",
+          "https://www.santamonica.gov/media/Public%20Works/Engineering%20%26%20Street%20Services/Engineering%20Records%20%26%20Technical%20Information/SM-19%20Requirements%20for%20Temporary%20No%20Parking%20Signs.pdf"
+        ]
+      },
+      {
+        "heading": "Check whether the alley is the intended entrance",
+        "text": "At a building with rear garages, ask whether the crew can load from that side. Send the turn off the cross street and any clearance sign so we understand the approach."
+      },
+      {
+        "heading": "Walk the courtyard from curb to unit",
+        "text": "Tell us about the distance, stair flights and locked gates. If your sofa needs to cross the courtyard and turn into a short hall, a photo of that last turn helps."
+      }
+    ],
+    "description": "Plan your Santa Monica move with Splendid Moving. Check city temporary parking rules, apartment elevator slots and alley access.",
+    "intro": "Moving out of a courtyard apartment off Wilshire or into a building near Ocean Avenue? Tell us where the truck can pull in. A reserved elevator is only part of the plan if the truck has nowhere legal to load.",
+    "headingDetails": "Secure a spot for the truck first",
+    "directoryText": "Temporary curb space, courtyard apartments and alleys",
+    "checklistHeading": "Get this before booking",
+    "checklist": [
+      "The permitted or off-street loading spot",
+      "The correct building entrance",
+      "The elevator booking or number of flights"
+    ],
+    "question": "What should I send if my building asks for a COI?",
+    "answer": "Forward the required wording, the certificate holder’s details and the building contact. We can prepare the document for the building’s review.",
+    "service": [
+      "Building paperwork checklist",
+      "/blog/moving-building-coi-elevator-reservations"
+    ],
+    "photo": {
+      "width": 1440,
+      "height": 960,
+      "alt": "The shoreline and buildings along Santa Monica Beach",
+      "caption": "Santa Monica Beach",
+      "author": "Cayambe",
+      "source": "https://commons.wikimedia.org/wiki/File:Santa_Monica_Beach_01.jpg",
+      "title": "Santa Monica Beach 01",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "slug": "glendale",
+    "name": "Glendale",
+    "group": "san-gabriel",
+    "region": "Los Angeles County",
+    "heading": "Movers in Glendale",
+    "notes": [
+      {
+        "heading": "Find the service side near Brand",
+        "text": "Glendale maps public lots and garages around its downtown. If your apartment faces Brand or Broadway, ask your building for a loading spot and the clearance before assuming the truck fits in the public garage.",
+        "source": [
+          "Downtown Glendale parking map",
+          "https://downtownglendale.com/visit/parking/"
+        ]
+      },
+      {
+        "heading": "Show the slope at a foothill address",
+        "text": "Take a photo from across the street that includes the driveway opening and the closest safe place to turn. Mention any steps from the driveway to the front door."
+      },
+      {
+        "heading": "Reserve the freight elevator ahead of key day",
+        "text": "Ask whether the elevator starts at the dock and whether a staff member has to open it. Tell us the exact hours you are allowed to move furniture."
+      }
+    ],
+    "description": "Plan your Glendale move around downtown Brand Boulevard loading, building access and hillside driveways in the Verdugo foothills.",
+    "intro": "If you’re moving into an apartment along Brand Boulevard, ask for the loading entrance before sending the address. Up toward the Verdugo foothills, a street-level driveway photo tells us more than a garage photo.",
+    "headingDetails": "Give us the path from truck to front door",
+    "directoryText": "Brand Boulevard loading and Verdugo foothill driveways",
+    "checklistHeading": "For a Glendale apartment or house",
+    "checklist": [
+      "Service entrance or driveway photo",
+      "Truck clearance and elevator window, if applicable",
+      "The heaviest or widest piece in your inventory"
+    ],
+    "question": "Can I include a pickup from a building on Brand and a delivery up in the hills?",
+    "answer": "Yes. Send the loading entrance for the pickup and a photo of the delivery driveway. Each end may need a different truck and carrying plan.",
+    "service": [
+      "Local moving services",
+      "/local-moving"
+    ],
+    "photo": {
+      "width": 1440,
+      "height": 960,
+      "alt": "Glendale skyline with the mountains and foothills behind it",
+      "caption": "Glendale and the Verdugo foothills",
+      "author": "Quintin Soloviev",
+      "source": "https://commons.wikimedia.org/wiki/File:Glendale,_California_skyline.jpg",
+      "title": "Glendale, California skyline",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+  },
+  {
+    "slug": "pasadena",
+    "name": "Pasadena",
+    "group": "san-gabriel",
+    "region": "Los Angeles County",
+    "heading": "Movers in Pasadena",
+    "notes": [
+      {
+        "heading": "Look up Pasadena’s moving-vehicle permit",
+        "text": "Pasadena has a specific parking application for moving vehicles. Ask the city what applies if you need curb space held at your address, and send any confirmed hours with the quote.",
+        "source": [
+          "Pasadena moving-vehicle permit form",
+          "https://www.cityofpasadena.net/transportation/wp-content/uploads/sites/20/Moving-Vehicle-Parking-Permit-Application.pdf"
+        ]
+      },
+      {
+        "heading": "Ask for the back entrance in Old Pasadena",
+        "text": "If the front door opens onto a busy sidewalk, ask management whether movers use the rear alley. Confirm when the alley entrance is open and whether there’s a height limit."
+      },
+      {
+        "heading": "Measure the turn into an older home",
+        "text": "Include porch stairs, railings and tight hall turns in your measurements. A sofa’s depth matters as much as its length if it has to stand on end."
+      }
+    ],
+    "description": "Moving in Pasadena? Check the city’s moving-vehicle parking process, Old Pasadena loading and the route through older buildings.",
+    "intro": "An Old Pasadena apartment may have a service entrance behind the building. A bungalow in Bungalow Heaven may have steps up to the porch and a turn just inside. Give us both the truck spot and the route the furniture will take.",
+    "headingDetails": "Check the curb and the doorway",
+    "directoryText": "Moving-vehicle parking, Old Pasadena loading and bungalow stairs",
+    "checklistHeading": "Things you can confirm early",
+    "checklist": [
+      "Where the truck can load at both addresses",
+      "The width of the tightest doorway or turn",
+      "Any building move-in restrictions"
+    ],
+    "question": "Can you pack the kitchen before a Pasadena move?",
+    "answer": "Yes. Let us know how many rooms need packing and identify any fragile pieces. We can include labor and discuss materials in your quote.",
+    "service": [
+      "Packing services",
+      "/packing-services-los-angeles"
+    ],
+    "photo": {
+      "width": 1440,
+      "height": 960,
+      "alt": "Pasadena City Hall and its central dome at dusk",
+      "caption": "Pasadena City Hall",
+      "author": "David Wakely",
+      "source": "https://commons.wikimedia.org/wiki/File:Pasadena_City_Hall_David_Wakely_(cropped).jpg",
+      "title": "Pasadena City Hall David Wakely (cropped)",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+    }
+  },
+  {
+    "slug": "torrance",
+    "name": "Torrance",
+    "group": "south-bay",
+    "region": "Los Angeles County",
+    "heading": "Movers in Torrance",
+    "notes": [
+      {
+        "heading": "Look up the sweeping day for each address",
+        "text": "Torrance publishes a street-sweeping calendar. If the truck needs street space, check the signs on the block for the exact window before picking a start time.",
+        "source": [
+          "Torrance street sweeping",
+          "https://www.torranceca.gov/City-Services/Transportation-Streets/Transportation-Streets-Services/Street-Sweeping"
+        ]
+      },
+      {
+        "heading": "Find the door behind an Old Torrance storefront",
+        "text": "For a shop or apartment near the downtown blocks, ask where deliveries can stop. Note any alley gate or neighbor’s driveway that needs to stay clear."
+      },
+      {
+        "heading": "Ask which garage entrance can fit the truck",
+        "text": "A building’s guest garage might have a different height limit from its loading entrance. At a condo, ask about a reserved elevator and the route from the truck to your floor."
+      }
+    ],
+    "description": "Plan a Torrance move around street sweeping, Old Torrance loading, and apartment or condo access near the South Bay coast.",
+    "intro": "Moving from a house in South Torrance to a condo near the beach? A driveway at one end and building rules at the other can make very different loading plans. Send the details for both.",
+    "headingDetails": "Check the street you want to load from",
+    "directoryText": "Sweeping schedules, Old Torrance access and beach-area condos",
+    "checklistHeading": "Check both ends of the move",
+    "checklist": [
+      "Curb signs and sweeping hours",
+      "Garage or dock clearance",
+      "Building contact and any elevator window"
+    ],
+    "question": "Do you handle a small shop or office move in Torrance?",
+    "answer": "Yes. Include desks, shelving and boxes in the inventory and tell us which pieces the crew can take apart. Share the service entrance and the hours building management allows.",
+    "service": [
+      "Commercial moving",
+      "/commercial-moving"
+    ],
+    "photo": {
+      "width": 1440,
+      "height": 960,
+      "alt": "A paved path leading to the shoreline at Torrance Beach",
+      "caption": "Torrance Beach",
+      "author": "DylanMoz49",
+      "source": "https://commons.wikimedia.org/wiki/File:Path_Leading_to_the_Shore_of_Torrance_Beach.jpg",
+      "title": "Path Leading to the Shore of Torrance Beach",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "slug": "santa-ana",
+    "name": "Santa Ana",
+    "group": "orange-county",
+    "region": "Orange County",
+    "heading": "Movers in Santa Ana",
+    "notes": [
+      {
+        "heading": "Match the moving truck to the curb",
+        "text": "Santa Ana maps metered spaces in its downtown parking district. The meter map helps you find the block, and the posted signs tell you when that spot can be used.",
+        "source": [
+          "Santa Ana parking meter map",
+          "https://storage.googleapis.com/proudcity/santaanaca/uploads/2024/01/Parking-Meter-Locations.pdf"
+        ]
+      },
+      {
+        "heading": "Get the alley name or the cross street",
+        "text": "If a building near Calle Cuatro uses rear loading, send us where to enter and whether the gate needs a manager on site. A street address alone can send a truck to the other side."
+      },
+      {
+        "heading": "Measure the front turn at an older house",
+        "text": "For a house in a neighborhood such as French Park, check the porch steps and the turn into the living room. Send the dimensions of any long dresser, sectional or table you want moved."
+      }
+    ],
+    "description": "Moving in Santa Ana? Plan around Fourth Street meters, downtown service alleys, walk-up stairs and the path into an older home.",
+    "intro": "If you’re moving above a shop near Fourth Street, find out which door the movers actually use. A garage entrance around the corner or an alley behind the building can save a long walk through a busy sidewalk.",
+    "headingDetails": "Get the loading entrance for your Santa Ana address",
+    "directoryText": "Fourth Street meters, service alleys and older-house stairs",
+    "checklistHeading": "Things to include with the addresses",
+    "checklist": [
+      "Cross street for loading or the alley entrance",
+      "Stairs, gates and any elevator reservation",
+      "Oversized or fragile furniture"
+    ],
+    "question": "Can you move furniture from Santa Ana to Irvine or Anaheim?",
+    "answer": "Yes. Send both addresses and what you’re moving. We’ll ask about access at each end and quote from those details.",
+    "service": [
+      "Local moving services",
+      "/local-moving"
+    ],
+    "photo": {
+      "width": 1440,
+      "height": 960,
+      "alt": "The decorated facade of the Santora Building in Downtown Santa Ana",
+      "caption": "Santora Building, Downtown Santa Ana",
+      "author": "Coolsheep2",
+      "source": "https://commons.wikimedia.org/wiki/File:California_-_Santora_Building_-_20180915152902_(cropped).jpg",
+      "title": "California - Santora Building - 20180915152902 (cropped)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "slug": "garden-grove",
+    "name": "Garden Grove",
+    "group": "orange-county",
+    "region": "Orange County",
+    "heading": "Movers in Garden Grove",
+    "notes": [
+      {
+        "heading": "Check events along Historic Main Street",
+        "text": "The city sometimes closes Main Street for community events. If your building has an entrance on the block, confirm whether a side road or rear door is available that day.",
+        "source": [
+          "Garden Grove’s Historic Main Street",
+          "https://visitgardengrove.com/neighborhood/main-street-downtown-garden-grove/"
+        ]
+      },
+      {
+        "heading": "Read any signs that apply to larger vehicles",
+        "text": "Garden Grove has rules for oversized parking. If the truck needs to stand on the street, share a photo of the curb and ask the city about the specific vehicle and loading situation if the signs are unclear.",
+        "source": [
+          "Garden Grove parking information",
+          "https://ggcity.org/oversized-vehicles/faqs"
+        ]
+      },
+      {
+        "heading": "Keep the shared driveway usable",
+        "text": "If a driveway serves more than one home, show us its width and where vehicles can pass. If there is no room for the truck, tell us where it can stand nearby and how far it is to the door."
+      }
+    ],
+    "description": "Plan a move in Garden Grove with Splendid Moving. Check Main Street events, posted truck parking rules and narrow shared driveways.",
+    "intro": "Moving near Historic Main Street or on a residential block away from downtown? Figure out whether the truck can load from the property or needs a spot at the curb. Send a photo if it’s a tight fit.",
+    "headingDetails": "Find a place to load before move day",
+    "directoryText": "Historic Main Street events and residential loading",
+    "checklistHeading": "For a Garden Grove quote",
+    "checklist": [
+      "The location you expect the truck to use",
+      "Any event, gate or parking restriction",
+      "The distance from the truck to your entrance"
+    ],
+    "question": "Can you move an upstairs apartment in Garden Grove?",
+    "answer": "Yes. Send the floor number and tell us if the stairs are indoors or outside. A photo of the landing helps with bulky pieces.",
+    "service": [
+      "Apartment moving",
+      "/apartment-movers-los-angeles"
+    ],
+    "photo": {
+      "width": 1440,
+      "height": 960,
+      "alt": "The entrance arch over Historic Main Street in Garden Grove",
+      "caption": "Historic Main Street, Garden Grove",
+      "author": "Natureluv7",
+      "source": "https://commons.wikimedia.org/wiki/File:Historic_Main_Street.jpg",
+      "title": "Historic Main Street",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+  },
+  {
+    "slug": "orange",
+    "name": "Orange",
+    "group": "orange-county",
+    "region": "Orange County",
+    "heading": "Movers in Orange, California",
+    "notes": [
+      {
+        "heading": "Read the signs for your block near the Circle",
+        "text": "The City of Orange maps public parking in Old Towne. Check the rules where the truck would actually stop. A space for a car does not necessarily give the crew enough room to load furniture.",
+        "source": [
+          "Old Towne public parking map",
+          "https://storymaps.arcgis.com/stories/7d36782a9de54b3bbf16de02702cb953"
+        ]
+      },
+      {
+        "heading": "Check the route to an upstairs door",
+        "text": "Older stairs can turn sharply at the top. Give us the widest furniture measurements and a photo from the landing before the crew tries to carry it up."
+      },
+      {
+        "heading": "Confirm the unloading stop for a canyon-side home",
+        "text": "If your driveway is steep or turns quickly off the street, show us the approach and tell us how far it is from the nearest legal loading spot to the front door."
+      }
+    ],
+    "description": "Moving in Orange? Plan for Old Towne and the Plaza, parking signs, rear doors and tight stairs in older homes or apartments.",
+    "intro": "Moving out of a place near the Orange Plaza? Ask for the loading entrance first. If your front door is above a storefront or right on the circle, a rear door may be the one the building uses for furniture.",
+    "headingDetails": "Plan around the Plaza",
+    "directoryText": "Old Towne parking, rear entrances and narrow stairs",
+    "checklistHeading": "Send these details for an Orange move",
+    "checklist": [
+      "Whether the crew should use the front or rear door",
+      "The floor, steps and narrowest turn",
+      "A photo of the driveway if the truck may stay on the street"
+    ],
+    "question": "Can you move just a few heavy pieces in Old Towne?",
+    "answer": "Yes. Send the item list, measurements and photos of the tightest part of the carry. Tell us if anything has to be taken apart first.",
+    "service": [
+      "Small moves",
+      "/small-moves-los-angeles"
+    ],
+    "photo": {
+      "width": 1195,
+      "height": 797,
+      "alt": "Historic brick storefronts and parked cars near the Orange Plaza",
+      "caption": "Old Towne Orange",
+      "author": "Jon Zich",
+      "source": "https://commons.wikimedia.org/wiki/File:Orange_Circle_Antique_Shopping_District-18.jpg",
+      "title": "Orange Circle Antique Shopping District-18",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "slug": "fullerton",
+    "name": "Fullerton",
+    "group": "orange-county",
+    "region": "Orange County",
+    "heading": "Movers in Fullerton",
+    "notes": [
+      {
+        "heading": "Check the rules for a very early start",
+        "text": "Fullerton publishes its early-morning parking rules. If a truck or another vehicle needs to wait at the curb before dawn, check the posted restrictions or ask the city about that block.",
+        "source": [
+          "Fullerton early-morning parking",
+          "https://www.cityoffullerton.com/government/departments/public-works/traffic-engineering-signals/early-morning-parking"
+        ]
+      },
+      {
+        "heading": "Ask the leasing office near campus",
+        "text": "At an apartment near Cal State Fullerton, get the building number, truck entrance and elevator or staircase. If friends are helping you at the same time, keep the truck’s access lane clear."
+      },
+      {
+        "heading": "Mark the door for a downtown pickup",
+        "text": "For an apartment or office above Downtown Fullerton shops, ask where deliveries come in and who can unlock the loading area. Tell us if it has a tight turn or a short window."
+      }
+    ],
+    "description": "Plan a move in Fullerton around downtown loading, posted parking hours and apartment access near Cal State Fullerton.",
+    "intro": "Before picking a time in Fullerton, line up the key handoff with the building’s loading hours. If a driveway or alley is the only way in, send us that entrance as well as the street address.",
+    "headingDetails": "Confirm the truck stop and start time",
+    "directoryText": "Downtown loading, early starts and campus-area apartments",
+    "checklistHeading": "Give us the details that set the schedule",
+    "checklist": [
+      "The handoff time at each location",
+      "Where the truck can legally load",
+      "Stairs or an elevator reservation"
+    ],
+    "question": "Can you help with a small move near Cal State Fullerton?",
+    "answer": "Yes. List the pieces you want moved and note the floor at both buildings. We can quote a small furniture move from those details.",
+    "service": [
+      "Small moves",
+      "/small-moves-los-angeles"
+    ],
+    "photo": {
+      "width": 1440,
+      "height": 960,
+      "alt": "The historic Farmers and Merchants Bank building in Fullerton",
+      "caption": "Farmers and Merchants Bank, Downtown Fullerton",
+      "author": "Traveler100",
+      "source": "https://commons.wikimedia.org/wiki/File:FarmersMerchantsBankFullerton01c_(cropped).jpg",
+      "title": "FarmersMerchantsBankFullerton01c (cropped)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "slug": "pomona",
+    "name": "Pomona",
+    "group": "san-gabriel",
+    "region": "Los Angeles County",
+    "heading": "Movers in Pomona",
+    "notes": [
+      {
+        "heading": "Look up the downtown parking district",
+        "text": "Pomona’s Vehicle Parking District manages parking facilities in the downtown area. If your building is near Second Street, check the posted curb rules and ask if the building has a rear loading entrance.",
+        "source": [
+          "Downtown Pomona parking",
+          "https://www.downtownpomona.org/parking"
+        ]
+      },
+      {
+        "heading": "Send a porch and hallway photo",
+        "text": "For a house near Lincoln Park, photograph the steps and the first tight turn. Let us know if a piece has to go upstairs after it comes through the front door."
+      },
+      {
+        "heading": "Tell us when shop doors have to be clear",
+        "text": "If you’re moving out of a storefront, share the hours it is open and where the crew is allowed to load. We’ll use the loading window when we plan the crew."
+      }
+    ],
+    "description": "Plan a Pomona move around the downtown parking district, Arts Colony loading and porch or hallway access in older homes.",
+    "intro": "A move in the Arts Colony may start at an alley or a shop’s rear door. A house in Lincoln Park may have porch steps and a narrow hallway. Send us the details for the entrance your furniture will actually use.",
+    "headingDetails": "Work out the load from the curb inward",
+    "directoryText": "Downtown parking district, Arts Colony loading and porch steps",
+    "checklistHeading": "Send before the move",
+    "checklist": [
+      "The street or alley where the truck can load",
+      "Porch steps or doorway measurements",
+      "Any service hours or building restrictions"
+    ],
+    "question": "Can you move from Pomona to Rancho Cucamonga?",
+    "answer": "Yes. Give us both addresses, the items and the move date. If you have a time limit at one end, include that up front.",
+    "service": [
+      "Local moving services",
+      "/local-moving"
+    ],
+    "photo": {
+      "width": 1024,
+      "height": 683,
+      "alt": "The Antique Row sign and storefronts in Downtown Pomona",
+      "caption": "Antique Row, Downtown Pomona",
+      "author": "kl91711",
+      "source": "https://commons.wikimedia.org/wiki/File:Downtown_Pomona_04_-_panoramio.jpg",
+      "title": "Downtown Pomona 04 - panoramio",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    }
+  },
+  {
+    "slug": "ontario",
+    "name": "Ontario",
+    "group": "inland-empire",
+    "region": "San Bernardino County",
+    "heading": "Movers in Ontario, California",
+    "notes": [
+      {
+        "heading": "Start with the city’s truck route information",
+        "text": "Ontario maps local truck routes and publishes traffic information. Tell us if the last turn from the main road is difficult or if a sign restricts truck traffic on your block.",
+        "source": [
+          "Ontario traffic and transportation",
+          "https://www.ontarioca.gov/government/public-works/engineering/traffic-transportation"
+        ]
+      },
+      {
+        "heading": "Confirm the lot or building number in Ontario Ranch",
+        "text": "For a newer townhome or a house on a recently opened street, send the subdivision and a cross street as well as the house number. If navigation is unreliable, include the entrance your delivery drivers use."
+      },
+      {
+        "heading": "Check the loading side near Euclid",
+        "text": "In Downtown Ontario, a driveway or garage may open onto a different block from the front door. Tell us where it opens and whether a truck can turn and stand there."
+      }
+    ],
+    "description": "Get a quote for a move to or from Ontario, California. Plan the truck route, Ontario Ranch delivery entrance or downtown loading stop.",
+    "intro": "An Ontario Ranch address can have a different delivery entrance from the model-home or leasing office. A downtown address off Euclid can have a driveway on a side street. Give us the exact place the truck should go.",
+    "headingDetails": "Send the truck’s route to the property",
+    "directoryText": "Ontario Ranch delivery access and downtown loading",
+    "checklistHeading": "The route details we need",
+    "checklist": [
+      "Both street addresses and a move date",
+      "A cross street or entrance if the location is hard to find",
+      "Any restrictions on where or when the truck can load"
+    ],
+    "question": "Do you handle Ontario moves that start in Los Angeles?",
+    "answer": "Yes. Include the pickup and delivery addresses, any intermediate stop and a furniture list. The quote depends on the actual route and both loading setups.",
+    "service": [
+      "Local moving services",
+      "/local-moving"
+    ],
+    "photo": {
+      "width": 1440,
+      "height": 960,
+      "alt": "The exterior of Ontario Convention Center in Ontario, California",
+      "caption": "Ontario Convention Center",
+      "author": "Mack Male",
+      "source": "https://commons.wikimedia.org/wiki/File:Ontario_Convention_Center.jpg",
+      "title": "Ontario Convention Center",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  },
+  {
+    "slug": "west-covina",
+    "name": "West Covina",
+    "group": "san-gabriel",
+    "region": "Los Angeles County",
+    "heading": "Movers in West Covina",
+    "notes": [
+      {
+        "heading": "Look up the sweeping day",
+        "text": "West Covina posts street-sweeping information. Check the sign at your actual loading spot, especially if the opposite side of the street would mean a longer or less direct carry.",
+        "source": [
+          "West Covina street sweeping",
+          "https://www.westcovina.gov/315/Street-Sweeping"
+        ]
+      },
+      {
+        "heading": "Show us the turn into a South Hills driveway",
+        "text": "Take one photo from the side of the street a truck would approach. If it can’t get into the driveway, point out a level place to stand and the steps to the house."
+      },
+      {
+        "heading": "Ask where a truck can wait at a condo",
+        "text": "If you live above a common garage, ask management about clearance and the nearest stair or elevator. Give us a gate contact if the truck needs to be let in."
+      }
+    ],
+    "description": "Plan your West Covina move around posted sweeping hours, condo access and driveway approaches near the South Hills.",
+    "intro": "If the plan is to park in front of your West Covina home, walk out and check the signs before you pick a start time. If the house sits on a hill, send a driveway photo from the street too.",
+    "headingDetails": "Check the block where the truck will stop",
+    "directoryText": "Sweeping days, the South Hills and condo entrances",
+    "checklistHeading": "Before you book",
+    "checklist": [
+      "The curb sign or driveway approach",
+      "The door and floor at each address",
+      "The largest furniture and any stairs"
+    ],
+    "question": "Can you pick up furniture from a house and deliver to an upstairs condo?",
+    "answer": "Yes. Tell us about the driveway at pickup and the stairs or elevator at delivery. Photos of tight turns help us plan for your larger pieces.",
+    "service": [
+      "Apartment moving",
+      "/apartment-movers-los-angeles"
+    ],
+    "photo": {
+      "width": 1440,
+      "height": 960,
+      "alt": "The West Covina Civic Center buildings and landscaped lawn",
+      "caption": "West Covina Civic Center",
+      "author": "ASDFGH",
+      "source": "https://commons.wikimedia.org/wiki/File:West_Covina_Civic_Center.jpg",
+      "title": "West Covina Civic Center",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  {
+    "slug": "costa-mesa",
+    "name": "Costa Mesa",
+    "group": "orange-county",
+    "region": "Orange County",
+    "heading": "Movers in Costa Mesa",
+    "notes": [
+      {
+        "heading": "Get the service directions near South Coast Plaza",
+        "text": "Costa Mesa’s commercial and arts district draws traffic near Bristol and the 405. If your building uses a garage entrance, ask where a moving truck should stage and whether there’s a height limit.",
+        "source": [
+          "About Costa Mesa",
+          "https://www.costamesaca.gov/community/about"
+        ]
+      },
+      {
+        "heading": "Check the alley from both ends",
+        "text": "If the rear is the only way into a Westside property, send the cross street and a photo of the narrowest part. Let us know if the gate or the alley gets blocked during certain hours."
+      },
+      {
+        "heading": "Plan for the items that take extra handling",
+        "text": "If you’re moving display cases, studio equipment or heavy tables, send their dimensions and tell us where they’re going. Mention anything that needs disassembly."
+      }
+    ],
+    "description": "Planning a Costa Mesa move? Share the South Coast Metro loading entrance, Westside alley access and any garage height limits.",
+    "intro": "A South Coast Metro apartment can have a downstairs garage and a separate delivery entrance. In the Westside, the shortest route to a home or studio may be down an alley. Tell us which applies at each address.",
+    "headingDetails": "Find the right turn before the truck gets there",
+    "directoryText": "South Coast Metro loading and Westside alley access",
+    "checklistHeading": "Have these ready when you ask for a quote",
+    "checklist": [
+      "The service driveway or alley entrance",
+      "Truck clearance and building move-in hours",
+      "An item list with large pieces called out"
+    ],
+    "question": "Can you move a small office in Costa Mesa?",
+    "answer": "Yes. Include the office inventory, loading instructions and the hours your building allows moves. Ask management whether it needs insurance paperwork.",
+    "service": [
+      "Commercial moving",
+      "/commercial-moving"
+    ],
+    "photo": {
+      "width": 1440,
+      "height": 960,
+      "alt": "A historic adobe building framed by trees in Costa Mesa",
+      "caption": "Diego Sepúlveda Adobe, Costa Mesa",
+      "author": "pelle68",
+      "source": "https://commons.wikimedia.org/wiki/File:Diego_Sep%C3%BAlveda_Adobe_2013-11-02_17-26-03.jpg",
+      "title": "Diego Sepúlveda Adobe 2013-11-02 17-26-03",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  {
+    "slug": "downey",
+    "name": "Downey",
+    "group": "south-bay",
+    "region": "Los Angeles County",
+    "heading": "Movers in Downey",
+    "notes": [
+      {
+        "heading": "Check the sweeping window",
+        "text": "Downey publishes a street-sweeping schedule. If you’ll be loading from the curb, read the signs at both addresses before picking a time to hand over your keys.",
+        "source": [
+          "Downey street-sweeping schedule",
+          "https://www.downeyca.org/residents/street-sweeping-trash-schedule"
+        ]
+      },
+      {
+        "heading": "Give the apartment’s actual access door",
+        "text": "At an apartment near Firestone Boulevard, ask if movers should use a driveway around the corner. Include the door number, stair flights and the distance from where a truck can stop."
+      },
+      {
+        "heading": "Flag a short driveway",
+        "text": "For a house, take a photo showing the driveway from the street, the sidewalk and any gate. If the truck needs street loading, tell us what the curb and the walk to the door look like."
+      }
+    ],
+    "description": "Plan your Downey move around the city’s sweeping schedule, downtown access and room for the truck at each driveway.",
+    "intro": "From a home off Lakewood Boulevard to an apartment near Downtown Downey, two addresses can mean two different loading plans. Send the driveways and hours you’re working with so we can plan the truck stops.",
+    "headingDetails": "Make room at both addresses",
+    "directoryText": "Sweeping days, downtown loading and driveway clearance",
+    "checklistHeading": "Do a quick check before the move",
+    "checklist": [
+      "Photos of the planned loading areas",
+      "The doors you want the crew to use",
+      "Any stairs or furniture that needs disassembly"
+    ],
+    "question": "Can you take apart and put back together my bed frame?",
+    "answer": "Yes. We can disassemble and reassemble furniture during the move. Tell us what type of frame it is and where it needs to go at the new address.",
+    "service": [
+      "Local moving services",
+      "/local-moving"
+    ],
+    "photo": {
+      "width": 640,
+      "height": 427,
+      "alt": "Downey City Hall and the grounds out front",
+      "caption": "Downey City Hall",
+      "author": "Rafajs77 at English Wikipedia",
+      "source": "https://commons.wikimedia.org/wiki/File:Downey_City_Hall.jpg",
+      "title": "Downey City Hall",
+      "license": "Public domain",
+      "licenseUrl": ""
+    }
+  },
+  {
+    "slug": "inglewood",
+    "name": "Inglewood",
+    "group": "south-bay",
+    "region": "Los Angeles County",
+    "heading": "Movers in Inglewood",
+    "notes": [
+      {
+        "heading": "Check the parking district before relying on the curb",
+        "text": "Inglewood has residential parking rules and dedicated arrangements for events. Read the signs at your address and ask the city if you’re unsure where a moving truck can load.",
+        "source": [
+          "Inglewood Parking and Traffic",
+          "https://www.cityofinglewood.org/1389/Parking-Traffic-Department"
+        ]
+      },
+      {
+        "heading": "Give us a route into the property",
+        "text": "Around Hollywood Park and Manchester, the nearest intersection may be busy before or after an event. If your building has a service gate or another entrance, share it before move day."
+      },
+      {
+        "heading": "Find out who opens the loading area",
+        "text": "Ask management for the loading hours and whether the truck needs a gate code or staff escort. Send it along with an elevator window if the building uses reservations."
+      }
+    ],
+    "description": "Moving in Inglewood? Plan around Hollywood Park event traffic, residential permit parking and apartment loading instructions.",
+    "intro": "If you’re moving near SoFi Stadium or the Forum, check whether an event is on before choosing your key handoff time. Send the truck’s loading address and let us know if you have to be out by a certain hour.",
+    "headingDetails": "Work around the event calendar",
+    "directoryText": "Hollywood Park event traffic and residential permit streets",
+    "checklistHeading": "Share these before booking",
+    "checklist": [
+      "An event or move-in window that affects the timing",
+      "The loading entrance and height clearance",
+      "Who can meet the crew at the door"
+    ],
+    "question": "Can we move in the morning before a stadium event?",
+    "answer": "Share the date and building hours and we can discuss possible start times. Make sure someone can open the loading area when the crew arrives.",
+    "service": [
+      "Local moving services",
+      "/local-moving"
+    ],
+    "photo": {
+      "width": 1440,
+      "height": 960,
+      "alt": "Street-level view of the Inglewood Forum",
+      "caption": "The Forum, Inglewood",
+      "author": "Mbo90301",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Inglewood_Forum.jpg",
+      "title": "The Inglewood Forum",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   }
 ]

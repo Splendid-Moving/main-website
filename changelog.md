@@ -2,6 +2,10 @@
 
 This file records meaningful changes and the checks actually performed. Earlier release history remains in the README, SEO plan and milestone records.
 
+## 2026-11-29 — Expand the service area directory
+- Corrected Rancho Mirage to Rancho Cucamonga, redirected the old URL and added 20 more cities and neighborhoods. The directory now lists 27 service areas in six regions, with local moving advice and credited place photography.
+- Verified locally with 72 tests, validation of 47 published pages, and 108 layout checks at four screen widths. Reviewed desktop and phone screenshots and followed the directory link through to the quote form.
+
 ## 2026-11-29 — Widen the desktop Local Moving photo
 - Added a full-width desktop panorama made from the supplied Hollywood Sign photo. The page selects a 1280px or 2048px WebP at desktop widths and keeps the original portrait crop on phones.
 - Verified locally with 72 tests, site validation, screenshots and nine browser widths from 320px to 2560px. Checked the printed number on both shirts and the homepage card on desktop and mobile.

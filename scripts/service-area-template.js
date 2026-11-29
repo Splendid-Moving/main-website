@@ -5,6 +5,21 @@ import { documentShell } from './site-template.js';
 
 export const directoryPath = 'service-areas';
 const directoryName = 'Service Areas';
+const regions = [
+    ['central-westside', 'Central LA and Westside'],
+    ['valleys', 'San Fernando and Santa Clarita valleys'],
+    ['south-bay', 'South Bay and Southeast LA'],
+    ['san-gabriel', 'Glendale and San Gabriel Valley'],
+    ['orange-county', 'Orange County'],
+    ['inland-empire', 'Inland Empire'],
+];
+
+function areasByRegion(areas) {
+    return regions.map(([id, name]) => ({
+        id, name, areas: areas.filter(area => area.group === id)
+            .sort((first, second) => first.name.localeCompare(second.name, 'en')),
+    }));
+}
 export const areaPath = area => `${directoryPath}/${area.slug}`;
 
 export function areaImage(area) {
@@ -16,7 +31,8 @@ function areaPhoto(area, isHero = false) {
     const sizes = isHero
         ? '(min-width: 1280px) 668px, (min-width: 900px) 54vw, calc(100vw - 48px)'
         : '(min-width: 1280px) 293px, (min-width: 1188px) 24vw, (min-width: 898px) 31vw, (min-width: 608px) 46vw, calc(100vw - 48px)';
-    return `<img src="${e(photo.src)}" srcset="${e(photo.small)} 640w, ${e(photo.src)} ${photo.width}w" sizes="${sizes}" width="${photo.width}" height="${photo.height}" alt="${isHero ? e(photo.alt) : ''}" decoding="async" ${isHero ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
+    const responsive = photo.width > 640 ? ` srcset="${e(photo.small)} 640w, ${e(photo.src)} ${photo.width}w" sizes="${sizes}"` : '';
+    return `<img src="${e(photo.src)}"${responsive} width="${photo.width}" height="${photo.height}" alt="${isHero ? e(photo.alt) : ''}" decoding="async" ${isHero ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
 }
 
 function needsAttribution(area) {
@@ -40,7 +56,8 @@ function areaLinks(areas) {
 }
 
 export function renderAreaLinks(areas) {
-    return `<section class="area-discovery container" lang="en"><div><h2>Where we move</h2><a href="/${directoryPath}">Browse all service areas</a></div>${areaLinks(areas)}</section>`;
+    const groups = areasByRegion(areas).map(region => `<div><h3>${e(region.name)}</h3>${areaLinks(region.areas)}</div>`).join('');
+    return `<section class="area-discovery container" lang="en"><div><h2>Where we move</h2><a href="/${directoryPath}">Browse all service areas</a></div><div class="area-discovery__groups">${groups}</div></section>`;
 }
 
 const quoteButton = '<a class="btn btn--primary" href="/quote">Get a free quote</a>';
@@ -53,11 +70,12 @@ function renderNote(note) {
 
 export function renderAreaPage(area, areas) {
     const path = areaPath(area);
+    const nearby = areas.filter(other => other.group === area.group && other.slug !== area.slug);
     const photo = areaImage(area);
     const url = canonical(path);
     const servedPlace = area.neighborhood
         ? { '@type': 'Place', name: area.name, containedInPlace: { '@type': 'City', name: 'Los Angeles' } }
-        : { '@type': 'City', name: area.name };
+        : { '@type': 'City', name: area.name, containedInPlace: { '@type': 'AdministrativeArea', name: area.region } };
     const graph = [
         business,
         { '@type': 'Service', '@id': `${url}#service`, name: `Moving services for ${area.name}`, url, description: area.description, serviceType: 'Moving services', provider: { '@id': business['@id'] }, areaServed: servedPlace, image: `${origin}${photo.src}` },
@@ -73,20 +91,24 @@ export function renderAreaPage(area, areas) {
     </section>
     <section class="container area-answer"><h2>${e(area.question)}</h2><p>${e(area.answer)}</p><a href="${e(area.service[1])}">${e(area.service[0])}</a></section>
     <section class="container area-next"><div><h2>Planning a move to or from ${e(area.name)}?</h2><p>Send your addresses, move date and item list for a quote.</p></div>${quoteButton}</section>
-    <nav class="container area-related" aria-label="Other service areas"><h2><a href="/${directoryPath}">More service areas</a></h2>${areaLinks(areas.filter(other => other.slug !== area.slug))}</nav>`;
+    <nav class="container area-related" aria-label="Other service areas"><h2><a href="/${directoryPath}">More service areas</a></h2>${areaLinks(nearby)}</nav>`;
     return documentShell({ title: `${area.heading} | Splendid Moving`, description: area.description, path, body, graph, cover: photo, imageCredits: needsAttribution(area), stylesheet: '/styles/service-areas.css' });
 }
 
 export function renderAreaDirectory(areas) {
-    const description = 'Explore Splendid Moving service areas in Los Angeles, Orange County and Rancho Mirage, with local tips on parking, loading and move-in access.';
-    const body = `<section class="area-directory-hero"><div class="container">${crumbs()}<h1>Where we move</h1><p>Find your area and see what to check before move day, from a Downtown LA freight elevator to a delivery gate in Rancho Mirage.</p></div></section>
-    <section class="container area-directory" aria-label="Service areas">
-        <ul class="area-directory__grid">${areas.map(area => `<li><a class="area-card" href="/${areaPath(area)}">${areaPhoto(area)}<div><p class="area-card__region">${e(area.region)}</p><h2>${e(area.name)}</h2><p class="area-card__details">${e(area.directoryText)}</p></div></a></li>`).join('')}</ul>
-    </section>
+    const description = 'Find Splendid Moving service areas across Los Angeles, Orange County and the western Inland Empire, with local tips on parking and building access.';
+    const groups = areasByRegion(areas);
+    const regionLinks = `<nav class="area-directory__jump" aria-label="Jump to a region"><ul class="area-links">${groups.map(region => `<li><a href="#${region.id}">${e(region.name)}</a></li>`).join('')}</ul></nav>`;
+    const sections = groups.map(region => `<section class="area-directory__region" id="${region.id}" aria-labelledby="${region.id}-heading">
+        <h2 id="${region.id}-heading">${e(region.name)}</h2>
+        <ul class="area-directory__grid">${region.areas.map(area => `<li><a class="area-card" href="/${areaPath(area)}">${areaPhoto(area)}<div><h3>${e(area.name)}</h3><p class="area-card__details">${e(area.directoryText)}</p></div></a></li>`).join('')}</ul>
+    </section>`).join('');
+    const body = `<section class="area-directory-hero"><div class="container">${crumbs()}<h1>Where we move</h1><p>Find your city or neighborhood for moving-day tips on parking, truck access and building rules.</p>${regionLinks}</div></section>
+    <div class="container area-directory">${sections}</div>
     <section class="container area-next"><div><h2>Have your addresses handy?</h2><p>Send us the details for a quote on your route.</p></div>${quoteButton}</section>`;
     const graph = [
         business,
-        { '@type': 'CollectionPage', name: directoryName, url: canonical(directoryPath), description, mainEntity: { '@type': 'ItemList', itemListElement: areas.map((area, index) => ({ '@type': 'ListItem', position: index + 1, name: area.name, url: canonical(areaPath(area)) })) } },
+        { '@type': 'CollectionPage', name: directoryName, url: canonical(directoryPath), description, mainEntity: { '@type': 'ItemList', itemListElement: groups.flatMap(region => region.areas).map((area, index) => ({ '@type': 'ListItem', position: index + 1, name: area.name, url: canonical(areaPath(area)) })) } },
         breadcrumb(directoryPath, directoryName),
     ];
     return documentShell({ title: 'Moving Service Areas | Splendid Moving', description, path: directoryPath, body, graph, imageCredits: true, stylesheet: '/styles/service-areas.css' });

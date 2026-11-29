@@ -13,7 +13,8 @@ test('the SEO build publishes useful pages, linked metadata and a complete sitem
     assert.equal(catalog.pages.filter(page => page.kind === 'service').length, 4);
     const sitemap = load(readFileSync('dist/sitemap.xml', 'utf8'), { xmlMode: true });
     const urls = sitemap('loc').map((_, node) => sitemap(node).text()).get();
-    assert.equal(urls.length, 26);
+    const areas = JSON.parse(readFileSync('content/service-areas.json', 'utf8'));
+    assert.equal(urls.length, 19 + areas.length);
     assert.equal(new Set(urls).size, urls.length);
     const titles = new Set();
     const descriptions = new Set();
@@ -49,22 +50,20 @@ test('each requested service area is discoverable and describes the right place'
     const sitemap = load(readFileSync('dist/sitemap.xml', 'utf8'), { xmlMode: true });
     const home = load(readFileSync('dist/index.html', 'utf8'));
     const local = load(readFileSync('dist/local-moving.html', 'utf8'));
-    const areas = [
-        ['downtown-los-angeles', 'Downtown Los Angeles', 'Place'],
-        ['hollywood', 'Hollywood', 'Place'],
-        ['irvine', 'Irvine', 'City'],
-        ['burbank', 'Burbank', 'City'],
-        ['malibu', 'Malibu', 'City'],
-        ['rancho-mirage', 'Rancho Mirage', 'City'],
-        ['long-beach', 'Long Beach', 'City'],
-    ];
+    const areas = JSON.parse(readFileSync('content/service-areas.json', 'utf8'));
+    const requested = ['rancho-cucamonga', 'north-hollywood', 'woodland-hills', 'santa-clarita', 'sherman-oaks', 'anaheim', 'huntington-beach', 'santa-monica'];
+    assert.ok(requested.every(slug => areas.some(area => area.slug === slug)));
     assert.equal(directory('.area-card').length, areas.length);
+    assert.equal(directory('.area-directory__jump a').length, 6);
+    assert.equal(directory('a[href="/service-areas/rancho-mirage"]').length, 0);
+    assert.ok(!existsSync('dist/service-areas/rancho-mirage.html'));
+    assert.equal(sitemap('loc').filter((_, node) => sitemap(node).text().endsWith('/rancho-mirage')).length, 0);
     const descriptions = new Set();
-    for (const [slug, name, placeType] of areas) {
+    for (const { slug, name, neighborhood, group, photo } of areas) {
         const path = `/service-areas/${slug}`;
         const url = `https://splendidmoving.com${path}`;
         const $ = load(readFileSync(`dist${path}.html`, 'utf8'));
-        assert.ok(directory(`main a[href="${path}"]`).length, path);
+        assert.ok(directory(`#${group} a[href="${path}"]`).length, path);
         assert.ok(home(`main a[href="${path}"]`).length, path);
         assert.ok(local(`main a[href="${path}"]`).length, path);
         assert.equal($('main h1').length, 1, path);
@@ -75,7 +74,7 @@ test('each requested service area is discoverable and describes the right place'
         descriptions.add(description);
         const hero = $('.area-hero img');
         assert.ok(hero.attr('alt'), path);
-        assert.match(hero.attr('srcset'), /-640\.webp 640w/, path);
+        if (photo.width > 640) assert.match(hero.attr('srcset'), /-640\.webp 640w/, path);
         const sitemapEntry = sitemap('url').filter((_, node) => sitemap(node).children('loc').text() === url);
         assert.equal(sitemapEntry.length, 1, path);
         assert.equal(sitemapEntry.find('image\\:loc').text(), `https://splendidmoving.com${hero.attr('src')}`, path);
@@ -83,7 +82,7 @@ test('each requested service area is discoverable and describes the right place'
         const graph = JSON.parse($('script[type="application/ld+json"]').text())['@graph'];
         const service = graph.find(node => node['@type'] === 'Service');
         assert.equal(service.areaServed.name, name);
-        assert.equal(service.areaServed['@type'], placeType);
+        assert.equal(service.areaServed['@type'], neighborhood ? 'Place' : 'City');
         const crumbs = graph.find(node => node['@type'] === 'BreadcrumbList');
         assert.equal(crumbs.itemListElement[1].item, 'https://splendidmoving.com/service-areas');
     }
@@ -113,7 +112,8 @@ test('all public page types share the homepage header and keep image credits out
     assert.equal(directory('footer a[href="/image-credits"]').length, 1);
     const credits = load(readFileSync('dist/image-credits.html', 'utf8'));
     assert.equal(credits('meta[name="robots"]').attr('content'), 'noindex');
-    assert.equal(credits('main a[href^="https://creativecommons.org/"]').length, 5);
+    const areas = JSON.parse(readFileSync('content/service-areas.json', 'utf8'));
+    assert.equal(credits('main a[href^="https://creativecommons.org/"]').length, areas.filter(area => area.photo.license.startsWith('CC BY')).length);
 });
 
 test('published internal links and anchors resolve to actual public pages', () => {
@@ -152,6 +152,7 @@ test('legacy page redirects retain relevant replacements', () => {
         '/contacts': '/quote',
         '/residental-moving': '/local-moving',
         '/about-company': '/#about',
+        '/service-areas/rancho-mirage': '/service-areas/rancho-cucamonga',
     };
     for (const [source, destination] of Object.entries(expected)) {
         assert.ok(config.redirects.some(rule => rule.source === source && rule.destination === destination && rule.permanent), source);

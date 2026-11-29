@@ -92,11 +92,22 @@
 .area-related h2 a { font: inherit; margin: 0; }
 
 .area-directory-hero { padding-bottom: 32px; }
+.area-directory__jump { margin-top: 20px; }
+.area-directory__jump a { background: var(--white); }
+.area-directory__region { scroll-margin-top: 100px; }
+.area-directory__region + .area-directory__region { margin-top: clamp(32px, 5vw, 66px); }
+.area-directory__region h2 {
+    color: var(--primary);
+    font-size: clamp(1.45rem, 3vw, 2.05rem);
+    letter-spacing: -.035em;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
 .area-directory__grid {
     list-style: none;
     display: grid;
     gap: 20px;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
 }
 .area-card {
     display: block;
@@ -107,11 +118,10 @@
     border-radius: 14px;
 }
 .area-card:focus-visible, .area-card:hover { border-color: var(--link-on-light); }
-.area-card:hover h2 { text-decoration: underline; text-underline-offset: 4px; }
+.area-card:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
 .area-card img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--gray-200); }
 .area-card > div { padding: 16px 20px 20px; }
-.area-card h2 { color: var(--primary); font-size: 1.4rem; line-height: 1.2; margin: 4px 0 6px; }
-.area-card__region { color: var(--link-on-light); font-size: .8rem; font-weight: 700; }
+.area-card h3 { color: var(--primary); font-size: 1.4rem; line-height: 1.2; margin: 4px 0 6px; }
 .area-card__details { color: var(--gray-700); font-size: .89rem; line-height: 1.5; }
 
 @media (min-width: 760px) {
