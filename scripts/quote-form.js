@@ -218,7 +218,8 @@ window.addEventListener("splendid:places-unavailable", () => {
     const slot = element.closest("[data-address-slot]");
     slot.outerHTML = addressField(slot.dataset.addressSlot);
   }
-  content.querySelector(".wizard-hint").textContent = t("addressIntro");
+  const hint = content.querySelector(".address-fields + .wizard-hint");
+  if (hint) hint.textContent = t("addressIntro");
 });
 function markup() {
   const d = state.data;
