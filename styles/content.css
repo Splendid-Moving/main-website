@@ -314,14 +314,6 @@
     border-radius: 0;
     line-height: 1.4;
 }
-.footer__image-credits {
-    display: block;
-    width: fit-content;
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    margin: 8px auto 0;
-}
 @media (min-width: 660px) {
     .home-areas__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
     .home-areas__card summary {

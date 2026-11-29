@@ -78,10 +78,7 @@ for (const page of existing) {
         if (page.path === '/') $('#faq').before(relatedSection);
         else $('main').append(relatedSection);
     }
-    if (page.path === '/') {
-        $('#faq').after(renderHomeAreas(areas));
-        $('.footer__bottom .sf-comet').before('<a class="footer__image-credits" href="/image-credits" lang="en">Image credits</a>');
-    }
+    if (page.path === '/') $('#faq').after(renderHomeAreas(areas));
     if (page.path === 'quote') $('#quote-step').html(routeStep(key => e(quoteCopy.en[key])));
     if (page.path === 'local-moving') $('main').append(renderAreaLinks(areas));
     writePage(page.file.replace('.html', ''), $.html());

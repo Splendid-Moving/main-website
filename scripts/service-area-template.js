@@ -118,7 +118,7 @@ export function renderAreaPage(area, areas) {
     <section class="container area-answer"><h2>${e(area.question)}</h2><p>${e(area.answer)}</p><a href="${e(area.service[1])}">${e(area.service[0])}</a></section>
     <section class="container area-next"><div><h2>Planning a move to or from ${e(area.name)}?</h2><p>Send your addresses, move date and item list for a quote.</p></div>${quoteButton}</section>
     <nav class="container area-related" aria-label="Other service areas"><h2><a href="/${directoryPath}">More service areas</a></h2>${areaLinks(nearby)}</nav>`;
-    return documentShell({ title: `${area.heading} | Splendid Moving`, description: area.description, path, body, graph, cover: photo, imageCredits: needsAttribution(area), stylesheet: '/styles/service-areas.css' });
+    return documentShell({ title: `${area.heading} | Splendid Moving`, description: area.description, path, body, graph, cover: photo, stylesheet: '/styles/service-areas.css' });
 }
 
 export function renderAreaDirectory(areas) {
@@ -130,12 +130,12 @@ export function renderAreaDirectory(areas) {
         <ul class="area-directory__grid">${region.areas.map(area => `<li><a class="area-card" href="/${areaPath(area)}">${areaPhoto(area)}<div><h3>${e(area.name)}</h3><p class="area-card__details">${e(area.directoryText)}</p></div></a></li>`).join('')}</ul>
     </section>`).join('');
     const body = `<section class="area-directory-hero"><div class="container">${crumbs()}<h1>Where we move</h1><p>Find your city or neighborhood for moving-day tips on parking, truck access and building rules.</p>${regionLinks}</div></section>
-    <div class="container area-directory">${sections}</div>
+    <div class="container area-directory">${sections}<a class="area-directory__photo-credits" href="/image-credits">Photo credits</a></div>
     <section class="container area-next"><div><h2>Have your addresses handy?</h2><p>Send us the details for a quote on your route.</p></div>${quoteButton}</section>`;
     const graph = [
         business,
         { '@type': 'CollectionPage', name: directoryName, url: canonical(directoryPath), description, mainEntity: { '@type': 'ItemList', itemListElement: groups.flatMap(region => region.areas).map((area, index) => ({ '@type': 'ListItem', position: index + 1, name: area.name, url: canonical(areaPath(area)) })) } },
         breadcrumb(directoryPath, directoryName),
     ];
-    return documentShell({ title: 'Moving Service Areas | Splendid Moving', description, path: directoryPath, body, graph, imageCredits: true, stylesheet: '/styles/service-areas.css' });
+    return documentShell({ title: 'Moving Service Areas | Splendid Moving', description, path: directoryPath, body, graph, stylesheet: '/styles/service-areas.css' });
 }

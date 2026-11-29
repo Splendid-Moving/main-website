@@ -68,7 +68,6 @@ test('each requested service area is discoverable and describes the right place'
     assert.equal(home('main > :last-child').attr('id'), 'where-we-move');
     assert.equal(home('#where-we-move details > summary img').length, 6);
     assert.equal(home('#where-we-move a[href^="/service-areas/"]').length, areas.length);
-    assert.equal(home('footer a[href="/image-credits"]').length, 1);
     assert.equal(directory('a[href="/service-areas/rancho-mirage"]').length, 0);
     assert.ok(!existsSync('dist/service-areas/rancho-mirage.html'));
     assert.equal(sitemap('loc').filter((_, node) => sitemap(node).text().endsWith('/rancho-mirage')).length, 0);
@@ -102,7 +101,7 @@ test('each requested service area is discoverable and describes the right place'
     }
 });
 
-test('all public page types share the homepage header and keep image credits out of the content', () => {
+test('public pages share the homepage header and only the directory links to photo credits', () => {
     const sitemap = load(readFileSync('dist/sitemap.xml', 'utf8'), { xmlMode: true });
     const paths = sitemap('url > loc').map((_, node) => new URL(sitemap(node).text()).pathname).get();
     const home = load(readFileSync('dist/index.html', 'utf8'));
@@ -120,10 +119,10 @@ test('all public page types share the homepage header and keep image credits out
         if (path !== '/') assert.deepEqual($('#nav-menu a').map((_, node) => $(node).attr('href')).get(), expectedLinks, path);
         assert.equal($('#header .nav__cta').attr('href'), path === '/quote' ? '#quote-form' : '/quote');
         assert.equal($('main .area-hero__photo a, main .service-hero-photo a, main .area-credits').length, 0, path);
+        assert.equal($('footer a[href="/image-credits"]').length, 0, path);
+        assert.equal($('main a[href="/image-credits"]').length, path === '/service-areas' ? 1 : 0, path);
     }
 
-    const directory = load(readFileSync('dist/service-areas.html', 'utf8'));
-    assert.equal(directory('footer a[href="/image-credits"]').length, 1);
     const credits = load(readFileSync('dist/image-credits.html', 'utf8'));
     assert.equal(credits('meta[name="robots"]').attr('content'), 'noindex');
     const areas = JSON.parse(readFileSync('content/service-areas.json', 'utf8'));

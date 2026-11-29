@@ -47,7 +47,7 @@
 .area-note { padding: 22px 0; border-bottom: 1px solid var(--gray-200); }
 .area-note h3 { color: var(--primary); font-size: 1.13rem; line-height: 1.3; margin-bottom: 7px; }
 .area-note p, .area-answer p { color: var(--gray-700); line-height: 1.75; max-width: 68ch; }
-.area-note a, .area-answer a, .area-related h2 a {
+.area-note a, .area-answer a, .area-related h2 a, .area-directory__photo-credits {
     display: inline-block;
     margin-top: 8px;
     color: var(--link-on-light);
@@ -94,6 +94,7 @@
 .area-directory-hero { padding-bottom: 32px; }
 .area-directory__jump { margin-top: 20px; }
 .area-directory__jump a { background: var(--white); }
+.area-directory__photo-credits { margin-top: 18px; }
 .area-directory__region { scroll-margin-top: 100px; }
 .area-directory__region + .area-directory__region { margin-top: clamp(32px, 5vw, 66px); }
 .area-directory__region h2 {

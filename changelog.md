@@ -2,6 +2,11 @@
 
 This file records meaningful changes and the checks actually performed. Earlier release history remains in the README, SEO plan and milestone records.
 
+## 2026-11-29 — Remove photo credits from footers
+
+- Removed the footer link throughout the site. The Service Areas directory links to the existing photo credits page.
+- Verified all 73 tests and 47 pages. Reviewed homepage, city page and directory footers on phone and desktop, and followed the directory link to the photo attributions.
+
 ## 2026-11-29 — Stabilize the quote form and reduce image downloads
 
 - The quote page shows the first step in the initial HTML. Google Places waits for the browser's first visible render. Manual entry stays available, and Continue uses a more readable blue.
