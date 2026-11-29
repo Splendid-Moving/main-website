@@ -2406,16 +2406,8 @@ h4 {
 }
 
 .service-photo-hero--local {
-    background: var(--gray-50);
-}
-
-.service-photo-hero--local picture {
-    max-width: 800px;
-    margin-inline: auto;
-}
-
-.service-photo-hero--local img {
-    object-position: center 38%;
+    height: auto;
+    aspect-ratio: 8 / 3;
 }
 
 .service-photo-hero--commercial img {
@@ -2434,6 +2426,10 @@ h4 {
 
     .service-photo-hero--local {
         aspect-ratio: 6 / 5;
+    }
+
+    .service-photo-hero--local img {
+        object-position: center 38%;
     }
 
     .service-photo-hero--long-distance {

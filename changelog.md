@@ -2,6 +2,10 @@
 
 This file records meaningful changes and the checks actually performed. Earlier release history remains in the README, SEO plan and milestone records.
 
+## 2026-11-29 — Widen the desktop Local Moving photo
+- Added a full-width desktop panorama made from the supplied Hollywood Sign photo. The page selects a 1280px or 2048px WebP at desktop widths and keeps the original portrait crop on phones.
+- Verified locally with 72 tests, site validation, screenshots and nine browser widths from 320px to 2560px. Checked the printed number on both shirts and the homepage card on desktop and mobile.
+
 ## 2026-11-29 — Unify site navigation and remove inline photo credits
 - Reused the homepage’s compact scrolled header across service pages, guides, area pages and the quote form. The menu supports keyboard dismissal and fits the English, Spanish and Korean controls.
 - Removed photo source links from page content. Moved required area-photo credits to a footer-linked image credits page and corrected the description of the Local Moving photo where it is reused.

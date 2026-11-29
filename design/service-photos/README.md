@@ -4,6 +4,8 @@ These sources supply the three homepage service cards and the image-only banners
 
 The current Local Moving card and banner use the company-supplied `content/spl.jpg`, with two crew members facing the Hollywood Sign. The earlier photo selection below documents the prior release.
 
+The desktop Local Moving banner adds an 8:3 panorama generated with the built-in image tool from the supplied portrait. Delivery assets are `local-moving-panorama.webp` (2048 × 768) and `local-moving-panorama-1280.webp` (1280 × 480). The mobile banner and homepage card still use the original portrait. See [the desktop panorama prompt](local-moving-desktop-prompt.txt) for the generation brief.
+
 ## Current real photos
 
 The November 18 revision replaces the earlier photos of movers without company shirts. Real photographs are resized and compressed for delivery; all fading and responsive framing happen in CSS.
