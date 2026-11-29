@@ -83,13 +83,14 @@ Automated checks cover rates/rounding, long-distance/manual cases, Google outage
 
 The three homepage service cards use faded job photos in place of their former icons. The three main service pages open with image-only photo banners above their existing introductions. The Local Moving photo is the supplied `content/spl.jpg`, showing two Splendid crew members looking toward the Hollywood Sign. The portrait is used on the homepage card, on phones and on focused service pages. At desktop widths, the Local Moving page uses a full-width panorama made by extending the supplied photo with the built-in image tool. The commercial photo is a company-posted Google Maps image of wrapped furniture with no people. The long-distance highway photo was generated with the built-in image tool and shows a clean road through green mountain foothills. Attribution, original sources and the full generation prompt are in `design/service-photos/README.md`.
 
-Optimized WebP delivery images are published from `assets/images/services/`. Phones receive 640px versions, and the Local Moving desktop banner uses 1280px or 2048px based on screen size. Edit banner layout and card fades in `styles/styles.css`, and markup in `index.html` plus the three root service HTML files. The service pages also use their corresponding photos for social previews.
+Optimized WebP delivery images are published from `assets/images/services/`. The homepage uses 448px and 640px card images, with tighter crops for the portrait photos. The Local Moving banner uses the 640px portrait on phones and selects a 1280px, 1600px or 2048px panorama at larger widths. Edit banner layout and card fades in `styles/styles.css`, and markup in `index.html` plus the three root service HTML files. The service pages also use their corresponding photos for social previews. `assets/images/favicon.png` is the shared 48px browser-tab icon.
 
 Replacement photography release `e3cc7fb` was verified live after Vercel reported success. All 18 public HTML pages, the stylesheet and six photo files match the tested build byte for byte. Eight live desktop/mobile browser checks passed with loaded replacement images and no horizontal overflow. The 67 automated tests and 18-page site validation also pass. Screenshots and the production comparison report are saved under ignored `output/playwright/service-photos/revision/`.
 
 ## Files
 
 - `quote.html`, `styles/quote-page.css` — centered standalone form shell and design.
+- `scripts/quote-route-step.js` — the opening step shared by the HTML build and the browser wizard. Google Places starts after the form is visible, with manual entry available during loading or if it fails.
 - `scripts/quote-form.js`, `quote-copy.js`, `quote-places.js`, `quote-photos.js` — steps, languages, full-address selection, and photo preparation.
 - `lib/quote/` — pricing, routing, GHL receipts/contact updates, image validation, and Resend office emails.
 - `api/submit-quote.js`, `quote-route.js` — final intake and address-based route check.

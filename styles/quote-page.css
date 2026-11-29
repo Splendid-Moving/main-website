@@ -155,11 +155,12 @@
   margin-top: 18px;
 }
 .wizard-next {
+  --button-blue: #086cca;
   margin-left: auto;
   min-height: 52px;
   padding: 13px 27px;
-  background: #188bf6;
-  border: 1px solid #188bf6;
+  background: var(--button-blue);
+  border: 1px solid var(--button-blue);
   color: #fff;
   border-radius: 9px;
   font-family: var(--font-body);
@@ -169,8 +170,7 @@
   transition: background 150ms;
 }
 .wizard-next:hover {
-  background: #0875dc;
-  border-color: #0875dc;
+  --button-blue: #075da9;
 }
 .wizard-next:disabled {
   opacity: 0.6;
@@ -523,14 +523,26 @@
 .address-fields .wizard-field {
   margin: 0;
 }
+.address-fields .wizard-field:not(:has(.selected-address)) {
+  min-height: 114px;
+}
 .address-fields gmp-place-autocomplete {
   display: block;
   width: 100%;
-  min-height: 54px;
+  height: 56px;
   color-scheme: light;
   background: #fff;
   border: 1px solid #dbe3ee;
   border-radius: 9px;
+}
+.address-fields gmp-place-autocomplete:not(:defined)::before {
+  content: attr(placeholder);
+  display: block;
+  padding: 15px;
+  color: #64748b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .selected-address {
   display: flex;
@@ -563,6 +575,7 @@
   color: #64748b;
   align-self: flex-start;
   font-weight: 400;
+  line-height: 1.2;
 }
 /* Keep native mobile controls, long addresses and photo cards inside the form. */
 .quote-card,

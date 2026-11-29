@@ -46,14 +46,15 @@
       </p>
       <section class="quote-card" aria-label="Moving quote form">
         <div class="wizard-topline">
-          <span id="quote-progress-label">Step 1 of 12</span>
+          <span id="quote-progress-label">Step 1 of 9</span>
           <div
             id="quote-progress"
             role="progressbar"
             aria-label="Form progress"
             aria-valuemin="0"
             aria-valuemax="100"
-            aria-valuenow="0"
+            aria-valuenow="11"
+            style="--progress: 11.11%"
           >
             <span></span>
           </div>
@@ -87,7 +88,7 @@
                 /></svg
               ><span>Back</span>
             </button>
-            <button id="quote-next" class="wizard-next" type="submit">
+            <button id="quote-next" class="wizard-next" type="submit" disabled>
               Continue
             </button>
           </div>
@@ -114,11 +115,10 @@
     >
     <script src="/scripts/script.js"></script>
     <script src="/scripts/i18n.js"></script>
-    <script src="/scripts/quote-places.js"></script>
     <script
-      src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB8m3zbP2Eknf1agTJPLpHc4U6ACh8HpME&libraries=places&loading=async&callback=initQuotePlaces"
-      onerror="quotePlacesFailed()"
-      async
+      id="quote-places-loader"
+      src="/scripts/quote-places.js"
+      data-maps-src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB8m3zbP2Eknf1agTJPLpHc4U6ACh8HpME&amp;libraries=places&amp;loading=async&amp;callback=initQuotePlaces"
       defer
     ></script>
     <script type="module" src="/scripts/quote-form.js"></script>

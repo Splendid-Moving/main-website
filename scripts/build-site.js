@@ -9,6 +9,8 @@ import { business, origin, published, canonical, breadcrumb, jsonLd, fontLinks, 
 import { renderSiteHeader } from './site-header.js';
 import { contentCard, renderContentPage, renderBlogIndex } from './site-template.js';
 import { areaPath, areaImage, directoryPath, renderAreaLinks, renderHomeAreas, renderAreaDirectory, renderAreaPage, renderImageCredits } from './service-area-template.js';
+import { copy as quoteCopy } from './quote-copy.js';
+import { routeStep } from './quote-route-step.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = join(root, 'dist');
@@ -38,7 +40,7 @@ rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
 for (const folder of ['assets', 'styles']) cpSync(join(root, folder), join(output, folder), { recursive: true, filter: source => !source.endsWith('hero-bg.png') });
 mkdirSync(join(output, 'scripts'), { recursive: true });
-for (const file of ['script.js', 'i18n.js', 'analytics.js', 'moving-cost-calculator.js', 'quote-copy.js', 'quote-photos.js', 'quote-places.js', 'quote-response.js', 'quote-form.js']) cpSync(join(root, 'scripts', file), join(output, 'scripts', file));
+for (const file of ['script.js', 'i18n.js', 'analytics.js', 'moving-cost-calculator.js', 'quote-copy.js', 'quote-photos.js', 'quote-places.js', 'quote-response.js', 'quote-route-step.js', 'quote-form.js']) cpSync(join(root, 'scripts', file), join(output, 'scripts', file));
 
 function writePage(path, html) {
     const target = join(output, `${path}.html`);
@@ -80,6 +82,7 @@ for (const page of existing) {
         $('#faq').after(renderHomeAreas(areas));
         $('.footer__bottom .sf-comet').before('<a class="footer__image-credits" href="/image-credits" lang="en">Image credits</a>');
     }
+    if (page.path === 'quote') $('#quote-step').html(routeStep(key => e(quoteCopy.en[key])));
     if (page.path === 'local-moving') $('main').append(renderAreaLinks(areas));
     writePage(page.file.replace('.html', ''), $.html());
 }

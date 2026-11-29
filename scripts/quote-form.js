@@ -4,6 +4,7 @@
 import { copy } from "./quote-copy.js";
 import { readQuoteResponse } from "./quote-response.js";
 import { prepareQuotePhotos } from "./quote-photos.js";
+import { addressPicker, routeStep } from "./quote-route-step.js";
 const form = document.querySelector("#quote-form");
 const content = document.querySelector("#quote-step");
 const nextButton = document.querySelector("#quote-next");
@@ -163,14 +164,14 @@ function addressField(side) {
       autocomplete: `section-${side} street-address`,
       extra: 'maxlength="500"',
     });
-  return `<div class="wizard-field" data-address-slot="${side}"><label for="address-${side}">${label}</label><gmp-place-autocomplete id="address-${side}" aria-label="${label}" placeholder="${escape(t("addressPlaceholder"))}"></gmp-place-autocomplete><button class="manual-address-link" type="button" data-manual-address="${side}">${t("manualAddress")}</button></div>`;
+  return addressPicker(side, (key) => escape(t(key)));
 }
 function attachAddresses() {
-  if (state.current !== "route" || !window.splendidPlacesReady) return;
+  if (state.current !== "route") return;
   for (const side of ["from", "to"]) {
     const element = content.querySelector(`#address-${side}`);
     if (!element) continue;
-    element.includedRegionCodes = ["us"];
+    element.addEventListener("gmp-error", window.quotePlacesFailed);
     let selection = 0;
     element.addEventListener("gmp-select", async ({ placePrediction }) => {
       const current = ++selection;
@@ -204,24 +205,29 @@ function attachAddresses() {
       if (event.key === "Enter") event.preventDefault();
     });
   }
+  // Paint the form before starting Google Places. The picker upgrades in place.
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      if (content.querySelector("gmp-place-autocomplete")) window.loadQuotePlaces();
+    });
+  });
 }
-window.addEventListener("splendid:places", () => {
-  if (state.current === "route" && !state.busy) render();
-});
-// If the Maps script is blocked, customers can still enter an address manually.
-setTimeout(() => {
-  if (!window.splendidPlacesReady && !window.splendidPlacesUnavailable) {
-    window.splendidPlacesUnavailable = true;
-    if (state.current === "route" && !state.busy) render();
+window.addEventListener("splendid:places-unavailable", () => {
+  if (state.current !== "route") return;
+  for (const element of content.querySelectorAll("gmp-place-autocomplete")) {
+    const slot = element.closest("[data-address-slot]");
+    slot.outerHTML = addressField(slot.dataset.addressSlot);
   }
-}, 8000);
+  content.querySelector(".wizard-hint").textContent = t("addressIntro");
+});
 function markup() {
   const d = state.data;
   switch (state.current) {
     case "route":
-      return (
-        heading("routeTitle", "routeIntro") +
-        `<div class="address-fields">${addressField("from")}${addressField("to")}</div><p class="wizard-hint">${t("selectAddress")}</p>`
+      return routeStep(
+        (key) => escape(t(key)),
+        addressField,
+        window.splendidPlacesUnavailable ? "addressIntro" : "selectAddress",
       );
     case "size":
       return (
@@ -569,8 +575,10 @@ content.addEventListener("click", async (event) => {
   }
   const manual = event.target.closest("[data-manual-address]");
   if (manual) {
-    manualFields.add(manual.dataset.manualAddress);
+    const side = manual.dataset.manualAddress;
+    manualFields.add(side);
     await render();
+    form.elements[side === "from" ? "addressFromFull" : "addressToFull"].focus();
     return;
   }
   const mode = event.target.closest("[data-mode]");

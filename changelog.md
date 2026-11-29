@@ -2,6 +2,12 @@
 
 This file records meaningful changes and the checks actually performed. Earlier release history remains in the README, SEO plan and milestone records.
 
+## 2026-11-29 — Stabilize the quote form and reduce image downloads
+
+- The quote page shows the first step in the initial HTML. Google Places loads after the form appears, manual entry stays available, and Continue uses a more readable blue.
+- Reduced the shared browser-tab icon to 48px. Added smaller homepage card photos and a 1600px Local Moving panorama for typical desktop screens.
+- Verified locally with 73 tests, validation of 47 pages, and phone and desktop browser checks. The first step stayed in place with a delayed address picker. Both address selection and manual entry reached the next step with a simulated route check.
+
 ## 2026-11-29 — Reorganize “Where we move” on the homepage
 - Moved the section directly after the FAQ and assistant link. Six expandable photo cards contain links to all 27 areas. The quote and guide sections sit above the FAQ so the area cards are the last main section.
 - Verified with 72 tests, validation of 47 pages, and six viewport checks. Reviewed desktop and phone screenshots, keyboard controls, a city-page click and expansion without JavaScript.

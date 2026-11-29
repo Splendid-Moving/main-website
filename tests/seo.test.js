@@ -45,6 +45,15 @@ test('the SEO build publishes useful pages, linked metadata and a complete sitem
     assert.ok(!existsSync('dist/tests'));
 });
 
+test('the opening quote step is in the published HTML before Google Places loads', () => {
+    const $ = load(readFileSync('dist/quote.html', 'utf8'));
+    assert.equal($('#quote-step h1').text(), 'Where are you moving?');
+    assert.equal($('#quote-step gmp-place-autocomplete').length, 2);
+    assert.equal($('#quote-step [data-manual-address]').length, 2);
+    assert.equal($('#quote-progress-label').text(), 'Step 1 of 9');
+    assert.equal($('script[src^="https://maps.googleapis.com/"]').length, 0);
+});
+
 test('each requested service area is discoverable and describes the right place', () => {
     const directory = load(readFileSync('dist/service-areas.html', 'utf8'));
     const sitemap = load(readFileSync('dist/sitemap.xml', 'utf8'), { xmlMode: true });
