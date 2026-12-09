@@ -1,0 +1,16 @@
+{
+  "name": "splendid-moving-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "sanity": "4.22.0",
+    "styled-components": "^6.1.15"
+  }
+}

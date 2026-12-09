@@ -12,9 +12,26 @@ import { areaPath, areaImage, directoryPath, renderAreaLinks, renderHomeAreas, r
 import { copy as quoteCopy } from './quote-copy.js';
 import { routeStep } from './quote-route-step.js';
 
+import { applyFaqs, cleanArticleHtml, fetchSanityContent, languages, readTranslations } from './sanity-content.js';
+
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = join(root, 'dist');
 const catalog = JSON.parse(readFileSync(join(root, 'content/pages.json'), 'utf8'));
+const sanity = process.env.SANITY_CONTENT_ENABLED === '1' ? await fetchSanityContent() : null;
+const translations = sanity && readTranslations(root);
+if (sanity) {
+    for (const [path, article] of sanity.articles) {
+        const { title, heading, description, summary, category } = article;
+        const fields = { title, heading, description, summary };
+        if (category?.trim()) fields.category = category;
+        const page = catalog.pages.find(entry => entry.path === path);
+        if (page) Object.assign(page, fields);
+        else catalog.pages.push({
+            path, kind: 'article', category: 'Moving guides', related: [],
+            cta: 'Get a moving quote', ...fields,
+        });
+    }
+}
 const areas = JSON.parse(readFileSync(join(root, 'content/service-areas.json'), 'utf8'));
 const areaRelease = '2026-11-29';
 const existing = [
@@ -50,6 +67,7 @@ function writePage(path, html) {
 
 for (const page of existing) {
     const $ = load(readFileSync(join(root, page.file), 'utf8'));
+    if (sanity) applyFaqs($, sanity.faqs, translations);
     $('#header').replaceWith(renderSiteHeader(page.path));
     $('link[href*="fonts.googleapis.com"], link[href*="fonts.gstatic.com"]').remove();
     $('head').prepend(fontLinks);
@@ -86,13 +104,22 @@ for (const page of existing) {
 
 for (const page of catalog.pages) {
     if (!/^(blog\/)?[a-z0-9-]+$/.test(page.path)) throw new Error(`Invalid content path: ${page.path}`);
-    const source = resolve(root, 'content', page.body);
-    if (!source.startsWith(`${join(root, 'content')}/`)) throw new Error('Content source escapes its folder');
-    const markdown = readFileSync(source, 'utf8');
+    const article = sanity?.articles.get(page.path);
+    let markdown = article?.markdown;
+    if (markdown === undefined) {
+        const source = resolve(root, 'content', page.body);
+        if (!source.startsWith(`${join(root, 'content')}/`)) throw new Error('Content source escapes its folder');
+        markdown = readFileSync(source, 'utf8');
+    }
     if (/^#\s/m.test(markdown)) throw new Error(`Article body must not repeat the page H1: ${page.body}`);
     const html = marked.parse(markdown, { gfm: true });
     const wordCount = markdown.split(/\s+/).filter(Boolean).length;
-    writePage(page.path, renderContentPage(page, html, discoveryCatalog, catalog.published, wordCount));
+    writePage(page.path, renderContentPage(page, article ? cleanArticleHtml(html) : html, discoveryCatalog, catalog.published, wordCount));
+}
+if (sanity) {
+    for (const language of languages) {
+        writeFileSync(join(output, 'assets/data/translations', `${language}.json`), JSON.stringify(translations[language]));
+    }
 }
 writePage('blog', renderBlogIndex(catalog.pages, catalog.published));
 
