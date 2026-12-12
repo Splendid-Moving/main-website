@@ -241,3 +241,17 @@ test('the homepage links its review entry points to the reviews page and shows R
     assert.equal(home('.rating-card[href="/reviews#reddit"]').length, 1);
     assert.match(home('.rating-card[href="/reviews#reddit"]').text(), new RegExp(`${reviews.redditThreads.length}\\s+Reddit threads`));
 });
+
+test('each Reddit thread highlights its key praise and every Splendid mention for quick skimming', () => {
+    const page = reviewsPage();
+    const chosen = [];
+    const collect = comments => comments.forEach(comment => { chosen.push(...(comment.highlights || [])); collect(comment.replies); });
+    reviews.redditThreads.forEach(thread => collect(thread.comments));
+    const marked = page('#reddit mark.reddit-highlight').map((_, mark) => page(mark).text()).get();
+    assert.deepEqual(marked.sort(), chosen.sort());
+    page('#reddit .reddit-thread').each((_, thread) => assert.ok(page(thread).find('mark.reddit-highlight').length, page(thread).find('h3').text()));
+    page('#reddit .reddit-comment__body').each((_, body) => {
+        const plainMentions = page(body).text().match(/splendid/gi)?.length || 0;
+        assert.equal(page(body).find('.brand-mention').length, plainMentions);
+    });
+});

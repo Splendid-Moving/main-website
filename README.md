@@ -114,7 +114,7 @@ The header in `index.html` is the source for all built pages. `scripts/site-head
 
 `/reviews` collects what customers say, with All, Google, Yelp and Reddit tabs (`scripts/reviews-tabs.js`; without JavaScript every section shows). Google and Yelp cards are copied at build time from the homepage carousel in `index.html`, so edit a review there once. Reddit threads live in `content/reviews.json`. Comments are quoted word for word, with links removed, and every thread and comment links to its original on Reddit. `scripts/reviews-template.js` renders the page, and `styles/reviews.css` styles it. The homepage Reddit card's thread count comes from the same file.
 
-To add a thread, append it to `content/reviews.json`, keeping the existing fields, and update `checkedOn` when vote counts are refreshed. Reddit blocks plain scripted requests. These threads were found through Treg's Reddit search and comments tools on the Splendid Moving team, at about $0.002 per call.
+Each comment can list `highlights`: exact phrases from its quote that the page marks with a highlighter. Every "Splendid" mention is bolded automatically. The build stops if a highlight doesn't match the quote exactly once. To add a thread, append it to `content/reviews.json`, keeping the existing fields, and update `checkedOn` when vote counts are refreshed. Reddit blocks plain scripted requests. These threads were found through Treg's Reddit search and comments tools on the Splendid Moving team, at about $0.002 per call.
 
 ### Service Areas
 

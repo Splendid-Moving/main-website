@@ -2,6 +2,12 @@
 
 This file records meaningful changes and the checks actually performed. Earlier release history remains in the README, SEO plan and milestone records.
 
+## 2026-12-12 — Highlight the praise in Reddit threads
+
+- Each Reddit comment now marks its key praise with a highlighter (for example, "they came and did WORK" or "$330"), and every mention of Splendid is bold blue, so visitors get the point without reading whole threads. Quotes stay word for word.
+- Highlights are hand-picked phrases in `content/reviews.json`. The build stops if a phrase doesn't match its quote exactly.
+- Verified with 79 tests (one new) and validation of 48 pages, plus desktop (1440px) and phone (390px) screenshots.
+
 ## 2026-12-12 — Reviews page with Reddit threads
 
 - Added `/reviews` with All, Google, Yelp and Reddit tabs. The Reddit tab rebuilds 8 real threads where people recommended Splendid, each linking to the original thread and comment. Google and Yelp cards are copied at build time from the homepage carousel, so each review is edited in one place.

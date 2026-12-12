@@ -142,7 +142,19 @@
 .reddit-comment__author { color: var(--gray-900); font-weight: 700; }
 .reddit-comment__asker { padding: 1px 6px; border-radius: 4px; background: #e8f1fe; color: var(--link-on-light); font-size: .68rem; font-weight: 800; }
 .reddit-comment__body { margin-left: 13px; padding: 6px 0 0 21px; border-left: 2px solid var(--gray-200); }
-.reddit-comment__body p { color: var(--gray-800); font-size: .95rem; line-height: 1.65; }
+.reddit-comment__body p { color: var(--gray-600); font-size: .95rem; line-height: 1.7; }
+/* Skimming aids: a highlighter-pen mark on the key praise, and the company name in brand blue. */
+.reddit-highlight {
+    padding: .05em .2em;
+    margin: 0 -.1em;
+    border-radius: .3em;
+    background: linear-gradient(transparent 12%, #ffe58a 12%, #ffe58a 90%, transparent 90%);
+    color: var(--gray-900);
+    font-weight: 600;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+.brand-mention { color: var(--link-on-light); font-weight: 800; }
 .reddit-comment__body p + p { margin-top: 10px; }
 .reddit-comment__actions {
     display: flex;

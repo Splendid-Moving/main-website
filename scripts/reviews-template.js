@@ -14,7 +14,28 @@ const outsideIcon = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4H4
 
 const monthYear = isoDate => new Date(`${isoDate}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 const fullDate = isoDate => new Date(`${isoDate}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-const paragraphs = text => text.split(/\n{2,}/).map(part => `<p>${e(part).replace(/\n/g, '<br>')}</p>`).join('');
+const paragraphs = html => html.split(/\n{2,}/).map(part => `<p>${part.replace(/\n/g, '<br>')}</p>`).join('');
+const markMentions = text => e(text).replace(/\bsplendid(?: moving| movers)?/gi, name => `<strong class="brand-mention">${name}</strong>`);
+
+// Wraps the hand-picked praise in highlighter marks so a skimmer sees the point of each comment.
+// Each highlight must appear exactly once in the quote; a typo stops the build instead of silently showing nothing.
+function commentHtml(comment) {
+    const highlights = comment.highlights || [];
+    const ranges = highlights.map(phrase => {
+        const start = comment.text.indexOf(phrase);
+        if (start < 0 || comment.text.indexOf(phrase, start + 1) >= 0 || phrase.includes('\n')) throw new Error(`Highlight must match one line of the quote exactly once: "${phrase}" (${comment.url})`);
+        return { start, end: start + phrase.length };
+    }).sort((first, second) => first.start - second.start);
+    let html = '';
+    let position = 0;
+    for (const range of ranges) {
+        if (range.start < position) throw new Error(`Highlights overlap in ${comment.url}`);
+        html += markMentions(comment.text.slice(position, range.start));
+        html += `<mark class="reddit-highlight">${markMentions(comment.text.slice(range.start, range.end))}</mark>`;
+        position = range.end;
+    }
+    return paragraphs(html + markMentions(comment.text.slice(position)));
+}
 
 // Reddit gives every account a coloured default avatar; a stable colour per name keeps that feel without hotlinking images.
 const avatarColours = ['#ff4500', '#0079d3', '#46d160', '#ffb000', '#7193ff', '#ff66ac', '#00a6a5', '#a06a42'];
@@ -28,7 +49,7 @@ function renderComment(comment, threadAuthor) {
     const replies = comment.replies.length ? `<ol class="reddit-comment__replies">${comment.replies.map(reply => renderComment(reply, threadAuthor)).join('')}</ol>` : '';
     return `<li class="reddit-comment">
         <div class="reddit-comment__head">${avatar(comment.author)}<span class="reddit-comment__author">${e(comment.author)}</span>${isAsker ? '<span class="reddit-comment__asker" title="Original poster">OP</span>' : ''}<time datetime="${comment.postedOn}">${monthYear(comment.postedOn)}</time></div>
-        <div class="reddit-comment__body">${paragraphs(comment.text)}</div>
+        <div class="reddit-comment__body">${commentHtml(comment)}</div>
         <div class="reddit-comment__actions"><span class="reddit-votes">${upvoteIcon}<span>${comment.votes}</span><span class="visually-hidden"> upvotes</span></span><a href="${e(comment.url)}" target="_blank" rel="noopener">View comment<span class="visually-hidden"> by ${e(comment.author)} on Reddit</span></a></div>
         ${replies}
     </li>`;
