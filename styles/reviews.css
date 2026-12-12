@@ -1,0 +1,223 @@
+/* The /reviews page: source tabs, a wall of Google and Yelp cards, and Reddit threads rebuilt in a Reddit-like layout.
+   Uses the site's navy, blue and type tokens from styles.css; Reddit orange only marks Reddit itself. */
+.reviews-hero { background: var(--accent); padding: 110px 0 36px; }
+.reviews-hero h1 {
+    color: var(--primary);
+    font-size: clamp(2.35rem, 4.8vw, 4.2rem);
+    letter-spacing: -.055em;
+    line-height: 1.04;
+    max-width: 16ch;
+    margin-bottom: 18px;
+}
+.reviews-hero p { color: var(--gray-700); max-width: 58ch; font-size: clamp(1rem, 1.6vw, 1.15rem); line-height: 1.7; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Source tabs */
+.reviews-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 30px;
+    padding: 6px;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 18px;
+    box-shadow: 0 10px 30px -18px rgba(3, 36, 73, .35);
+}
+.reviews-tabs[hidden] { display: none; }
+.reviews-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 52px;
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 13px;
+    background: transparent;
+    color: var(--gray-700);
+    font: inherit;
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease;
+}
+.reviews-tab:hover { background: var(--gray-100); }
+.reviews-tab:focus-visible { outline: 3px solid var(--secondary); outline-offset: 2px; }
+.reviews-tab[aria-selected="true"] { background: var(--primary); color: var(--white); }
+.reviews-tab__logo { display: grid; place-items: center; width: 24px; height: 24px; }
+.reviews-tab__logo svg { width: 22px; height: 22px; }
+.reviews-tab__logo .brand-yelp { height: 26px; }
+.reviews-tab[aria-selected="true"] .reviews-tab__logo { background: var(--white); border-radius: 50%; }
+.reviews-tab[aria-selected="true"] .reviews-tab__logo svg { width: 18px; height: 18px; }
+.reviews-tab[aria-selected="true"] .reviews-tab__logo .brand-yelp { height: 19px; }
+.reviews-tab__label { font-weight: 700; }
+.reviews-tab__detail { font-size: .82rem; opacity: .72; }
+
+/* Source sections */
+.reviews-sources { padding-block: clamp(36px, 5vw, 64px) 0; }
+.reviews-source { scroll-margin-top: 100px; }
+.reviews-source:focus { outline: none; }
+.reviews-source + .reviews-source { margin-top: clamp(44px, 6vw, 80px); }
+.reviews-source[hidden] { display: none; }
+.reviews-source__head { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 26px; }
+.reviews-source__logo { display: grid; place-items: center; flex-shrink: 0; width: 48px; height: 48px; border-radius: 14px; background: var(--white); border: 1px solid var(--gray-200); }
+.reviews-source__logo svg { width: 28px; height: 28px; }
+.reviews-source__logo .brand-yelp { height: 32px; }
+.reviews-source__head h2 { color: var(--primary); font-size: clamp(1.6rem, 3vw, 2.3rem); letter-spacing: -.035em; line-height: 1.15; margin-bottom: 6px; }
+.reviews-source__head p { color: var(--gray-600); line-height: 1.6; max-width: 62ch; }
+.reviews-source__head a { color: var(--link-on-light); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Google and Yelp: the homepage cards, laid out as a wall */
+.reviews-wall { columns: 1; column-gap: 20px; }
+.reviews-wall .testimonial-card {
+    display: inline-block;
+    width: 100%;
+    max-width: none;
+    margin-bottom: 20px;
+    padding: var(--space-xl);
+    break-inside: avoid;
+}
+.reviews-wall .testimonial-card__head { display: flex; align-items: center; justify-content: space-between; }
+.reviews-wall .testimonial-card__text { margin-bottom: var(--space-lg); }
+
+/* Reddit threads */
+.reddit-grid { columns: 1; column-gap: 22px; }
+.reddit-thread {
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 22px;
+    padding: 20px 22px 18px;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 16px;
+    break-inside: avoid;
+    transition: border-color .2s ease;
+}
+.reddit-thread:hover { border-color: #ffb399; }
+.reddit-thread__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: .8rem; color: var(--gray-500); }
+.reddit-thread__community { display: inline-flex; align-items: center; gap: 7px; color: var(--gray-900); font-weight: 700; }
+.reddit-thread__community .brand-reddit { width: 22px; height: 22px; }
+.reddit-thread__meta > * + *::before { content: '•'; margin-right: 10px; color: var(--gray-300); }
+.reddit-thread__title { margin: 10px 0 8px; font-size: 1.22rem; line-height: 1.3; letter-spacing: -.015em; }
+.reddit-thread__title a { color: var(--gray-900); }
+.reddit-thread__title a:hover { color: var(--link-on-light); text-decoration: underline; text-underline-offset: 3px; }
+.reddit-thread__question {
+    color: var(--gray-600);
+    font-size: .93rem;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.reddit-thread__stats { display: flex; gap: 8px; margin: 12px 0 4px; }
+.reddit-thread__stats > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--gray-100);
+    color: var(--gray-700);
+    font-size: .8rem;
+    font-weight: 700;
+}
+.reddit-thread__stats svg { width: 15px; height: 15px; }
+.reddit-votes svg { color: #ff4500; }
+
+.reddit-thread__discussion, .reddit-comment__replies { list-style: none; margin: 0; padding: 0; }
+.reddit-thread__discussion { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--gray-100); }
+.reddit-comment + .reddit-comment { margin-top: 14px; }
+.reddit-comment__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .8rem; color: var(--gray-500); }
+.reddit-avatar {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--avatar-colour);
+    color: var(--white);
+    font-size: .72rem;
+    font-weight: 800;
+}
+.reddit-comment__author { color: var(--gray-900); font-weight: 700; }
+.reddit-comment__asker { padding: 1px 6px; border-radius: 4px; background: #e8f1fe; color: var(--link-on-light); font-size: .68rem; font-weight: 800; }
+.reddit-comment__body { margin-left: 13px; padding: 6px 0 0 21px; border-left: 2px solid var(--gray-200); }
+.reddit-comment__body p { color: var(--gray-800); font-size: .95rem; line-height: 1.65; }
+.reddit-comment__body p + p { margin-top: 10px; }
+.reddit-comment__actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-left: 13px;
+    padding: 8px 0 2px 21px;
+    border-left: 2px solid var(--gray-200);
+    font-size: .78rem;
+    font-weight: 700;
+    color: var(--gray-500);
+}
+.reddit-comment__actions .reddit-votes { display: inline-flex; align-items: center; gap: 5px; color: var(--gray-700); }
+.reddit-comment__actions svg { width: 14px; height: 14px; }
+.reddit-comment__actions a { color: var(--gray-500); }
+.reddit-comment__actions a:hover { color: var(--link-on-light); text-decoration: underline; }
+.reddit-comment__replies { margin-left: 13px; padding: 12px 0 0 21px; border-left: 2px solid var(--gray-200); }
+.reddit-comment__replies .reddit-comment__body,
+.reddit-comment__replies .reddit-comment__actions { border-left-color: var(--gray-100); }
+
+.reddit-thread__open {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 16px;
+    color: var(--link-on-light);
+    font-size: .88rem;
+    font-weight: 700;
+}
+.reddit-thread__open svg { width: 15px; height: 15px; }
+.reddit-thread__open:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.reviews-note { margin-top: 28px; color: var(--gray-500); font-size: .82rem; line-height: 1.6; }
+
+.reviews-next {
+    width: calc(100% - 48px);
+    max-width: calc(var(--container-max, 1280px) - 48px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 28px;
+    padding: clamp(24px, 4vw, 42px);
+    border-radius: 16px;
+    background: var(--primary);
+    color: #dbe9fa;
+    margin-block: clamp(40px, 6vw, 76px);
+}
+.reviews-next h2 { color: var(--white); font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -.035em; margin-bottom: 6px; }
+.reviews-next p { line-height: 1.6; }
+
+@media (min-width: 700px) {
+    .reviews-wall { columns: 2; }
+}
+@media (min-width: 1000px) {
+    .reddit-grid { columns: 2; }
+}
+@media (min-width: 1100px) {
+    .reviews-wall { columns: 3; }
+}
+@media (max-width: 640px) {
+    .reviews-hero { padding-top: 96px; text-align: center; }
+    .reviews-hero .content-crumbs { justify-content: center; }
+    .reviews-hero h1, .reviews-hero p { margin-inline: auto; }
+    .reviews-source__head { flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+    .reviews-source__head p { margin-inline: auto; }
+    .reviews-next { text-align: center; justify-content: center; }
+    .reviews-tabs { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+    .reviews-tab { justify-content: flex-start; padding: 8px 12px; }
+    .reviews-tab__detail { display: none; }
+    .reddit-thread { padding: 18px 16px 16px; }
+    .reddit-thread__asker { display: none; }
+    .reddit-comment__body, .reddit-comment__actions, .reddit-comment__replies { margin-left: 12px; padding-left: 14px; }
+    .reviews-next .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .reviews-tab, .reddit-thread { transition: none; }
+}

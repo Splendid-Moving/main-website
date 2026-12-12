@@ -1432,6 +1432,11 @@ h4 {
     overflow: hidden;
 }
 
+/* Wide enough for the Google, Yelp and Reddit cards to sit in one row on desktop. */
+.testimonials .section__header {
+    max-width: 960px;
+}
+
 .testimonials__ratings {
     display: flex;
     flex-wrap: wrap;
@@ -1649,6 +1654,17 @@ h4 {
     color: #fbbf24;
     font-size: 0.9rem;
     letter-spacing: 1px;
+}
+
+.rating-card__label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--gray-700);
+}
+
+/* The round Reddit mark fills its box more than the Google and Yelp marks, so it is drawn slightly smaller. */
+.rating-card__logo .brand-reddit {
+    height: 86%;
 }
 
 .rating-card__count {

@@ -2,6 +2,13 @@
 
 This file records meaningful changes and the checks actually performed. Earlier release history remains in the README, SEO plan and milestone records.
 
+## 2026-12-12 — Reviews page with Reddit threads
+
+- Added `/reviews` with All, Google, Yelp and Reddit tabs. The Reddit tab rebuilds 8 real threads where people recommended Splendid, each linking to the original thread and comment. Google and Yelp cards are copied at build time from the homepage carousel, so each review is edited in one place.
+- The homepage nav, footer and "Read 906 customer reviews" link now open `/reviews`. A Reddit card sits beside the Google and Yelp ratings, and the review carousel has a "See every review" button (EN/ES/KO).
+- Verified locally with 78 tests (5 new reviews checks), validation of 48 pages, and desktop (1440px) and phone (390px) screenshots of both pages. Also checked tab clicks, arrow-key movement between tabs, opening a tab from `/reviews#reddit`, and no sideways scrolling.
+- Not shown: a 2026 negative Reddit reply in the r/LARentals thread about damaged items. Vote counts are a December 12 snapshot.
+
 ## 2026-11-29 — Remove photo credits from footers
 
 - Removed the footer link throughout the site. The Service Areas directory links to the existing photo credits page.

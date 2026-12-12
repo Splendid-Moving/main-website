@@ -11,14 +11,17 @@ import { contentCard, renderContentPage, renderBlogIndex } from './site-template
 import { areaPath, areaImage, directoryPath, renderAreaLinks, renderHomeAreas, renderAreaDirectory, renderAreaPage, renderImageCredits } from './service-area-template.js';
 import { copy as quoteCopy } from './quote-copy.js';
 import { routeStep } from './quote-route-step.js';
+import { reviewsPath, renderReviewsPage } from './reviews-template.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = join(root, 'dist');
 const catalog = JSON.parse(readFileSync(join(root, 'content/pages.json'), 'utf8'));
 const areas = JSON.parse(readFileSync(join(root, 'content/service-areas.json'), 'utf8'));
+const reviews = JSON.parse(readFileSync(join(root, 'content/reviews.json'), 'utf8'));
+const reviewsRelease = '2026-12-12';
 const areaRelease = '2026-11-29';
 const existing = [
-    { file: 'index.html', path: '/', name: 'Splendid Moving', modified: areaRelease },
+    { file: 'index.html', path: '/', name: 'Splendid Moving', modified: reviewsRelease },
     { file: 'local-moving.html', path: 'local-moving', name: 'Local moving', service: 'Local moving services', modified: areaRelease },
     { file: 'long-distance-moving.html', path: 'long-distance-moving', name: 'Long-distance moving', service: 'Long-distance moving services', modified: '2026-11-18' },
     { file: 'commercial-moving.html', path: 'commercial-moving', name: 'Commercial moving', service: 'Commercial moving services', modified: '2026-11-18' },
@@ -40,7 +43,7 @@ rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
 for (const folder of ['assets', 'styles']) cpSync(join(root, folder), join(output, folder), { recursive: true, filter: source => !source.endsWith('hero-bg.png') });
 mkdirSync(join(output, 'scripts'), { recursive: true });
-for (const file of ['script.js', 'i18n.js', 'analytics.js', 'moving-cost-calculator.js', 'quote-copy.js', 'quote-photos.js', 'quote-places.js', 'quote-response.js', 'quote-route-step.js', 'quote-form.js']) cpSync(join(root, 'scripts', file), join(output, 'scripts', file));
+for (const file of ['script.js', 'i18n.js', 'analytics.js', 'moving-cost-calculator.js', 'quote-copy.js', 'quote-photos.js', 'quote-places.js', 'quote-response.js', 'quote-route-step.js', 'quote-form.js', 'reviews-tabs.js']) cpSync(join(root, 'scripts', file), join(output, 'scripts', file));
 
 function writePage(path, html) {
     const target = join(output, `${path}.html`);
@@ -79,6 +82,7 @@ for (const page of existing) {
         else $('main').append(relatedSection);
     }
     if (page.path === '/') $('#faq').after(renderHomeAreas(areas));
+    if (page.path === '/') $('[data-reddit-thread-count]').text(String(reviews.redditThreads.length));
     if (page.path === 'quote') $('#quote-step').html(routeStep(key => e(quoteCopy.en[key])));
     if (page.path === 'local-moving') $('main').append(renderAreaLinks(areas));
     writePage(page.file.replace('.html', ''), $.html());
@@ -95,6 +99,7 @@ for (const page of catalog.pages) {
     writePage(page.path, renderContentPage(page, html, discoveryCatalog, catalog.published, wordCount));
 }
 writePage('blog', renderBlogIndex(catalog.pages, catalog.published));
+writePage(reviewsPath, renderReviewsPage({ reviews, homepageHtml: readFileSync(join(root, 'index.html'), 'utf8') }));
 
 writePage(directoryPath, renderAreaDirectory(areas));
 writePage('image-credits', renderImageCredits(areas));
@@ -106,6 +111,7 @@ for (const area of areas) {
 const publicPages = [
     ...existing,
     { path: 'blog' },
+    { path: reviewsPath, modified: reviewsRelease },
     ...catalog.pages,
     { path: directoryPath, modified: areaRelease },
     ...areas.map(area => ({ path: areaPath(area), modified: area.modified || areaRelease, image: areaImage(area) })),

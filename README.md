@@ -110,6 +110,12 @@ The build removes self-serving aggregate review markup, adds MovingCompany/Servi
 
 The header in `index.html` is the source for all built pages. `scripts/site-header.js` reuses its menu and starts interior pages in the homepage's compact scrolled style. Homepage section links point back home from interior pages. The quote CTA on `/quote` jumps to the form on the current page. The menu translates on English-only content pages while those pages' bodies stay marked as English.
 
+### Reviews page
+
+`/reviews` collects what customers say, with All, Google, Yelp and Reddit tabs (`scripts/reviews-tabs.js`; without JavaScript every section shows). Google and Yelp cards are copied at build time from the homepage carousel in `index.html`, so edit a review there once. Reddit threads live in `content/reviews.json`. Comments are quoted word for word, with links removed, and every thread and comment links to its original on Reddit. `scripts/reviews-template.js` renders the page, and `styles/reviews.css` styles it. The homepage Reddit card's thread count comes from the same file.
+
+To add a thread, append it to `content/reviews.json`, keeping the existing fields, and update `checkedOn` when vote counts are refreshed. Reddit blocks plain scripted requests. These threads were found through Treg's Reddit search and comments tools on the Splendid Moving team, at about $0.002 per call.
+
 ### Service Areas
 
 The `/service-areas` directory covers 27 cities and neighborhoods across six regions in Los Angeles, Orange County and the western Inland Empire. The homepage shows six expandable photo cards with all area links in the final “Where we move” section after the FAQ. The Local Moving page also links to every area. Each location page includes a real place photo, loading and access notes, a checklist and a quote link. The directory links to `/image-credits` for photo attributions.

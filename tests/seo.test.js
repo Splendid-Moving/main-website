@@ -14,7 +14,7 @@ test('the SEO build publishes useful pages, linked metadata and a complete sitem
     const sitemap = load(readFileSync('dist/sitemap.xml', 'utf8'), { xmlMode: true });
     const urls = sitemap('loc').map((_, node) => sitemap(node).text()).get();
     const areas = JSON.parse(readFileSync('content/service-areas.json', 'utf8'));
-    assert.equal(urls.length, 19 + areas.length);
+    assert.equal(urls.length, 20 + areas.length);
     assert.equal(new Set(urls).size, urls.length);
     const titles = new Set();
     const descriptions = new Set();
@@ -184,4 +184,60 @@ test('service question panels have one visible heading and a valid section label
         assert.equal($('h2').filter((_, heading) => $(heading).text() === title).length, 1, `${slug} repeats its question heading`);
         assert.ok(!panel.children('h2').length, `${slug} must use the existing section heading`);
     }
+});
+
+// The reviews page checks read the build made by the first test in this file.
+const reviews = JSON.parse(readFileSync('content/reviews.json', 'utf8'));
+const reviewsPage = () => load(readFileSync('dist/reviews.html', 'utf8'));
+const builtHome = () => load(readFileSync('dist/index.html', 'utf8'));
+
+test('the reviews page is published with one heading, a canonical URL and a sitemap entry', () => {
+    const page = reviewsPage();
+    const home = builtHome();
+    assert.equal(page('main h1').length, 1);
+    assert.equal(page('link[rel="canonical"]').attr('href'), 'https://splendidmoving.com/reviews');
+    assert.match(readFileSync('dist/sitemap.xml', 'utf8'), /<loc>https:\/\/splendidmoving\.com\/reviews<\/loc>/);
+    assert.ok(page('main a[href="/quote"]').length);
+});
+
+test('visitors can switch between all reviews, Google, Yelp and Reddit', () => {
+    const page = reviewsPage();
+    const home = builtHome();
+    const tabs = page('[role="tab"]').map((_, tab) => page(tab).attr('data-source')).get();
+    assert.deepEqual(tabs, ['all', 'google', 'yelp', 'reddit']);
+    for (const source of ['google', 'yelp', 'reddit']) assert.equal(page(`section#${source}`).length, 1, source);
+});
+
+test('Google and Yelp cards on the reviews page are the same reviews the homepage shows', () => {
+    const page = reviewsPage();
+    const home = builtHome();
+    for (const source of ['Google', 'Yelp']) {
+        const homeCount = home(`.testimonial-card__source[aria-label="Posted on ${source}"]`).length;
+        assert.ok(homeCount > 0, source);
+        assert.equal(page(`section#${source.toLowerCase()} .testimonial-card`).length, homeCount, source);
+    }
+});
+
+test('every Reddit thread is rebuilt with its question, quoted comments and a link to the real thread', () => {
+    const page = reviewsPage();
+    const home = builtHome();
+    const threads = page('#reddit .reddit-thread');
+    assert.equal(threads.length, reviews.redditThreads.length);
+    reviews.redditThreads.forEach((thread, index) => {
+        const card = threads.eq(index);
+        assert.equal(card.find('.reddit-thread__title').text().trim(), thread.title);
+        assert.ok(card.find(`a[href="${thread.url}"]`).length, thread.url);
+        assert.ok(thread.url.startsWith('https://www.reddit.com/r/'), thread.url);
+        for (const comment of thread.comments) assert.ok(card.find(`a[href="${comment.url}"]`).length, comment.url);
+        assert.ok(card.text().includes(thread.comments[0].text.split('\n')[0].slice(0, 60)), thread.url);
+    });
+});
+
+test('the homepage links its review entry points to the reviews page and shows Reddit', () => {
+    const page = reviewsPage();
+    const home = builtHome();
+    assert.equal(home('.nav__menu a[data-i18n="nav.reviews"]').attr('href'), '/reviews');
+    assert.equal(home('.proof__link').attr('href'), '/reviews');
+    assert.equal(home('.rating-card[href="/reviews#reddit"]').length, 1);
+    assert.match(home('.rating-card[href="/reviews#reddit"]').text(), new RegExp(`${reviews.redditThreads.length}\\s+Reddit threads`));
 });
