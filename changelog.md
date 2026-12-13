@@ -2,6 +2,11 @@
 
 This file records meaningful changes and the checks actually performed. Earlier release history remains in the README, SEO plan and milestone records.
 
+## 2026-12-13 — Chat button back in the corner on the quote page
+
+- The quote page has no sticky call/quote bar, so the "Chat with us" button (and scroll-to-top) no longer float 100px up on phones and tablets. They now sit in the bottom-right corner, and the empty space reserved for that bar under the page is gone. Other pages are unchanged.
+- Checked: `npm test` (80 pass). Viewed the quote page at 390px: chat button is 32px from the bottom, clear of the Continue button.
+
 ## 2026-12-12 — Chat and scroll-to-top buttons on every page
 
 - All 48 published pages now show the "Chat with us" assistant button and the scroll-to-top button. Before, only the homepage and the local, long-distance and commercial pages had them. Guides, service areas, reviews, quote, image credits and the other generated pages did not.

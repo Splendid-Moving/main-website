@@ -688,3 +688,11 @@
     max-width: 100%;
   }
 }
+/* No sticky call/quote bar on this page, so the floating buttons sit in the corner on every screen size. */
+.quote-page .chat-fab,
+.quote-page .scroll-top {
+  bottom: var(--space-xl);
+}
+.quote-page {
+  padding-bottom: 0;
+}
