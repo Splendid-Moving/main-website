@@ -77,11 +77,13 @@ export function renderHomeAreas(areas) {
     }).join('');
     return `<section class="home-areas" id="where-we-move" lang="en" aria-labelledby="home-areas-heading">
         <div class="container">
-            <div class="home-areas__heading">
-                <div><h2 id="home-areas-heading">Where we move</h2><p>Choose a region to find your city or neighborhood.</p></div>
-                <a href="/${directoryPath}">Browse all service areas</a>
+            <div class="section__header">
+                <span class="section__tag">Service areas</span>
+                <h2 class="section__title" id="home-areas-heading">Where <span class="text-gradient">we move</span></h2>
+                <p class="section__subtitle">Choose a region to find your city or neighborhood.</p>
             </div>
             <div class="home-areas__grid">${groups}</div>
+            <p class="home-areas__all"><a href="/${directoryPath}">Browse all service areas</a></p>
         </div>
     </section>`;
 }

@@ -77,7 +77,9 @@ for (const page of existing) {
         $('.footer__column').first().find('ul').append(`<li><a href="/${directoryPath}" lang="en">Service areas</a></li>`);
         const related = relatedByPage[page.path] || relatedByPage['local-moving'];
         const cards = related.map(path => catalog.pages.find(item => item.path === path)).map(contentCard).join('');
-        const relatedSection = `<section class="related-reads container" lang="en"><h2>${page.path === '/' ? 'Find the help your move needs' : 'Work out the details of your move'}</h2><div class="reading-grid${page.path === '/' ? ' reading-grid--services' : ''}">${cards}</div><p class="related-reads__all"><a href="/blog">Browse all moving guides</a></p></section>`;
+        const relatedSection = page.path === '/'
+            ? `<section class="related-reads related-reads--home" lang="en"><div class="container"><div class="section__header"><span class="section__tag">Moving help</span><h2 class="section__title">Find the help<br><span class="text-gradient">your move needs</span></h2><p class="section__subtitle">Pick the kind of move you have and see what's included.</p></div><div class="reading-grid reading-grid--services">${cards}</div><p class="related-reads__all"><a href="/blog">Browse all moving guides</a></p></div></section>`
+            : `<section class="related-reads container" lang="en"><h2>Work out the details of your move</h2><div class="reading-grid">${cards}</div><p class="related-reads__all"><a href="/blog">Browse all moving guides</a></p></section>`;
         if (page.path === '/') $('#faq').before(relatedSection);
         else $('main').append(relatedSection);
     }

@@ -114,7 +114,7 @@ test('public pages share the homepage header and only the directory links to pho
         const $ = load(readFileSync(path === '/' ? 'dist/index.html' : `dist${path}.html`, 'utf8'));
         assert.equal($('#header').length, 1, path);
         assert.equal($('#header').hasClass('header--solid'), path !== '/', path);
-        assert.equal($('#header .nav__logo img').attr('src'), '/assets/images/brand-logo-320.webp');
+        assert.equal($('#header .nav__logo img').attr('src'), '/assets/images/brand-logo-wide.webp');
         assert.equal($('#nav-toggle').attr('aria-controls'), 'nav-menu');
         if (path !== '/') assert.deepEqual($('#nav-menu a').map((_, node) => $(node).attr('href')).get(), expectedLinks, path);
         assert.equal($('#header .nav__cta').attr('href'), path === '/quote' ? '#quote-form' : '/quote');
