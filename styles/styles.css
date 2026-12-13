@@ -345,7 +345,8 @@ h4 {
 .nav__logo {
     display: flex;
     align-items: center;
-    margin-right: var(--space-xl);
+    flex-shrink: 0;
+    margin-right: var(--space-md);
     z-index: 101;
     position: relative;
     text-decoration: none;
@@ -406,6 +407,7 @@ h4 {
 
 .nav__cta {
     display: none;
+    white-space: nowrap;
 }
 
 .nav__toggle {

@@ -2,6 +2,13 @@
 
 This file records meaningful changes and the checks actually performed. Earlier release history remains in the README, SEO plan and milestone records.
 
+## 2026-12-12 — Chat and scroll-to-top buttons on every page
+
+- All 48 published pages now show the "Chat with us" assistant button and the scroll-to-top button. Before, only the homepage and the local, long-distance and commercial pages had them. Guides, service areas, reviews, quote, image credits and the other generated pages did not.
+- `scripts/floating-buttons.js` copies both buttons from `index.html` at build time, so the homepage stays the only place to edit them. A test fails if any page loses either button.
+- Fixed the header "Get Free Quote" button wrapping onto two lines on guide pages at desktop widths. This was caused by the extra space added after the logo earlier today.
+- Checked: `npm test` (80 pass) and `npm run seo:validate`. Viewed a guide page at 1440px and 1152px, and the quote and reviews pages at 390px.
+
 ## 2026-12-12 — Readable logo, simpler pricing, consistent section headers
 
 - The header now uses `assets/images/brand-logo-wide.webp`, a tightly cropped copy of the logo. The old square file was mostly empty space, so once you scrolled, the visible logo was only about 13px tall. It is now 34px tall and readable.

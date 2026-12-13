@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { load } from 'cheerio';
 
 test('the SEO build publishes useful pages, linked metadata and a complete sitemap', () => {
@@ -256,4 +256,15 @@ test('each Reddit thread highlights its key praise and every Splendid mention fo
         const plainMentions = page(body).text().match(/splendid/gi)?.length || 0;
         assert.equal(page(body).find('.brand-mention').length, plainMentions);
     });
+});
+
+test('every published page has the chat button and the scroll-to-top button', () => {
+    const pages = readdirSync('dist', { recursive: true }).filter(file => String(file).endsWith('.html'));
+    assert.ok(pages.length > 40);
+    for (const file of pages) {
+        const page = load(readFileSync(`dist/${file}`, 'utf8'));
+        assert.equal(page('a.chat-fab[href="https://hello.splendidmoving.com"]').length, 1, file);
+        assert.equal(page('#scroll-top').length, 1, file);
+        assert.equal(page('script[src$="scripts/script.js"]').length, 1, `${file} must load script.js, which shows the scroll button`);
+    }
 });

@@ -7,6 +7,7 @@ import { marked } from 'marked';
 import { load } from 'cheerio';
 import { business, origin, published, canonical, breadcrumb, jsonLd, fontLinks, escapeHtml as e } from './site-data.js';
 import { renderSiteHeader } from './site-header.js';
+import { renderFloatingButtons } from './floating-buttons.js';
 import { contentCard, renderContentPage, renderBlogIndex } from './site-template.js';
 import { areaPath, areaImage, directoryPath, renderAreaLinks, renderHomeAreas, renderAreaDirectory, renderAreaPage, renderImageCredits } from './service-area-template.js';
 import { copy as quoteCopy } from './quote-copy.js';
@@ -54,6 +55,7 @@ function writePage(path, html) {
 for (const page of existing) {
     const $ = load(readFileSync(join(root, page.file), 'utf8'));
     $('#header').replaceWith(renderSiteHeader(page.path));
+    if (!$('#scroll-top').length) $('script[src$="scripts/script.js"]').first().before(renderFloatingButtons());
     $('link[href*="fonts.googleapis.com"], link[href*="fonts.gstatic.com"]').remove();
     $('head').prepend(fontLinks);
     $('script[src*="js.sentry-cdn.com"]').attr('defer', '');
