@@ -1289,23 +1289,6 @@ h4 {
     margin-top: auto;
 }
 
-/* One small person per mover, so the cards read differently at a glance. */
-.pricing-card__crew {
-    display: inline-flex;
-    gap: 2px;
-    padding: 8px 12px;
-    margin-bottom: var(--space-lg);
-    border-radius: var(--radius-full);
-    background: var(--accent);
-    color: var(--secondary);
-}
-
-.pricing-card__crew svg {
-    width: 18px;
-    height: 18px;
-    fill: currentColor;
-}
-
 .pricing-card__header {
     margin-bottom: var(--space-lg);
 }
@@ -1404,7 +1387,7 @@ h4 {
     font-size: 0.9375rem;
 }
 
-/* Phones: each crew becomes a compact row (name on the left, price on the right). */
+/* Phones: name and description on top, price and a smaller button side by side below. */
 @media (max-width: 767px) {
     .pricing__grid {
         gap: var(--space-md);
@@ -1415,7 +1398,6 @@ h4 {
         display: grid;
         grid-template-columns: 1fr auto;
         grid-template-areas:
-            "crew crew"
             "header header"
             "cost button";
         align-items: end;
@@ -1424,22 +1406,9 @@ h4 {
         text-align: left;
     }
 
-    .pricing-card__crew {
-        grid-area: crew;
-        justify-self: start;
-        margin-bottom: 0;
-        padding: 6px 10px;
-    }
-
-    .pricing-card__crew svg {
-        width: 15px;
-        height: 15px;
-    }
-
     .pricing-card__header {
         grid-area: header;
         margin-bottom: 0;
-        margin-top: calc(var(--space-xs) * -1);
     }
 
     .pricing-card__title {

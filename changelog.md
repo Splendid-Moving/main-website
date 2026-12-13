@@ -5,7 +5,7 @@ This file records meaningful changes and the checks actually performed. Earlier 
 ## 2026-12-12 — Readable logo, simpler pricing, consistent section headers
 
 - The header now uses `assets/images/brand-logo-wide.webp`, a tightly cropped copy of the logo. The old square file was mostly empty space, so once you scrolled, the visible logo was only about 13px tall. It is now 34px tall and readable.
-- Pricing: each card shows its crew (one small person icon per mover), the price and a quote button. The five extras that every crew gets are listed once in an "Every crew comes with" strip instead of being repeated on each card. On phones, each card is a compact row. The card-rate note is no longer in italics. No card is marked "most popular", because the right crew depends on the move.
+- Pricing: each card shows the crew name, the price and a quote button. (Person icons were tried first, then removed at the owner's request.) The five extras that every crew gets are listed once in an "Every crew comes with" strip instead of being repeated on each card. On phones, each card is a compact row. The card-rate note is no longer in italics. No card is marked "most popular", because the right crew depends on the move.
 - "Find the help your move needs" and "Where we move" now use the same centered label, heading and subtitle as every other homepage section.
 - Checked: `npm test` (79 pass) and `npm run seo:validate` (48 pages). Viewed in a browser at 1440px and 390px.
 
