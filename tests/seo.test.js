@@ -239,6 +239,8 @@ test('the homepage links its review entry points to the reviews page and shows R
     assert.equal(home('.nav__menu a[data-i18n="nav.reviews"]').attr('href'), '/reviews');
     assert.equal(home('.proof__link').attr('href'), '/reviews');
     assert.equal(home('.rating-card[href="/reviews#reddit"]').length, 1);
+    assert.equal(home('.proof__card[href="/reviews#reddit"] [data-reddit-thread-count]').text(), String(reviews.redditThreads.length));
+    assert.equal(home('.rating-card .rating-card__arrow').length, home('.rating-card').length);
     assert.match(home('.rating-card[href="/reviews#reddit"]').text(), new RegExp(`${reviews.redditThreads.length}\\s+Reddit threads`));
 });
 

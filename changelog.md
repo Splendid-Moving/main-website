@@ -2,6 +2,12 @@
 
 This file records meaningful changes and the checks actually performed. Earlier release history remains in the README, SEO plan and milestone records.
 
+## 2026-12-12 — One clean style for review cards
+
+- The Google, Yelp and Reddit rating cards under the hero and in the testimonials section now share one design: the logo sits in a soft tile, the score and caption sit next to it, and a round arrow is pinned to the right edge. All cards are the same width and height.
+- Added a Reddit card ("8 Reddit threads") to the hero proof bar, linking to /reviews#reddit.
+- Checked: `npm test` and `npm run seo:validate` pass. Viewed in a browser on desktop (1440px) and phone (390px), including /reviews.
+
 ## 2026-12-12 — Highlight the praise in Reddit threads
 
 - Each Reddit comment now marks its key praise with a highlighter (for example, "they came and did WORK" or "$330"), and every mention of Splendid is bold blue, so visitors get the point without reading whole threads. Quotes stay word for word.

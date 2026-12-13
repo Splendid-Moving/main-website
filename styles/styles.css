@@ -929,84 +929,151 @@ h4 {
     gap: var(--space-lg);
 }
 
-.proof__card {
+/* Review source cards (Google, Yelp, Reddit), shared by the bar under the hero and the reviews section.
+   The logo sits in a soft tile so the score leads, and the arrow is pinned to the right edge to show the card is a link. */
+.proof__card,
+.rating-card {
     display: flex;
     align-items: center;
-    gap: var(--space-md);
+    gap: 14px;
+    flex: 1 1 0;
     min-width: 260px;
-    padding: var(--space-md) var(--space-lg);
+    max-width: 344px;
+    padding: 14px 16px 14px 14px;
+    text-align: left;
     background: var(--white);
     border: 1px solid var(--gray-200);
-    border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-sm);
-    transition: all var(--transition-base);
+    border-radius: 18px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 6px 18px -12px rgba(3, 36, 73, .25);
+    transition: border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base);
 }
 
-.proof__card:hover {
-    border-color: var(--secondary);
-    box-shadow: var(--shadow-lg);
+.proof__card:hover,
+.rating-card:hover {
+    border-color: #bcdcfc;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 14px 30px -14px rgba(3, 36, 73, .35);
     transform: translateY(-2px);
 }
 
-.proof__logo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.proof__card:focus-visible,
+.rating-card:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+.proof__logo,
+.rating-card__logo {
+    display: grid;
+    place-items: center;
     flex-shrink: 0;
-    width: 40px;
-    height: 40px;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--gray-50);
+    border: 1px solid var(--gray-100);
 }
 
-.proof__logo svg {
-    width: auto;
-    height: 100%;
-}
+/* Each mark is sized by eye so Google, Yelp and Reddit read as the same size. */
+.proof__logo svg,
+.rating-card__logo svg { width: auto; height: 26px; }
+.proof__logo .brand-yelp,
+.rating-card__logo .brand-yelp { height: 29px; }
+.proof__logo .brand-reddit,
+.rating-card__logo .brand-reddit { height: 28px; }
 
-.proof__body {
+.proof__body,
+.rating-card__body {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 5px;
+    min-width: 0;
     line-height: 1.2;
 }
 
-.proof__top {
+.proof__top,
+.rating-card__top {
     display: flex;
-    align-items: center;
-    gap: var(--space-sm);
+    align-items: baseline;
+    gap: 8px;
 }
 
-.proof__score {
+.proof__score,
+.rating-card__score {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: 1.5rem;
+    font-size: 1.45rem;
     line-height: 1;
     color: var(--gray-900);
 }
 
-.proof__stars {
-    color: #fbbf24;
-    font-size: 0.9rem;
+.proof__stars,
+.rating-card__stars {
+    color: #f5b301;
+    font-size: 0.85rem;
     letter-spacing: 1px;
 }
 
-.proof__count {
-    margin-top: 4px;
+.proof__label,
+.rating-card__label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--gray-700);
+}
+
+.proof__count,
+.rating-card__count {
     font-size: 0.8125rem;
     color: var(--gray-500);
 }
 
-.proof__arrow {
+.proof__arrow,
+.rating-card__arrow {
     flex-shrink: 0;
-    width: 20px;
-    height: 20px;
-    color: var(--gray-300);
-    transition: all var(--transition-base);
+    width: 32px;
+    height: 32px;
+    margin-left: auto;
+    padding: 8px;
+    border-radius: 50%;
+    background: var(--gray-100);
+    color: var(--gray-500);
+    transition: background-color var(--transition-base), color var(--transition-base), transform var(--transition-base);
 }
 
-.proof__card:hover .proof__arrow {
-    color: var(--secondary);
-    transform: translateX(3px);
+.proof__card:hover .proof__arrow,
+.rating-card:hover .rating-card__arrow {
+    background: var(--secondary);
+    color: var(--white);
+    transform: translateX(2px);
 }
+
+@media (max-width: 600px) {
+    .proof__card,
+    .rating-card {
+        flex-basis: 100%;
+        max-width: none;
+        min-width: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .proof__card,
+    .rating-card,
+    .proof__arrow,
+    .rating-card__arrow { transition: none; }
+    .proof__card:hover,
+    .rating-card:hover { transform: none; }
+}
+
+
+
+
+
+
+
+
+
+
+
 
 .proof__link {
     display: inline-flex;
@@ -1032,10 +1099,6 @@ h4 {
         gap: var(--space-md);
     }
 
-    .proof__card {
-        width: 100%;
-        min-width: 0;
-    }
 }
 
 
@@ -1043,8 +1106,6 @@ h4 {
 
 /* Yelp's burst has more internal padding than the Google mark,
    so nudge it up a little to make the two read the same size. */
-.proof__logo .brand-yelp,
-.rating-card__logo .brand-yelp,
 .testimonial-card__source .brand-yelp,
 .testimonials__cta-logo .brand-yelp {
     height: 118%;
@@ -1434,14 +1495,14 @@ h4 {
 
 /* Wide enough for the Google, Yelp and Reddit cards to sit in one row on desktop. */
 .testimonials .section__header {
-    max-width: 960px;
+    max-width: 1100px;
 }
 
 .testimonials__ratings {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: var(--space-xl);
+    gap: var(--space-lg);
     margin-top: var(--space-lg);
 }
 
@@ -1595,83 +1656,16 @@ h4 {
 }
 
 
-.rating-card {
-    display: flex;
-    align-items: center;
-    gap: var(--space-md);
-    min-width: 280px;
-    padding: var(--space-lg);
-    text-align: left;
-    background: var(--white);
-    border: 1px solid var(--gray-200);
-    border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-sm);
-    transition: all var(--transition-base);
-}
 
-.rating-card:hover {
-    border-color: var(--secondary);
-    box-shadow: var(--shadow-lg);
-    transform: translateY(-2px);
-}
 
-.rating-card__logo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 44px;
-    height: 44px;
-}
 
-.rating-card__logo svg {
-    width: auto;
-    height: 100%;
-}
 
-.rating-card__body {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    line-height: 1.2;
-}
 
-.rating-card__top {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-}
 
-.rating-card__score {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.5rem;
-    line-height: 1;
-    color: var(--gray-900);
-}
 
-.rating-card__stars {
-    color: #fbbf24;
-    font-size: 0.9rem;
-    letter-spacing: 1px;
-}
 
-.rating-card__label {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--gray-700);
-}
 
-/* The round Reddit mark fills its box more than the Google and Yelp marks, so it is drawn slightly smaller. */
-.rating-card__logo .brand-reddit {
-    height: 86%;
-}
 
-.rating-card__count {
-    margin-top: 4px;
-    font-size: 0.8125rem;
-    color: var(--gray-500);
-}
 
 .testimonial-card__head {
     display: flex;
